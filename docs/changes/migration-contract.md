@@ -1,9 +1,9 @@
 # Change Contract: migration-contract
 
-**Status:** proposed<br>
+**Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Project Manager<br>
-**Current blocker:** Contract release gate is waiting for the User<br>
+**Current responsibility:** Architect<br>
+**Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
 
@@ -15,6 +15,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 
 | Date | Time | From | To | Note |
 |--|--|--|--|--|
+| 2026-12-04 | 21:20 | Project Manager | Architect | Intent approved and Contract release approved by the User; operation mode user-guided. Open: Architect selects kit parts and builds the impact query; input is the Project Manager's proposal in Scope and the skill review below. |
 
 ## Intent And Outcome
 
@@ -59,7 +60,7 @@ The User wants to migrate code with Syspilot. A Migration Contract gives the Act
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
-| Contract release | yes | User | User authorization to start the Change; no other actor may set this gate | pending |
+| Contract release | yes | User | User authorization to start the Change; no other actor may set this gate. Approved by the User in chat on 2026-12-04 | approved |
 | Version control | yes | Project Manager | Branch `feature/migration-contract`; squash-integrated into `development` at closure | active |
 | Infrastructure impact | yes | Admin | Check whether setup inventory, packaging, skill installation or CI must list the new Contract and skills | pending |
 | Product specification and architecture decisions | yes | Architect | Selection of kit parts with reasons, Contract structure, and role of each Actor; specification artifacts linked and checked | pending |
@@ -77,6 +78,15 @@ The User wants to migrate code with Syspilot. A Migration Contract gives the Act
 ### Affected Artifacts
 
 Impact query: pending, to be built by the Architect.
+
+**Input from the User (2026-12-04):** a draft Skill `syspilot.code-migration` that the User finds useful. It was written for a "Reuse Intelligence Actor" and adapts the kit to Jarvis. Only its `SKILL.md` was provided; the adapter scripts it names (`adapter/workspace.py`, `fetch_kit.py`, `approve.py`, `build_daemon.py`) were not seen. Its own status says it is not operational.
+
+Project Manager's reading, for the Architect to confirm or reject:
+
+- Worth taking over as Contract content: the eight-phase table with one User sign-off gate before each phase; the rule that a kit gate is User-owned and Contract release never implies it; the rule that translation needs a judge validated against the original and against defective variants; `prompts/06-post-parity.md` as a procedure after the parity gate, not a phase; the evidence manifest fields; the status values `passed`, `failed`, `unsupported`, `not verified`; the kit pinned by commit and kept outside the repository instead of copied in.
+- Needs a decision, because it adds machinery: the control store `approvals.tsv` outside the worker area, the argv-only adapter with fixed commands, and the sandbox policy. They protect the gates, but they are code to build and maintain.
+- Does not fit as written: the name and role "Reuse Intelligence Actor" (no new Actor is allowed), and the Claude Code and Copilot CLI sandbox specifics.
+- Open: where the phase table lives (Contract text) and what becomes a Skill (pin check, dependency map, manifest, evidence export).
 
 | Artifact | Change | Rationale |
 |---|---|---|
