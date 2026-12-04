@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Admin<br>
+**Current responsibility:** Developer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -17,6 +17,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 |--|--|--|--|--|
 | 2026-12-04 | 21:20 | Project Manager | Architect | Intent approved and Contract release approved by the User; operation mode user-guided. Open: Architect selects kit parts and builds the impact query; input is the Project Manager's proposal in Scope and the skill review below. |
 | 2026-12-04 | 22:17 | Architect | Admin | Kit selection, impact dispositions and decisions 1-10 recorded; User settled license, enforcement and Change relation. The new requirement and user story are not yet written (Developer). Admin: setup.md row and packaging of the Apache notice. |
+| 2026-12-04 | 22:18 | Admin | Developer | Setup row for Migration added to `docs/Syspilot Contracts/setup.md`; CI, release scripts and skill installation need no change. Open: Apache-2.0 notice wording in `migration.md` and the skill files, and whether the User wants a licence copy (see Infrastructure Impact). |
 
 ## Intent And Outcome
 
@@ -63,7 +64,7 @@ The User wants to migrate code with Syspilot. A Migration Contract gives the Act
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate. Approved by the User in chat on 2026-12-04 | approved |
 | Version control | yes | Project Manager | Branch `feature/migration-contract`; squash-integrated into `development` at closure | active |
-| Infrastructure impact | yes | Admin | Check whether setup inventory, packaging, skill installation or CI must list the new Contract and skills | pending |
+| Infrastructure impact | yes | Admin | Check whether setup inventory, packaging, skill installation or CI must list the new Contract and skills | complete |
 | Product specification and architecture decisions | yes | Architect | Selection of kit parts with reasons, Contract structure, and role of each Actor; specification artifacts linked and checked | complete |
 | User-facing documentation | yes | Technical Writer | Documentation that names the Contract is coherent and user-oriented; documentation builds cleanly | pending |
 | Implementation and unit verification | yes | Developer | The Migration Contract text, the taken-over skills and their unit tests, with commands and results | pending |
@@ -146,10 +147,17 @@ Project Manager's reading, for the Architect to confirm or reject:
 
 ## Infrastructure Impact
 
-**Status:** pending
+**Status:** complete
+
+Checked against the infrastructure itself, not only the Needs: `.github/workflows/release.yml`, `scripts/`, `docs/Syspilot Contracts/setup.md`, `.github/skills/`, `tests/`, and the repository root.
 
 | Infrastructure artifact | Impact | Required action and evidence |
 |---|---|---|
+| `docs/Syspilot Contracts/setup.md`, Contract Selection table | Changed | Without a row Setup does not offer the Migration Contract. Row added: Migration, `migration.md`, optional, requires Contract Documents and Change Process (as Process Maintenance). No other place in setup.md names a Contract file: the inventory rows copy "the files named by the Contract selection", so they need no edit. |
+| `.github/workflows/release.yml`, `scripts/check_release_*.py` | No impact | The release is the tagged source tree; no job or script lists Contract files or skills by name. Two jobs run `docs/test_docs_build.py` and `unittest discover -s tests`, so the new Contract is covered by the strict docs build and by the tests the Developer extends. |
+| Skill installation (`.github/skills/`, Setup job "Syspilot skills") | No impact | Setup copies the whole directory additively, so `syspilot.migration-map` installs without a Setup edit. It copies files whole, so licence headers inside the skill travel with it. `tests/test_skill_configuration.py` lists skills by name; the Developer adds the new skill there. |
+| Packaging of the Apache-2.0 notice | Open decision, Developer with the User | There is no package and no NOTICE file: a project receives the Contract only as one seeded copy of `migration.md` (identical to its source, verified by Setup) and the skill directory. The notice therefore travels only if it is inside those files, as decision 8 says. The kit has no NOTICE file (checked in the kit's file list), so Apache-2.0 section 4(d) adds nothing. Section 4(a) asks that a recipient gets a copy of the licence: a source line and a link in the Contract may not be enough. Admin finding, not a legal opinion: put the copyright line, the Apache-2.0 name and the licence URL in `migration.md` and in each skill file derived from the kit; the User decides whether a licence copy must be added. Repository `LICENSE` stays MIT and is not edited. |
+| Setup record check of the notice | No impact | A seeded copy is verified byte-identical to its source, so a notice inside `migration.md` is kept by Setup. No Setup check or script change is needed. |
 
 ## User-Facing Documentation
 
