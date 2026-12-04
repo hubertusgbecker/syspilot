@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Architect<br>
+**Current responsibility:** Developer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -16,6 +16,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | Date | Time | From | To | Note |
 |--|--|--|--|--|
 | 2026-12-04 | 23:37 | Project Manager | Architect | Contract release approved by the User; operation mode user-guided. Open: impact query and Affected Artifacts; the open row about an actor that knows only the Contract is still the User's decision. |
+| 2026-12-04 | 23:36 | Architect | Developer | Spec and VC 6 name the new manifest fields; Affected Artifacts dispositioned. Open: Developer adds the fields to both copies; trial fixes will need a spec check by the Architect. |
 
 ## Intent And Outcome
 
@@ -56,7 +57,7 @@ The User wants to migrate real code with Syspilot. A Contract that was only read
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate. Given by the User in chat on 2026-12-04, after PR #4 merged and the branch was rebased onto `origin/development` as one commit | approved |
 | Version control | yes | Project Manager | Branch `feature/migration-evidence-trial`, one commit on `origin/development` (b4a9d16); squash-integrated into `development` at closure | active |
 | Infrastructure impact | not applicable: no workflow, CI or packaging artifact changes | Admin | none | not applicable |
-| Product specification and architecture decisions | yes | Architect | Evidence fields and trial fixes are consistent with `SYSP_REQ_MIGRATION_CONTRACT`; Affected Artifacts dispositioned | pending |
+| Product specification and architecture decisions | yes | Architect | Evidence fields and trial fixes are consistent with `SYSP_REQ_MIGRATION_CONTRACT`; Affected Artifacts dispositioned | complete |
 | User-facing documentation | yes | Technical Writer | Documentation that names the manifest fields is current; strict build passes | pending |
 | Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with the new fields and each trial fix; commands and results recorded | pending |
 | Acceptance test design and results | yes | Tester | Acceptance tests cover the new fields; the trial runs outside the repository through all phases, repeated until a run shows no gap, at most five runs; findings and fixes recorded here, no trial material in the repository | pending |
@@ -66,16 +67,18 @@ The User wants to migrate real code with Syspilot. A Contract that was only read
 
 ## Architecture And Specification
 
-**Status:** pending
+**Status:** complete
 
 ### Affected Artifacts
 
-Impact query: pending, built by the Architect from `SYSP_REQ_MIGRATION_CONTRACT`; both directions; depth 2.
+Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --depth 2` on built docs. Depth 2 reaches the Contract family, the Examples and Release requirements and the documentation Needs. Only `SYSP_REQ_MIGRATION_CONTRACT`, its VCs and the documents that name the manifest fields change; the rest stay as they are because the manifest is not part of any shared rule.
 
 | Artifact | Change | Rationale |
 |---|---|---|
 | `docs/Example Contracts/migration.md` and `docs/Syspilot Development Contracts/migration.md` | modified | Evidence Manifest fields and trial fixes |
 | `tests/test_acceptance_migration_contract.py` | modified | Checks for the new fields |
+| `docs/syspilot/requirements/req_migration_contract.rst` | modified | `SYSP_REQ_MIGRATION_CONTRACT` names the new manifest fields; new `SYSP_VC_MIGRATION_CONTRACT_6` checks them |
+| `SYSP_DOC_*` pages that list the manifest fields | to be determined by the Technical Writer | Only if a page names the manifest content |
 
 ### Decisions And Evidence
 
@@ -85,6 +88,8 @@ Impact query: pending, built by the Architect from `SYSP_REQ_MIGRATION_CONTRACT`
 | Check for "no trial file in tree and history" | Before the first run the Tester records `git status --short --ignored` as a baseline. After the last run, and again before closure: the same command shows no new path against the baseline, and `git diff --name-only development...HEAD` lists only paths named in Affected Artifacts or this Contract. The trial runs in a folder outside the work tree. The check names no trial path, so it needs none. |
 | Limit of trial runs | At most five. After a fifth run with a gap, the Project Manager asks the User. |
 | OPEN, decided by the User: does at least one run get executed by an actor that knows only the Contract and not this Change? | Not decided. Without it the run may only confirm what its authors already know. |
+| Manifest fields are recorded once per migration, not per phase row | Language, mode, environment and licences do not change between phases; the per-phase row keeps its five fields. Licence is one row per generated artifact, because artifacts may differ. |
+| Reading of "migration mode": structure preserving or redesign, as decided in phase 0 | It is the only mode the Contract defines for a migration; the Operation Mode of the Contract is a different field. To be confirmed by the Project Manager or the User. |
 | Model or provider configuration is not an evidence field | Model tiers are outside the Contract; User agreed to the PM recommendation on 2026-12-04 |
 
 ## User-Facing Documentation

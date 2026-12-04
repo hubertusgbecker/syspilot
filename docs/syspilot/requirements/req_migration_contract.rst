@@ -34,6 +34,10 @@ Migration Contract
    - provide a rulebook template, a gap-inventory template with fixed columns,
      a deviation log and an evidence manifest whose results use the values
      ``passed``, ``failed``, ``unsupported`` and ``not verified``;
+   - require the evidence manifest to record, besides the per-phase fields, the
+     source language, the target language, the migration mode (structure
+     preserving or redesign, as decided in phase 0), the environment with the
+     toolchain versions used, and the licence of every generated artifact;
    - state that a Change Contract for work on parts that are not migrated has
      its own owner and gates and changes no phase or gate of the migration;
    - name the Code Migration Kit as source and carry the Apache-2.0 notice for
@@ -77,6 +81,15 @@ Migration Contract
    relation, the rulebook and inventory templates, the deviation log and the
    four result values; a reviewer's recorded reading confirms each against the
    source in the kit.
+
+.. vc:: Migration Contract manifest records language, mode, environment and licences
+   :id: SYSP_VC_MIGRATION_CONTRACT_6
+   :status: approved
+   :verifies: SYSP_REQ_MIGRATION_CONTRACT
+
+   The evidence manifest in both copies names source language, target language,
+   migration mode, environment with toolchain versions, and the licence of each
+   generated artifact, and the template shows where each is entered.
 
 .. vc:: Migration Contract names its source and leaves out tool parts
    :id: SYSP_VC_MIGRATION_CONTRACT_5
