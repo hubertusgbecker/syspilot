@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Architect<br>
+**Current responsibility:** Developer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -26,6 +26,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 00:20 | Tester | Architect | Run 3 (fresh agent, only `migration.md`) reached the end, judge 14 of 14, 14 gaps; added under Trial findings. Open: triage, Developer fixes, run 4. Runs used: 3 of 5. |
 | 2026-12-05 | 00:08 | Architect | Developer | Run 2 triaged: all 28 accepted; five rows in Decisions And Evidence settle the ones that needed a choice. Open: Developer applies fixes to both copies. |
 | 2026-12-05 | 00:25 | Developer | Tester | All 28 run-2 findings are fixed in both copies (identical); tests and strict build pass. Open: run 3 by a new fresh agent with only `migration.md`. |
+| 2026-12-05 | 00:16 | Architect | Developer | Run 3 triaged: 14 findings accepted or settled; rows in Decisions And Evidence. Open: Developer applies fixes to both copies. |
 
 ## Intent And Outcome
 
@@ -112,6 +113,13 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Run 2 "pilot run versus translator A": pilot output is not reused as translator A output | The pilot tests the process; translator A must work under the stress test conditions. |
 | Run 2 "expected-divergence entry": the User approves it at the phase gate, not the Architect | An entry waives a parity claim; waivers are User decisions, and every entry is also logged in the Deviation Log. |
 | Run 2 "branch in a fresh repository": the Version control row names the branch; the default branch only if the User agrees | The branch is a gate-level fact of the instance, not a Contract default. |
+| Triage of trial run 3 (14 findings): 11 accepted with the proposed fix, 3 settled below | Real gaps are the text conflicts and missing points in time or fields; simulation limits are findings 1, 2 and the separateness part of 4. |
+| Run 3 "skill output formats have no fallback": no change; the run 1 decision stands | Third report of the same gap. The skill is a named prerequisite; a bare project without it records the missing prerequisite in the Deviation Log (run 2 fix). |
+| Run 3 "translator B directory outside the repository": a separate unversioned directory without the rulebook, deleted afterwards, is enough | It keeps the blindness invariant; it is a single-agent limit, not a Contract gap. |
+| Run 3 "nothing translated here ships" against reuse: phase 3 output ships only if it was translated under the final rulebook | One rule instead of two; it matches the run 1 reuse decision and removes the contradiction. |
+| Run 3 "pilot": the first unit of phase 4 serves as the pilot | A separate pilot cannot be separate for one agent and adds no evidence the first unit does not give. |
+| Run 3 "validation against the original is old against old": the defective-variant runs carry the validation; the original run only shows the judge accepts the source | A live diff of old against old cannot fail, so only the mutants can show the judge catches defects. |
+| Run 3 "same owner in consecutive phases": no owner-to-owner log row; the log records changes of responsibility only | The Contract Handling rule logs handovers; no handover happens. |
 | Model or provider configuration is not an evidence field | Model tiers are outside the Contract; User agreed to the PM recommendation on 2026-12-04 |
 
 ## User-Facing Documentation
