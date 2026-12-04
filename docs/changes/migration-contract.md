@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Quality<br>
+**Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -23,6 +23,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 22:55 | Tester | Quality | 47 acceptance and map tests pass, no defect found; no new failure in the full suite (12 known). One stale test expectation fixed. Check `_4` against the kit is yours. |
 | 2026-12-04 | 23:10 | Quality | Architect | Review done; one open issue: the Architecture section holds an orphan sentence fragment (see Open Quality Issues). Everything else holds. |
 | 2026-12-04 | 22:35 | Architect | Quality | Orphan fragment fixed: the "Input from the User" lead-in is restored; the Open Quality Issues table is cleared. |
+| 2026-12-04 | 22:45 | Quality | Project Manager | Fix confirmed in ddc675e; judgment `proceed`, no open quality issue. Open: present the outcome to the User for validation. |
 
 ## Intent And Outcome
 
@@ -74,7 +75,7 @@ The User wants to migrate code with Syspilot. A Migration Contract gives the Act
 | User-facing documentation | yes | Technical Writer | Documentation that names the Contract is coherent and user-oriented; documentation builds cleanly | complete |
 | Implementation and unit verification | yes | Developer | The Migration Contract text, the taken-over skills and their unit tests, with commands and results | complete |
 | Acceptance test design and results | yes | Tester | Black-box checks that trace to the observable outcome, with commands and results | complete |
-| Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment is `proceed` and no open quality issue remains | in progress |
+| Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment is `proceed` and no open quality issue remains | proceed |
 | User validation and approval | yes | User | Observable outcome is accepted or changes are requested | pending |
 | Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
 
@@ -241,9 +242,9 @@ Limits: the Developer's reading of `_3` (User also owns rows) is accepted. `_4` 
 
 ## Quality Review
 
-**Status:** in progress
+**Status:** proceed
 
-**Current judgment:** Not yet `proceed`: one documentation defect is open (below). Contract text, skill, licence files and tests hold up against the recorded evidence.
+**Current judgment:** `proceed`. Contract text, skill, licence files and tests hold up against the recorded evidence; the one documentation defect found (orphan fragment in Architecture) was fixed in ddc675e and re-read by Quality.
 
 ### Applied Review Methods
 
