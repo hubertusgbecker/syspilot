@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Quality<br>
+**Current responsibility:** Developer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -31,6 +31,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 22:56 | Architect | Developer | Decisions 11 and 12 recorded; source mapping checked against the kit file, table in Decisions And Evidence. Open: Developer writes Phase Procedures and the source table in both copies of migration.md. |
 | 2026-12-04 | 23:00 | Developer | Tester | Phase Procedures (phases 0 to 7) and the source mapping table are in both copies of `migration.md`; Left Out extended. Two Tester checks conflict with the table (see Implementation section); the rest of the suite shows the 12 known failures. Open: adjust those checks, verify, then Quality. |
 | 2026-12-04 | 23:10 | Tester | Quality | Phase Procedures verified: 48 tests pass, strict build passes, full suite only the 12 known failures. Two checks adjusted (left-out names allowed in the source mapping; kit file names ignored by the generic-values check). |
+| 2026-12-04 | 23:20 | Quality | Developer | Review of 2aae653 done: two open issues in the Phase Procedures of `migration.md` (see Open Quality Issues); the rest holds. Open: fix both in both copies, then back to Quality. |
 
 ## Intent And Outcome
 
@@ -82,7 +83,7 @@ The User wants to migrate code with Syspilot. A Migration Contract gives the Act
 | User-facing documentation | yes | Technical Writer | Documentation that names the Contract is coherent and user-oriented; documentation builds cleanly | complete |
 | Implementation and unit verification | yes | Developer | The Migration Contract text, the taken-over skills and their unit tests, with commands and results | complete |
 | Acceptance test design and results | yes | Tester | Black-box checks that trace to the observable outcome, with commands and results | complete |
-| Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment is `proceed` and no open quality issue remains | proceed |
+| Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment is `proceed` and no open quality issue remains | in progress |
 | User validation and approval | yes | User | Observable outcome is accepted or changes are requested | changes requested |
 | Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
 
@@ -278,9 +279,9 @@ Limits: the Developer's reading of `_3` (User also owns rows) is accepted. `_4` 
 
 ## Quality Review
 
-**Status:** proceed
+**Status:** in progress
 
-**Current judgment:** `proceed`. Contract text, skill, licence files and tests hold up against the recorded evidence; the one documentation defect found (orphan fragment in Architecture) was fixed in ddc675e and re-read by Quality.
+**Current judgment:** Earlier `proceed` is withdrawn for 2aae653 until the two issues below are fixed (the Phase Procedures were added after it). Earlier text of this judgment: `proceed`. Contract text, skill, licence files and tests hold up against the recorded evidence; the one documentation defect found (orphan fragment in Architecture) was fixed in ddc675e and re-read by Quality.
 
 ### Applied Review Methods
 
@@ -291,6 +292,7 @@ Limits: the Developer's reading of `_3` (User also owns rows) is accepted. `_4` 
 | `syspilot.mece`, `all-type` | `SYSP_REQ_MIGRATION_CONTRACT`, `SYSP_REQ_MIGRATION_MAP` | Script findings empty; the two requirements divide the work cleanly (Contract text vs skill), no overlap or contradiction | none | `semantic-content-review-required`, `structured-coverage-data-unavailable` |
 | `syspilot.trace`, depth 2, both | same two requirements | No unresolved targets; user story, acceptance criterion, ten verification criteria and four `doc` Needs resolve | none | `semantic-content-review-required` |
 | Re-review after User changes (eeb4101) | Edge extraction rows, Gate 0 start in both copies of `migration.md` | Copies identical; phase table, artifact rows, first handoff and initialization step agree; two confirmations stay two User rows; 47 migration tests re-run: OK | none | Strict docs build taken from the Developer's record |
+| Review of Phase Procedures (2aae653) | Added sections in both copies of `migration.md`, source mapping, test adjustments | Copies identical; 48 tests re-run: OK. Phase 0 wording checked against kit prompt 00 (faithful). Procedures read against the phase table and gate rows | Two issues, below | Procedures of phases 5 to 7 and the kit prompts read for consistency, not line by line against each prompt |
 | Coding guidelines | Changed code and tests | Rule 1: each requirement has VCs and tests; the skill names its requirement. Rule 3: the two Contract copies are byte-identical by test, not by competing text | none | |
 
 Verification is fully automated. Quality reviews the commands and results that the Developer and the Tester recorded, and executes a check itself only when a recorded result cannot support its judgment, recording the reason in the table above. A Markdown process artifact whose content has no automated check is verified by Quality's review, and the table above records that review and its limits.
@@ -303,7 +305,8 @@ Keep this table synchronized with currently open issues. A missing automation is
 
 | Artifact | Current issue | Required outcome |
 |---|---|---|
-| None | | |
+| `migration.md` (both copies), Phase 2 procedure and Phase 4 step 5 | The text says phase 2 has "three parts, each ending at its own gate", and that nothing downstream starts "before the User signs off" after the map and after the inventory; phase 4 speaks of "each batch gate". The artifact table has one gate row per phase (`SYSP_VC_MIGRATION_CONTRACT_2`) and the Contract says only the User sets a gate row, so a reader cannot tell whether these are extra gates or checkpoints inside the phase | Make clear that they are checkpoints recorded in Phase Evidence and confirmed by the User in chat, not gate rows, or raise the question to the Architect if a gate row is wanted; the same words in both copies |
+| `migration.md` (both copies), Phase 6 step 3 and Phase 4 step 2 | They cite "one of the kit's runs" and "the kit's runs" as evidence; the run notes of the kit are left out as receipts, so the reader has no source for the claim (Actor Authoring Discipline: a checkable claim needs its reason) | State the reason in neutral words or drop the anecdote; the rule keeps its meaning |
 
 ## User Validation And Approval
 
