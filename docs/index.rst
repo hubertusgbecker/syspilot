@@ -33,8 +33,6 @@ Syspilot Actors & Processes
    Syspilot Specification <syspilot/index>
    Syspilot Actors/index
    Syspilot Contracts/index
-   Syspilot Development Actors/index
-   Syspilot Development Contracts/index
    Syspilot Ontology <Syspilot Ontology/ontology>
    Example Actors/index
    Example Actor Memory Seeds/index
