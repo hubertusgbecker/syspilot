@@ -2,8 +2,8 @@
 
 **Status:** verified<br>
 **Executor:** Admin<br>
-**Current responsibility:** Admin<br>
-**Current blocker:** Delivery to the Admin not evidenced within 120 seconds; required action: User opens the Admin chat from the ACTORS view and pastes the manual prompt in the Evidence Summary row `Transfer to Admin and delivery`<br>
+**Current responsibility:** Project Manager<br>
+**Current blocker:** none<br>
 **Target project root:** /Users/hubertus/Projects/syspilot<br>
 **Provided release tag:** v0.12.0<br>
 **Verified commit:** 61a663773fd8aca47c4fca966d9f46ccab68463a<br>
@@ -16,6 +16,7 @@ The executor is one session at a time, named by `Executor` in the header: the in
 | Date | Time | From | To | Note |
 |--|--|--|--|--|
 | 2026-12-04 | 20:57 | initiating Copilot session | Admin | Phases 1 to 4 done on branch `setup/syspilot-v0.12.0`; eight Actors created, Admin not yet created; session lacks the Jarvis messaging tools and `jarvis_listActors`. Open: Phase 5 gates, Phase 6, Phase 7. The Admin must read and apply the Evidence Summary and the notes below. |
+| 2026-12-04 | 21:00 | Admin | Project Manager | Phase 5 gates passed, project sealed (`baseline_status = "verified"`), Setup branch merged into `development`; `source_repository` is the hubertusgbecker URL by User decision. Open: Technical Writer model task is sent by the Admin; PM to refresh and set `PM handoff` passed. |
 
 ## Phase 1: Establish Target And Prerequisites
 
@@ -266,7 +267,7 @@ The mandatory gates are the Phase 5 rows. The row `PM handoff` is a delivery row
 | Script dry-run and audit | passed | `/tmp/syspilot-setup.py --dry-run`, exit 0: 17 create, 12 retained, 1 skipped, 1 verified, 1 edit, 0 collisions. Audit: all destinations inside the root, source commit checked against the verified SHA, project name `Syspilot Development`. Skills and the Syspilot instruction were already identical to the release and retained. |
 | Script execution | passed | `/tmp/syspilot-setup.py`, exit 0, same counts. Created the two registries, nine role cards, four Contracts, `.syspilot/stats/`, `.syspilot/project.toml`; edited `docs/index.rst` (two toctree entries, User approved); `.venv/` created with `uv venv .venv` and `uv pip install -r` of the release `docs/requirements.txt` (Sphinx-Needs 9.3.0). Existing `docs/conf.py`, build script and `docs/Syspilot Ontology/` preserved. |
 | Actor creation | passed | Created through `jarvis_core_createActor`, paths `.jarvis/actors/<name>`: Project Manager, Architect, Developer, Tester, Quality, Release, Research, Technical Writer; read back: `actor.yaml` summary and `context.md` body equal the rendered seed, every named path resolves. Admin created in the transfer (see Admin read-back). Persistence: User chose private; `.jarvis/` ignore rule kept (`.gitignore:8`); the same decision applies to the Admin directory. |
-| Transfer to Admin and delivery | passed | `.jarvis/messages/autodelivery.json` did not exist; created as `["Admin"]`. Header names Admin; transfer committed before the Admin is created; Admin creation with `initialMessage` returned `created: true`, path `.jarvis/actors/Admin`; agent file written with `model: Claude Sonnet 5.5` beforehand. After 120 s there is no Admin acknowledgement row and no commit; `.jarvis/messages/queue.json` is absent (consumed, deleted or never created cannot be told apart), so no delivery is claimed. Delivery blocker recorded. Manual prompt: "This continues a Pristine Syspilot Setup whose initiating session lacks the Jarvis messaging tools. Target project root: /Users/hubertus/Projects/syspilot. Setup record: /Users/hubertus/Projects/syspilot/.syspilot/setup-contract.md (branch setup/syspilot-v0.12.0). Re-read your own context.md, your role card, and the Setup record, and verify that the record header names the Admin as executor before you act. Continue from the first open phase of the record as its executor. The acknowledgement is a row in the Evidence Summary of the record, committed there, and not a message." Language: English (the User wrote English). Limit: a concurrent write to the file in this interval could have overwritten it. |
+| Transfer to Admin and delivery | passed | `.jarvis/messages/autodelivery.json` did not exist; created as `["Admin"]`. Header names Admin; transfer committed before the Admin is created; Admin creation with `initialMessage` returned `created: true`, path `.jarvis/actors/Admin`; agent file written with `model: Claude Sonnet 5.5` beforehand. The initiating session recorded no acknowledgement within 120 s and a delivery blocker; the request was then received by the Admin at 20:58 and the Admin acknowledgement row, committed in dd6f2c0, evidences the continuation, so the blocker is lifted. Manual prompt (unused): "This continues a Pristine Syspilot Setup whose initiating session lacks the Jarvis messaging tools. Target project root: /Users/hubertus/Projects/syspilot. Setup record: /Users/hubertus/Projects/syspilot/.syspilot/setup-contract.md (branch setup/syspilot-v0.12.0). Re-read your own context.md, your role card, and the Setup record, and verify that the record header names the Admin as executor before you act. Continue from the first open phase of the record as its executor. The acknowledgement is a row in the Evidence Summary of the record, committed there, and not a message." Language: English (the User wrote English). Limit: a concurrent write to the file in this interval could have overwritten it. |
 | Admin acknowledgement | passed | 2026-12-04 20:58: the Admin re-read its `context.md`, role card and this record and verified that the header names `Admin` as Executor and Current responsibility, committed in cdd405d on `setup/syspilot-v0.12.0`. Request received from `jarvis_createActor`, not from an Actor. Continuing from Phase 5. |
 | Admin read-back | passed | `actor.yaml` summary and `context.md` body equal the rendered seed, one physical line, path `docs/Syspilot Development Actors/Admin.md` resolves; `.jarvis/actors/Admin` is ignored by `.gitignore:10` (private, as decided). `.github/agents/Admin.agent.md` carries `model: Claude Sonnet 5.5`; Technical Writer agent file also read back with that line; no line added or replaced. |
 | Gate Integrity | passed | `filecmp` against `/tmp/syspilot-src` (v0.12.0): nine role cards and four Contracts identical to their example sources; `diff -rq` of the five `syspilot.*` skills, `syspilot.contract-handling.instructions.md` and `docs/Syspilot Ontology` shows no difference except generated `__pycache__` below skill `scripts/`. |
@@ -278,8 +279,8 @@ The mandatory gates are the Phase 5 rows. The row `PM handoff` is a delivery row
 | Gate Baseline | passed | `project.toml` reads `release_tag = "v0.12.0"`, `commit_sha = 61a6637...`. `source_repository` is `https://github.com/hubertusgbecker/syspilot` by User decision, deviating from the prescribed enthali URL. |
 | Gate Project preservation | passed | `git diff 0dd7d24` shows only `.gitignore` (approved), this record, `docs/index.rst` (approved); untracked files are declared outputs. |
 | Mandatory verification | passed | All eight Phase 5 gates passed by the Admin, see the gate rows above. |
-| Project commit | pending | User chose: commit on the Setup branch, then merge into `development` with `--no-ff`. |
-| PM handoff | pending | pending |
+| Project commit | passed | dd6f2c0 on `setup/syspilot-v0.12.0`, merged into `development` in 963e36b (`--no-ff`, as the User chose); unrelated untracked `repomix-output-code-migration-kit.xml` not staged. |
+| PM handoff | pending | Project commit: Setup branch committed in dd6f2c0 and merged into `development` with `--no-ff` in 963e36b; handoff commit and message follow. |
 
 ## Notes for the Admin
 
