@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Technical Writer<br>
+**Current responsibility:** Tester<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -19,6 +19,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 22:17 | Architect | Admin | Kit selection, impact dispositions and decisions 1-10 recorded; User settled license, enforcement and Change relation. The new requirement and user story are not yet written (Developer). Admin: setup.md row and packaging of the Apache notice. |
 | 2026-12-04 | 22:18 | Admin | Developer | Setup row for Migration added to `docs/Syspilot Contracts/setup.md`; CI, release scripts and skill installation need no change. Open: Apache-2.0 notice wording in `migration.md` and the skill files, and whether the User wants a licence copy (see Infrastructure Impact). |
 | 2026-12-04 | 22:30 | Developer | Technical Writer | Migration Contract (both copies), registries, NOTICE, licence copy, `syspilot.migration-map` with tests, and the three Contract-listing tests are done; the licence copy was the User's choice. Full suite shows the same 12 failures as the base commit (contract-statistics, tracked `.syspilot` files). Open: readings listed in the Implementation section. |
+| 2026-12-04 | 22:50 | Technical Writer | Tester | Migration is named in methodology, customization and upgrade; the four `doc` Needs include `SYSP_REQ_MIGRATION_CONTRACT`; the five other doc surfaces need no change. Docs build passes with `-W`. |
 
 ## Intent And Outcome
 
@@ -67,7 +68,7 @@ The User wants to migrate code with Syspilot. A Migration Contract gives the Act
 | Version control | yes | Project Manager | Branch `feature/migration-contract`; squash-integrated into `development` at closure | active |
 | Infrastructure impact | yes | Admin | Check whether setup inventory, packaging, skill installation or CI must list the new Contract and skills | complete |
 | Product specification and architecture decisions | yes | Architect | Selection of kit parts with reasons, Contract structure, and role of each Actor; specification artifacts linked and checked | complete |
-| User-facing documentation | yes | Technical Writer | Documentation that names the Contract is coherent and user-oriented; documentation builds cleanly | pending |
+| User-facing documentation | yes | Technical Writer | Documentation that names the Contract is coherent and user-oriented; documentation builds cleanly | complete |
 | Implementation and unit verification | yes | Developer | The Migration Contract text, the taken-over skills and their unit tests, with commands and results | complete |
 | Acceptance test design and results | yes | Tester | Black-box checks that trace to the observable outcome, with commands and results | pending |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment is `proceed` and no open quality issue remains | pending |
@@ -162,22 +163,32 @@ Checked against the infrastructure itself, not only the Needs: `.github/workflow
 
 ## User-Facing Documentation
 
-**Status:** pending
+**Status:** complete
 
 ### Documentation Plan And Ownership
 
 | Documentation surface | `doc` Need | Requirements included | Status |
 |---|---|---|---|
+| `docs/methodology.md` | `SYSP_DOC_METHODOLOGY` | Added `SYSP_REQ_MIGRATION_CONTRACT` | complete |
+| `docs/customization.md` | `SYSP_DOC_CUSTOMIZATION` | Added `SYSP_REQ_MIGRATION_CONTRACT` | complete |
+| `docs/upgrade.md` | `SYSP_DOC_UPGRADE` | Added `SYSP_REQ_MIGRATION_CONTRACT` | complete |
+| `docs/Example Contracts/index.md` | `SYSP_DOC_EXAMPLE_CONTRACTS` | Added `SYSP_REQ_MIGRATION_CONTRACT`; description names the migration example | complete |
+| `docs/change-contract.md`, `docs/branching.md`, `docs/operations.md`, `docs/product-model.md`, `docs/Example Actors/index.md` | `SYSP_DOC_CHANGE_CONTRACT`, `SYSP_DOC_BRANCHING`, `SYSP_DOC_OPERATIONS`, `SYSP_DOC_PRODUCT_MODEL`, `SYSP_DOC_EXAMPLE_ACTORS` | Unchanged | none: none of them lists the optional Contract set (no mention of Process Maintenance either), as the Architect expected |
 
 ### Consultations And Factual Reviews
 
 | Documentation surface | Consulted artifact owner | Review question | Evidence and disposition |
 |---|---|---|---|
+| Added text in methodology, customization, upgrade | none | The added text restates the example's own Process Definition (eight phases, one sign-off gate per phase, no added Actor, Change stays for other work) and its stated dependencies | Checked against `docs/Example Contracts/migration.md`; no discrepancy found |
 
 ### Changed Documentation And Verification
 
 | Artifact | Change | Verification evidence |
 |---|---|---|
+| `docs/methodology.md` | Paragraph after the Process Maintenance example describes the Migration Process | `python3 docs/docs-build.py`: build succeeded with `-W`, sphinx-needs checks passed |
+| `docs/customization.md` | Sentence names the Migration example as a second optional example | same build |
+| `docs/upgrade.md` | Step 6 says Process Maintenance and Migration need the Change Process | same build |
+| `docs/syspilot/documentation/index.rst` | `SYSP_REQ_MIGRATION_CONTRACT` added to the `includes` of the four `doc` Needs; Example Contracts description names the migration example | same build |
 
 ## Implementation And Unit Verification
 
