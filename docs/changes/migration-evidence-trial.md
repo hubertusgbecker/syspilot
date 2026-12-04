@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Developer<br>
+**Current responsibility:** Tester<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -27,6 +27,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 00:08 | Architect | Developer | Run 2 triaged: all 28 accepted; five rows in Decisions And Evidence settle the ones that needed a choice. Open: Developer applies fixes to both copies. |
 | 2026-12-05 | 00:25 | Developer | Tester | All 28 run-2 findings are fixed in both copies (identical); tests and strict build pass. Open: run 3 by a new fresh agent with only `migration.md`. |
 | 2026-12-05 | 00:16 | Architect | Developer | Run 3 triaged: 14 findings accepted or settled; rows in Decisions And Evidence. Open: Developer applies fixes to both copies. |
+| 2026-12-05 | 00:40 | Developer | Tester | Run-3 findings are fixed in both copies (identical); tests and strict build pass. Open: run 4 by a new fresh agent with only `migration.md`. |
 
 ## Intent And Outcome
 
@@ -145,7 +146,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 
 ## Implementation And Unit Verification
 
-**Status:** manifest fields and the fixes of runs 1 and 2 done; later runs may add more
+**Status:** manifest fields and the fixes of runs 1 to 3 done; later runs may add more
 
 ### Decisions And Evidence
 
@@ -157,6 +158,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 
 | Artifact | Change | Verification evidence |
 |---|---|---|
+| Both copies of `migration.md` (run 3 fixes) | 13 findings applied as triaged; the skill-format finding stays unchanged by decision. Phase 3 output ships only if made under the final rulebook; the first batch of phase 4 is the pilot; translator B substitute directory; mutants carry the judge validation; User message timing; reviewer question on sweep patterns; no translation for shipping before Gate 4; in-loop referee recorded in the Gate 4 row; no log row for the same owner; Version control completes at closure and Infrastructure is decided at set-up; judge total in `limits`; markers may be split; adversarial categories may be empty | Copies identical (`cmp`); 147 tests pass; strict docs build clean |
 | Both copies of `migration.md` (run 2 fixes) | All 28 findings applied as triaged: instance folder, licence fallback, phase report paths and baseline place, rulebook naming section before the compute step, trial on all files when fewer than five, section 5 present from the start with a classification vocabulary, defined User message before Gate 3, unit count and duration in `limits`, translator B substitute and pilot not reused, amendments of a skipped re-round before Gate 4, batch size in Migration Facts, in-loop referee row in rulebook section 0, build plus typecheck as one round, closure count and the User-approved expected-divergence entry, two-commit pattern, integration commit before the final Contract commit, branch rule, header transitions, closing sequence, `None` row, manifest punctuation, scenarios for the assertion review, live diff sufficient. The finding on skill formats stays unchanged by decision | Copies identical (`cmp`); 147 tests pass; strict docs build clean |
 | Both copies of `migration.md` (run 1 fixes) | All 22 findings applied as triaged: adopter supplies the licence files; Operation Mode values inline; `commit` names the evidence commit, one commit per gate row and per phase evidence; `n/a` and `0 of 0` legal; judge placeholder command, judge path, no-original-tests review, judge amendment by the Tester only; skill is a prerequisite of phase 2; manifest target `none`; samples shrink for small codebases; rulebook consultation as an extra User message; site defined; re-round skipped and logged when no fresh files; phase 3 translations reused only if no rule changed; one logged edit at Gate 4; fresh-session reviewer substitute; default licence of generated artifacts; zero-error first build ends phase 5; Tester adds the scenario for a fix; marker class `obsolete` | Copies identical (`cmp`); 147 migration, setup, adoption and map tests pass; strict docs build clean |
 | Both copies of `migration.md` | Evidence Manifest names the fields; template section `Migration Facts` | Copies identical (`cmp`); 139 tests of migration, setup and adoption pass; strict docs build clean |
