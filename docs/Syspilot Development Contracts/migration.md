@@ -12,28 +12,6 @@ The phase order, the standing rules, and the rulebook and inventory templates ar
 - This text was reworded and shortened for Syspilot. Tool-specific parts of the kit are left out (see the section Left Out).
 - The licence text is in `LICENSES/Apache-2.0.txt` and the notice is in `NOTICE` of the Syspilot repository. A project that adopts this Contract keeps this section with it.
 
-Every file of the kit is accounted for below. Status is `Taken over` or `Left out`; the last column says where the content lands in this Contract, or why it is left out.
-
-| Kit file | Status | Lands in, or reason |
-|---|---|---|
-| `README.md` | Taken over | Phase table and gates; Phase Procedures; "If you're redesigning" (Redesign instead of structure-preserving); "When you don't need this kit" (Applicability). Left out: quick-start steps (tool installation), provenance and status notes, the cost and rate-limit note (vendor-bound), contributing. |
-| `CLAUDE.md` and `AGENTS.md` | Taken over | Standing Rules 1, 3, 4, 6, 7, 8; rule 5 as a principle only; "where things live" as the artifact paths in the Phase Procedures. Left out: tool-specific enforcement text, model-tier guidance, the documentation and branch workflow (Syspilot's own rows apply). |
-| Standing rule 2 (queues live on disk) | Taken over | Standing Rule 2; its code (`queue_runner.mjs`) is left out. |
-| Standing rule 5 (banned operations) | Taken over as principle | Standing Rule 5; the settings file that enforces it is left out. |
-| `skill/SKILL.md` | Taken over | Routing becomes the phase order and gates; the judge-before-mapping rule; the redesign check; constant behaviors. Left out: install path placeholders and the instruction to install the tool settings file. |
-| `prompts/00-feasibility.md` | Taken over | Phase 0. Left out: the model plan (vendor tiers) and the cost-log line. |
-| `prompts/00b-judge-setup.md` | Taken over | Phase 1. |
-| `prompts/01-dependency-map.md` | Taken over | Phase 2, dependency map. Left out: the three per-language mappers. |
-| `prompts/02-gap-inventory.md` | Taken over | Phase 2, gap inventory. Left out: the tooling of the three-minute stall rule (the invariant is kept: output must grow). |
-| `prompts/03-stress-test.md` | Taken over | Phase 3. Left out: the permission file check, the throwaway worktree and sub-agent mechanics, model assignment. The separation of the two translators stays as a requirement. |
-| `prompts/04-translation-kickoff.md` | Taken over | Phase 4. Left out: the permission file check and model parameters. |
-| `prompts/05-survey-build.md` | Taken over | Phase 5. Left out: the build daemon transport; the adopter names its own. |
-| `prompts/06-post-parity.md` | Taken over | Phase 7. Phase 6 comes from `README.md` steps 5 and 6. |
-| `templates/RULEBOOK.md`, `templates/inventory.tsv` | Taken over | Rulebook Template and Gap Inventory Template. |
-| `templates/settings.json`, `templates/settings.README.md` | Left out | Tool permission file. |
-| `scripts/*` (`depmap_*`, `queue_runner.mjs`, `build_daemon.sh`) | Left out | One language, runtime or shell each; `make_manifest.py` is replaced by the skill `syspilot.migration-map`. |
-| `fixtures/`, `examples/`, `RUN-NOTES.md`, `LICENSE`, `.gitignore` | Left out | Receipts and test data of the kit; the licence is carried by `NOTICE` and `LICENSES/`. |
-
 ## Process Definition
 
 - **Applicability:** Moving a codebase from a source language to a target language, where the old code stays runnable until behavior matching is done. Work on parts that are not migrated does not belong here (see Relation To Change).
