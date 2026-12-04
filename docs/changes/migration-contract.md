@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Developer<br>
+**Current responsibility:** Tester<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -29,6 +29,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 22:58 | Quality | Project Manager | Re-review of eeb4101 done; judgment stays `proceed`, no open quality issue. Open: present the outcome to the User again. |
 | 2026-12-04 | 23:50 | Project Manager | Architect | Second User validation: changes requested. New decision: phase procedures live in the Contract itself (reason in User Validation And Approval). Open: record the decision, check the source mapping against the kit, then Developer writes the Phase Procedures section; Tester and Quality follow. |
 | 2026-12-04 | 22:56 | Architect | Developer | Decisions 11 and 12 recorded; source mapping checked against the kit file, table in Decisions And Evidence. Open: Developer writes Phase Procedures and the source table in both copies of migration.md. |
+| 2026-12-04 | 23:00 | Developer | Tester | Phase Procedures (phases 0 to 7) and the source mapping table are in both copies of `migration.md`; Left Out extended. Two Tester checks conflict with the table (see Implementation section); the rest of the suite shows the 12 known failures. Open: adjust those checks, verify, then Quality. |
 
 ## Intent And Outcome
 
@@ -228,6 +229,8 @@ Checked against the infrastructure itself, not only the Needs: `.github/workflow
 ## Implementation And Unit Verification
 
 **Status:** complete. The Architect delivered the specification in commit 4c2b1a5 (`SYSP_REQ_MIGRATION_CONTRACT`, `SYSP_REQ_MIGRATION_MAP`); `migration.md` and the skill follow its bullets.
+
+Second validation (decisions 11 and 12): both copies of `migration.md` now have a section `Phase Procedures` (artifact paths, redesign note, then phases 0 to 7, with 00b under phase 1 and 01 and 02 under phase 2) below the phase table, and the section `Source And Licence` has the Architect's mapping table. `Left Out` lists each dropped tool-bound part with its reason. Copies are identical, the strict docs build is clean. Two Tester expectations now fail because the mapping table must cite kit paths: `test_left_out_parts_have_a_reason_and_are_not_part_of_the_example` forbids `settings.json`, `build_daemon`, `queue_runner`, `depmap_` outside Left Out, and `test_no_syspilot_specific_value_remains_in_the_contract_examples` finds `setup.md` inside `prompts/00b-judge-setup.md`. Both tests need a rule that fits the table (for example, ignore the Source And Licence section); this is the Tester's call.
 
 Readings I made where the specification is open to two meanings; Architect and Tester confirm or correct:
 
