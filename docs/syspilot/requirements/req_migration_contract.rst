@@ -83,8 +83,8 @@ Migration Contract
    :status: approved
    :verifies: SYSP_REQ_MIGRATION_CONTRACT
 
-   The Contract files and the repository notice name the kit and carry the
-   Apache-2.0 text; none of the left-out parts is present in the example.
+   The Contract files name the kit with the licence name and URL, and the
+   repository notice and ``LICENSES/Apache-2.0.txt`` carry the full text; none of the left-out parts is present in the example.
 
 .. req:: Migration Map Skill
    :id: SYSP_REQ_MIGRATION_MAP
@@ -115,7 +115,8 @@ Migration Contract
      as in ``order.txt``. An edge from a path to itself is not a cycle.
    - ``--groups`` is tab-separated, one ``path`` and ``group`` per row, covering
      every node. The script then also writes ``group-cycles.txt`` in the same
-     form for the graph of groups, ignoring edges inside a group.
+     form for the graph of groups, ignoring edges inside a group; its first
+     line reads ``# strongly connected components > 1 group: N``.
 
    ``manifest --order FILE --out FILE --sub OLD=NEW [--sub OLD=NEW ...]``
 
