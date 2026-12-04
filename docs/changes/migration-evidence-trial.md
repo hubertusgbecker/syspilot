@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Developer<br>
+**Current responsibility:** Tester<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -21,6 +21,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 23:55 | Technical Writer | Tester | No documentation surface names the manifest fields, so no documentation changed. Open: acceptance tests and trial runs. |
 | 2026-12-04 | 23:59 | Tester | Architect | Manifest-field tests pass. Trial run 1 (Python to Go, small library, User gates stood in for) reached the end but showed 22 gaps, listed under Trial findings. Open: Architect triage (some may be environment limits of the trial), then Developer fixes, then run 2. Final run by a fresh agent with only `migration.md`, as the User decided. |
 | 2026-12-04 | 23:48 | Architect | Developer | Run 1 triaged: all 22 accepted; decisions for licence files, skill formats, phase 3/4 reuse, Gate 4 edit, reviewer substitute and mode values are in Decisions And Evidence. Open: Developer applies fixes to both copies. |
+| 2026-12-04 | 23:58 | Developer | Tester | All 22 run-1 findings are fixed in both copies (identical); tests and strict build pass. Open: run 2 by a fresh agent with only `migration.md`; the Fix column of Trial findings is yours. |
 
 ## Intent And Outcome
 
@@ -126,7 +127,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 
 ## Implementation And Unit Verification
 
-**Status:** manifest fields done; trial fixes pending
+**Status:** manifest fields and the 22 fixes of run 1 done; later runs may add more
 
 ### Decisions And Evidence
 
@@ -138,6 +139,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 
 | Artifact | Change | Verification evidence |
 |---|---|---|
+| Both copies of `migration.md` (run 1 fixes) | All 22 findings applied as triaged: adopter supplies the licence files; Operation Mode values inline; `commit` names the evidence commit, one commit per gate row and per phase evidence; `n/a` and `0 of 0` legal; judge placeholder command, judge path, no-original-tests review, judge amendment by the Tester only; skill is a prerequisite of phase 2; manifest target `none`; samples shrink for small codebases; rulebook consultation as an extra User message; site defined; re-round skipped and logged when no fresh files; phase 3 translations reused only if no rule changed; one logged edit at Gate 4; fresh-session reviewer substitute; default licence of generated artifacts; zero-error first build ends phase 5; Tester adds the scenario for a fix; marker class `obsolete` | Copies identical (`cmp`); 147 migration, setup, adoption and map tests pass; strict docs build clean |
 | Both copies of `migration.md` | Evidence Manifest names the fields; template section `Migration Facts` | Copies identical (`cmp`); 139 tests of migration, setup and adoption pass; strict docs build clean |
 
 ## Acceptance Testing
