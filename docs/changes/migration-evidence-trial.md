@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Tester<br>
+**Current responsibility:** Architect<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -19,6 +19,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 23:36 | Architect | Developer | Spec and VC 6 name the new manifest fields; Affected Artifacts dispositioned. Open: Developer adds the fields to both copies; trial fixes will need a spec check by the Architect. |
 | 2026-12-04 | 23:45 | Developer | Technical Writer | Manifest fields are in both copies (identical) with a new template section `Migration Facts`; tests and strict build pass. Open: documentation surfaces that name the manifest fields; trial fixes come later. |
 | 2026-12-04 | 23:55 | Technical Writer | Tester | No documentation surface names the manifest fields, so no documentation changed. Open: acceptance tests and trial runs. |
+| 2026-12-04 | 23:59 | Tester | Architect | Manifest-field tests pass. Trial run 1 (Python to Go, small library, User gates stood in for) reached the end but showed 22 gaps, listed under Trial findings. Open: Architect triage (some may be environment limits of the trial), then Developer fixes, then run 2. Final run by a fresh agent with only `migration.md`, as the User decided. |
 
 ## Intent And Outcome
 
@@ -89,7 +90,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Trial material stays outside the repository and is not named in it | User request of 2026-12-04 |
 | Check for "no trial file in tree and history" | Before the first run the Tester records `git status --short --ignored` as a baseline. After the last run, and again before closure: the same command shows no new path against the baseline, and `git diff --name-only development...HEAD` lists only paths named in Affected Artifacts or this Contract. The trial runs in a folder outside the work tree. The check names no trial path, so it needs none. |
 | Limit of trial runs | At most five. After a fifth run with a gap, the Project Manager asks the User. |
-| OPEN, decided by the User: does at least one run get executed by an actor that knows only the Contract and not this Change? | Not decided. Without it the run may only confirm what its authors already know. |
+| Decided by the User in chat on 2026-12-04: the last run is executed by a fresh agent that receives only `migration.md`, no repository and no Change documents. An unclean run is fixed and repeated with a new fresh agent; the trial ends only with such a clean run, within five runs. | Without it the run may only confirm what its authors already know. |
 | Manifest fields are recorded once per migration, not per phase row | Language, mode, environment and licences do not change between phases; the per-phase row keeps its five fields. Licence is one row per generated artifact, because artifacts may differ. |
 | Reading of "migration mode": structure preserving or redesign, as decided in phase 0 | It is the only mode the Contract defines for a migration; the Operation Mode of the Contract is a different field. To be confirmed by the Project Manager or the User. |
 | Model or provider configuration is not an evidence field | Model tiers are outside the Contract; User agreed to the PM recommendation on 2026-12-04 |
@@ -137,8 +138,8 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 
 | Scenario | Traces to | Result | Evidence |
 |---|---|---|---|
-| Evidence Manifest lists language, mode, environment and generated-artifact licences | Observable outcome 1 | pending | |
-| Trial migration run through all phases and gates, repeated until no gap | Observable outcome 2 | pending | |
+| Evidence Manifest lists language, mode, environment and generated-artifact licences | Observable outcome 1 | passed | `.venv/bin/python -m unittest tests.test_acceptance_migration_contract`: 44 tests OK (`SYSP_VC_MIGRATION_CONTRACT_6`) |
+| Trial migration run through all phases and gates, repeated until no gap | Observable outcome 2 | run 1 done: all phases and gates reached, parity 20 of 20, 22 gaps found; fixes open | Findings table below; baseline of the work tree recorded before run 1 |
 | No trial file in the working tree or the history | Observable outcome 3 | pending | |
 
 ### Trial findings
@@ -147,6 +148,28 @@ Each row is a gap found by a trial run and its fix. Write findings in general te
 
 | Run | Phase | Gap found in the Contract | Fix |
 |---|---|---|---|
+| 1 | Init | Licence files named in the Contract do not exist in an adopting project | Proposed: Say who supplies them, or carry the notice text inline. Environment gap or real: Architect decides |
+| 1 | Init | Operation Mode values refer to a template that is absent | Proposed: List the allowed values inline |
+| 1 | Template | Evidence `Commit` column cannot name the commit that contains the row | Proposed: Allow the commit of the evidence artifact |
+| 1 | Template | No commit granularity per phase and gate | Proposed: State one commit per gate row and one per phase evidence |
+| 1 | 0, 6 | Build baseline and original suite may not exist | Proposed: State that `n/a` and `0 of 0` are legal recorded values |
+| 1 | 1 | Judge needs the new command before phase 2 fixes the layout | Proposed: Let the judge take a placeholder bound at phase 2 or 4 |
+| 1 | 1 | Reviewer steps assume original tests exist | Proposed: If none exist, reviewers check that expected values follow from the source |
+| 1 | 1, 7 | No rule to amend an accepted judge when it is wrong | Proposed: Tester only, re-validated against the original and the defective variants, logged |
+| 1 | 1 | Judge location missing in the artifact-path table | Proposed: Add a judge harness path |
+| 1 | 2 | Formats of the skill output files are only referenced; skill may be absent | Proposed: Architect decides: define inline or state the skill is a prerequisite. Possibly an environment gap |
+| 1 | 2 | Unit with no content has no manifest status | Proposed: Allow a `none` target |
+| 1 | 2 | Edge review sample of 20 files exceeds a small codebase | Proposed: All files if fewer than the sample |
+| 1 | 2 | Rulebook is drafted with the User, but the User only owns gates | Proposed: State the consultation happens before the next gate as an extra User message |
+| 1 | 2 | Inventory `site` is undefined | Proposed: Define a site as one source line matched by the sweep |
+| 1 | 3 | Small codebase leaves no fresh files for the re-round | Proposed: Skip and log when none remain |
+| 1 | 3, 4 | Unclear whether phase 3 translations are reused in phase 4 | Proposed: State reuse or rewrite |
+| 1 | 4 | Rulebook decision at Gate 4 conflicts with a final rulebook at Gate 3 | Proposed: Allow one edit at Gate 4 for that decision only |
+| 1 | Rules | Separate reviewer contexts and parallel workers are not possible for one agent | Proposed: Define a minimum valid substitute or require a deviation entry |
+| 1 | Template | No rule for the licence of generated artifacts | Proposed: Add a default (for example inherits the source licence) and a place to override |
+| 1 | 5 | A clean first build leaves the error queue steps without meaning | Proposed: A zero-error first build ends the phase with the build output as evidence |
+| 1 | 7 | `Fix now` needs a judge scenario but the Developer owns the phase | Proposed: The Tester adds the scenario on the Developer's request |
+| 1 | 7 | A marker can rest on an assumption the old code refutes | Proposed: Add the class `obsolete` |
 
 ## Quality Review
 
