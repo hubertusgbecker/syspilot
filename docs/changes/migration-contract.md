@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** Architect<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -27,6 +27,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 22:35 | Architect | Quality | Orphan fragment fixed: the "Input from the User" lead-in is restored; the Open Quality Issues table is cleared. |
 | 2026-12-04 | 22:45 | Quality | Project Manager | Fix confirmed in ddc675e; judgment `proceed`, no open quality issue. Open: present the outcome to the User for validation. |
 | 2026-12-04 | 22:58 | Quality | Project Manager | Re-review of eeb4101 done; judgment stays `proceed`, no open quality issue. Open: present the outcome to the User again. |
+| 2026-12-04 | 23:50 | Project Manager | Architect | Second User validation: changes requested. New decision: phase procedures live in the Contract itself (reason in User Validation And Approval). Open: record the decision, check the source mapping against the kit, then Developer writes the Phase Procedures section; Tester and Quality follow. |
 
 ## Intent And Outcome
 
@@ -287,6 +288,15 @@ Current responsibility remains with the User from Quality's handoff until the va
 2. Start: `Contract release` and `Gate 0` stay two separate User rows. Both are asked in one message, in this order, as two separate confirmations, and both are recorded as rows. The text says so.
 
 Everything else is accepted. The Project Manager presents the outcome again after the fix and Quality's re-review.
+
+**Second validation, 2026-12-04, changes requested again.** Points 1 to 3 above are accepted and stay as they are. New User decision, with reason: the procedures belong in the Contract itself and not in a companion document, because the Contract is the one checklist the Actors read, and a procedure kept elsewhere can drift from the phase table it serves. To be done in one pass, in both copies of `migration.md`, which stay identical:
+
+1. **Phase Procedures:** a section in `migration.md`, below the phase table and gates, with one heading per phase. It holds the tool- and language-neutral procedure of kit prompts 00 to 06 including 00b, reworded. At least: feasibility with three decisions (structure-preserving or redesign, cost of verification, do the tests survive), a cost band instead of a number, and a verdict of migrate, later or not; judge setup; dependency map with two skeptical reviewers; gap inventory; stress test with two translators (one with, one without the rulebook), a diff inspector, a pilot run, and a stop rule when the same section is amended twice; translation kickoff; survey build; post-parity. Tool-bound parts (`.claude/settings.json`, worktrees, sub-agent calls, model tiers) stay out, each with its reason. The section may be long; the Contract stays readable as a checklist (phase table and gates first, procedures below).
+2. **Source mapping:** every kit file (`README.md`, `CLAUDE.md`/`AGENTS.md`, `skill/SKILL.md`, all prompts, standing rules 2 and 5) appears in the source table, either taken over with its kit source or under Left Out with a reason. The Architect checks this against the kit file. The delivered documents do not reference that file.
+3. The sentence in Relation To Change and the leaving out of the enforcement adapter stay unchanged.
+4. The Tester checks that every phase of the table has a procedure heading.
+
+Order of work: Architect (decision and mapping check), Developer (text), Technical Writer if needed, Tester, Quality, then the Project Manager presents again.
 
 ## Closure
 
