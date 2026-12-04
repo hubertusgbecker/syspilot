@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Architect<br>
+**Current responsibility:** Developer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -29,6 +29,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 00:16 | Architect | Developer | Run 3 triaged: 14 findings accepted or settled; rows in Decisions And Evidence. Open: Developer applies fixes to both copies. |
 | 2026-12-05 | 00:40 | Developer | Tester | Run-3 findings are fixed in both copies (identical); tests and strict build pass. Open: run 4 by a new fresh agent with only `migration.md`. |
 | 2026-12-05 | 00:40 | Tester | Architect | Run 4 (fresh agent, only `migration.md`) reached the end, judge 17 of 17, 15 gaps; added under Trial findings. Open: triage, Developer fixes, run 5. Runs used: 4 of 5; after run 5 with a gap the Project Manager asks the User. |
+| 2026-12-05 | 00:26 | Architect | Developer | Run 4 triaged: 15 accepted; five settled in Decisions And Evidence. Open: Developer applies fixes to both copies and checks that earlier fixes landed. |
 
 ## Intent And Outcome
 
@@ -122,6 +123,12 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Run 3 "pilot": the first unit of phase 4 serves as the pilot | A separate pilot cannot be separate for one agent and adds no evidence the first unit does not give. |
 | Run 3 "validation against the original is old against old": the defective-variant runs carry the validation; the original run only shows the judge accepts the source | A live diff of old against old cannot fail, so only the mutants can show the judge catches defects. |
 | Run 3 "same owner in consecutive phases": no owner-to-owner log row; the log records changes of responsibility only | The Contract Handling rule logs handovers; no handover happens. |
+| Triage of trial run 4 (15 findings): all accepted with the proposed fix, except the rows below | Repeats of earlier fixes are checked by the Developer against both copies; a fix that did not land is applied now. |
+| Run 4 "skill formats have no fallback" (third report): without the skill a recorded hand computation is allowed, with a Deviation Log entry and the phase 2 evidence marked as computed by hand | The skill only automates dependency order and the work list; the method does not need it, and a stated fallback ends the repeat. |
+| Run 4 "stop after the first 20 inventory rows": it is the Architect's own check, not a stop awaiting an approver | A stop without an approver blocks the phase for no gain. |
+| Run 4 "site is one line but rows merge lines": one row per site; the receipt counts rows | Without one counting unit the receipt cannot be checked. |
+| Run 4 "rulebook referee field at Gate 4": the Architect edits it on the User's decision | The Architect owns the rulebook; the decision is the User's. |
+| Run 4 "Sanctioned by for a reviewer's own substitute": the reviewer's name, the reason, and the entry is shown to the User at the next gate | A self-sanction alone leaves nobody else who approved it. |
 | Model or provider configuration is not an evidence field | Model tiers are outside the Contract; User agreed to the PM recommendation on 2026-12-04 |
 
 ## User-Facing Documentation
