@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Tester<br>
+**Current responsibility:** Architect<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -28,6 +28,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 00:25 | Developer | Tester | All 28 run-2 findings are fixed in both copies (identical); tests and strict build pass. Open: run 3 by a new fresh agent with only `migration.md`. |
 | 2026-12-05 | 00:16 | Architect | Developer | Run 3 triaged: 14 findings accepted or settled; rows in Decisions And Evidence. Open: Developer applies fixes to both copies. |
 | 2026-12-05 | 00:40 | Developer | Tester | Run-3 findings are fixed in both copies (identical); tests and strict build pass. Open: run 4 by a new fresh agent with only `migration.md`. |
+| 2026-12-05 | 00:40 | Tester | Architect | Run 4 (fresh agent, only `migration.md`) reached the end, judge 17 of 17, 15 gaps; added under Trial findings. Open: triage, Developer fixes, run 5. Runs used: 4 of 5; after run 5 with a gap the Project Manager asks the User. |
 
 ## Intent And Outcome
 
@@ -170,7 +171,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Scenario | Traces to | Result | Evidence |
 |---|---|---|---|
 | Evidence Manifest lists language, mode, environment and generated-artifact licences | Observable outcome 1 | passed | `.venv/bin/python -m unittest tests.test_acceptance_migration_contract`: 44 tests OK (`SYSP_VC_MIGRATION_CONTRACT_6`) |
-| Trial migration run through all phases and gates, repeated until no gap | Observable outcome 2 | run 1: 22 gaps, fixed; run 2 by a fresh agent with only `migration.md`: all phases and gates reached, parity 18 of 18, 28 gaps, fixed; run 3 by a fresh agent: all phases and gates reached, judge 14 of 14, 14 gaps found; fixes open | Findings table below; baseline of the work tree recorded before run 1 |
+| Trial migration run through all phases and gates, repeated until no gap | Observable outcome 2 | run 1: 22 gaps, fixed; run 2 by a fresh agent with only `migration.md`: all phases and gates reached, parity 18 of 18, 28 gaps, fixed; run 3 by a fresh agent: all phases and gates reached, judge 14 of 14, 14 gaps, fixed; run 4 by a fresh agent: all phases and gates reached, judge 17 of 17, 15 gaps found; fixes open | Findings table below; baseline of the work tree recorded before run 1 |
 | No trial file in the working tree or the history | Observable outcome 3 | pending | |
 
 ### Trial findings
@@ -243,6 +244,21 @@ Each row is a gap found by a trial run and its fix. Write findings in general te
 | 3 | Template | Version Control and Infrastructure rows have no completion point | Proposed: Say when they are completed |
 | 3 | 6, 7 | Final judge total after phase 7 has no field | Proposed: Add a Phase Evidence field for the current judge total |
 | 3 | 7 | A marker partly fixable has no rule | Proposed: A marker may be split into several rows |
+| 4 | Facts | Licence entry when the source states none | Proposed: Record `none stated` and the User's decision in the Deviation Log |
+| 4 | Facts, 4 | Batch size has no named setter or moment | Proposed: Architect sets it before Gate 4, Project Manager enters it |
+| 4 | 2 | Skill formats have no fallback when the skill is absent (third run with this finding) | Proposed: State minimal formats inline or permit a recorded hand computation |
+| 4 | 2 | Answers go to `the Contract's decisions`, which the template lacks | Proposed: Add a Decisions table, or name another place |
+| 4 | 2 | Gap inventory assumes one kind of gap per migration | Proposed: Allow several kinds, the Architect chooses the scope |
+| 4 | 2 | Stop after the first 20 inventory rows is a stop inside a phase without an approver | Proposed: Name who resumes, or make it the Architect's own check |
+| 4 | 2 | Site is one line but rows merge several lines; receipt cannot be counted | Proposed: Say whether one row may cover several lines and how the receipt counts |
+| 4 | 3 | Location of the stress-test report is given twice | Proposed: Name one path |
+| 4 | 4 | Who edits the rulebook referee field at Gate 4 | Proposed: Architect, on the User's decision |
+| 4 | 5 | Skip of phase 5 has no row value | Proposed: Allow `not applicable (in-loop referee)` for Gate 5 and Phase 5 |
+| 4 | 6 | `Hello world` step may not exist for the product | Proposed: Or the smallest command the product supports |
+| 4 | 7 | An added judge scenario is an amendment but not a defect; closure count unclear | Proposed: Treat as an amendment, re-validate, log, record both counts |
+| 4 | Handoff | Order of evidence, row, handover and gate commits unstated | Proposed: State the order per gate |
+| 4 | Deviation Log | `Sanctioned by` for a reviewer's own rule 4 substitute | Proposed: The reviewer's name with the reason |
+| 4 | Init | Admin row has no completion point | Proposed: Complete before the Contract release request |
 
 ## Quality Review
 
