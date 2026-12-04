@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** Developer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -34,6 +34,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 23:20 | Quality | Developer | Review of 2aae653 done: two open issues in the Phase Procedures of `migration.md` (see Open Quality Issues); the rest holds. Open: fix both in both copies, then back to Quality. |
 | 2026-12-04 | 23:35 | Quality | Project Manager | Both issues fixed in 1a6d229 and re-read; judgment `proceed`, no open quality issue. Open: present the outcome to the User again. |
 | 2026-12-04 | 23:12 | Developer | Quality | Both Quality issues fixed in both copies (identical): no gate inside a phase (Phase 2, 3, 4, 6 reworded to the one gate per phase), and the kit-run anecdotes are replaced by neutral statements. Tests (71) and strict docs build pass. Open: re-review. |
+| 2026-12-04 | 00:10 | Project Manager | Developer | User accepted at 2e21e0c with one condition: move the loose bullet under the source table into the licence list, in both copies. Then hand back to the Project Manager for closure; no new validation. |
 
 ## Intent And Outcome
 
@@ -86,7 +87,7 @@ The User wants to migrate code with Syspilot. A Migration Contract gives the Act
 | Implementation and unit verification | yes | Developer | The Migration Contract text, the taken-over skills and their unit tests, with commands and results | complete |
 | Acceptance test design and results | yes | Tester | Black-box checks that trace to the observable outcome, with commands and results | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment is `proceed` and no open quality issue remains | proceed |
-| User validation and approval | yes | User | Observable outcome is accepted or changes are requested | changes requested |
+| User validation and approval | yes | User | Observable outcome is accepted or changes are requested | accepted, with one condition: the loose bullet fix below |
 | Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
 
 ## Architecture And Specification
@@ -350,3 +351,7 @@ Order of work: Architect (decision and mapping check), Developer (text), Technic
 - [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
 **Final outcome:** pending
+
+## Third User Validation
+
+**Decision, 2026-12-04:** accepted at commit 2e21e0c, with one condition before closure: move the loose bullet below the source table of `migration.md` (the licence text and notice sentence) into the Source And Licence list above the table, in both copies, which stay identical. No further validation gate follows; the Project Manager confirms the correction in the closure record. Basis: the Project Manager's reading of both copies and Quality's `proceed` at 2e21e0c.
