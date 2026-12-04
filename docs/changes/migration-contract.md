@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Developer<br>
+**Current responsibility:** Quality<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -32,6 +32,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 23:00 | Developer | Tester | Phase Procedures (phases 0 to 7) and the source mapping table are in both copies of `migration.md`; Left Out extended. Two Tester checks conflict with the table (see Implementation section); the rest of the suite shows the 12 known failures. Open: adjust those checks, verify, then Quality. |
 | 2026-12-04 | 23:10 | Tester | Quality | Phase Procedures verified: 48 tests pass, strict build passes, full suite only the 12 known failures. Two checks adjusted (left-out names allowed in the source mapping; kit file names ignored by the generic-values check). |
 | 2026-12-04 | 23:20 | Quality | Developer | Review of 2aae653 done: two open issues in the Phase Procedures of `migration.md` (see Open Quality Issues); the rest holds. Open: fix both in both copies, then back to Quality. |
+| 2026-12-04 | 23:12 | Developer | Quality | Both Quality issues fixed in both copies (identical): no gate inside a phase (Phase 2, 3, 4, 6 reworded to the one gate per phase), and the kit-run anecdotes are replaced by neutral statements. Tests (71) and strict docs build pass. Open: re-review. |
 
 ## Intent And Outcome
 
