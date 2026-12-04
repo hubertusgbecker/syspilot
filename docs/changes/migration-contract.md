@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Quality<br>
+**Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -26,6 +26,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 22:52 | Developer | Quality | Both gaps closed in both copies of `migration.md` (still identical): edge extraction has an Architect row (specification) and a Developer row (script), and Quality's two skeptical reviews cover it; the start asks `Contract release` and `Gate 0` in one message as two confirmations. Strict build clean; suite shows the same 12 base failures; Tester's `test_acceptance_migration_contract` passes (41). Open: Quality re-review. |
 | 2026-12-04 | 22:35 | Architect | Quality | Orphan fragment fixed: the "Input from the User" lead-in is restored; the Open Quality Issues table is cleared. |
 | 2026-12-04 | 22:45 | Quality | Project Manager | Fix confirmed in ddc675e; judgment `proceed`, no open quality issue. Open: present the outcome to the User for validation. |
+| 2026-12-04 | 22:58 | Quality | Project Manager | Re-review of eeb4101 done; judgment stays `proceed`, no open quality issue. Open: present the outcome to the User again. |
 
 ## Intent And Outcome
 
@@ -256,6 +257,7 @@ Limits: the Developer's reading of `_3` (User also owns rows) is accepted. `_4` 
 | Reading of `_4` against the kit | Standing rules 1-8, templates, result values vs `AGENTS.md` of the kit | Rules 1, 3, 4, 6, 7, 8 match the kit's meaning; rule 5 and rule 2 are reworded without tool parts as decided; the kit's "slow-but-passing goes in a ledger" part of rule 7 is not carried (acceptable, no ledger artifact in the Contract) | none | Only the rule text was read, not the prompts `00`-`06` |
 | `syspilot.mece`, `all-type` | `SYSP_REQ_MIGRATION_CONTRACT`, `SYSP_REQ_MIGRATION_MAP` | Script findings empty; the two requirements divide the work cleanly (Contract text vs skill), no overlap or contradiction | none | `semantic-content-review-required`, `structured-coverage-data-unavailable` |
 | `syspilot.trace`, depth 2, both | same two requirements | No unresolved targets; user story, acceptance criterion, ten verification criteria and four `doc` Needs resolve | none | `semantic-content-review-required` |
+| Re-review after User changes (eeb4101) | Edge extraction rows, Gate 0 start in both copies of `migration.md` | Copies identical; phase table, artifact rows, first handoff and initialization step agree; two confirmations stay two User rows; 47 migration tests re-run: OK | none | Strict docs build taken from the Developer's record |
 | Coding guidelines | Changed code and tests | Rule 1: each requirement has VCs and tests; the skill names its requirement. Rule 3: the two Contract copies are byte-identical by test, not by competing text | none | |
 
 Verification is fully automated. Quality reviews the commands and results that the Developer and the Tester recorded, and executes a check itself only when a recorded result cannot support its judgment, recording the reason in the table above. A Markdown process artifact whose content has no automated check is verified by Quality's review, and the table above records that review and its limits.
