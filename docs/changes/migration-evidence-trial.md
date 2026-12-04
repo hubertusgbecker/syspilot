@@ -1,0 +1,185 @@
+# Change Contract: migration-evidence-trial
+
+**Status:** approved<br>
+**Process owner:** Project Manager<br>
+**Current responsibility:** Architect<br>
+**Current blocker:** none<br>
+**Created:** 2026-12-04<br>
+- **Operation Mode**: user-guided
+
+## Handover log
+
+Owned by: Project Manager
+
+The handing-over actor appends one line as the last act before handing over, in the same commit that changes `Current responsibility`, taking `Date` as `YYYY-MM-DD` and `Time` as `HH:MM` in 24-hour local time from the system clock at that moment. The note states what the owner did and the facts that change the next owner's situation; evidence stays in the owner's section and remaining work in the open rows. The handover goes to the next actor that follows from the logical flow of the Change. The log explains transitions; the header stays authoritative.
+
+| Date | Time | From | To | Note |
+|--|--|--|--|--|
+| 2026-12-04 | 23:37 | Project Manager | Architect | Contract release approved by the User; operation mode user-guided. Open: impact query and Affected Artifacts; the open row about an actor that knows only the Contract is still the User's decision. |
+
+## Intent And Outcome
+
+**Status:** approved<br>
+**Approval evidence:** The User asked in chat on 2026-12-04 for this Change: add the missing evidence fields to the Migration Contract, and prove the Migration Contract by applying it to a small trial migration that is never committed, until the Contract holds.
+
+### Goal
+
+The Evidence Manifest of `migration.md` names the facts a later reader needs: source and target language, the migration mode, the environment with toolchain versions, and the licence of every generated artifact. The Migration Contract is also proven by use: a small trial migration from one language to another is run through every phase and gate of the Contract, and every gap it shows is fixed in the Contract. The trial repeats until a full run shows no gap. At most five runs are made; if the fifth still shows a gap, work stops and the Project Manager asks the User how to proceed.
+
+### Value
+
+The User wants to migrate real code with Syspilot. A Contract that was only read can hide gaps that appear only when someone follows it step by step. A reader of the evidence can reproduce a result only when language, environment and licence are recorded.
+
+### Scope
+
+- Both copies of `migration.md` (`docs/Example Contracts/` and `docs/Syspilot Development Contracts/`) stay identical: Evidence Manifest fields, and every fix the trial requires.
+- Documentation and tests change only where a fix requires it.
+- The trial migration (its code, its run folder and its logs) lives outside the repository, is never committed and is never named or linked in any repository file or commit message. The Contract records only the findings in general terms: what was unclear or missing in the Contract, and the fix.
+- Not in scope: enforcement machinery (control store, argv adapter, sandbox policy), a kit pin, and model or provider configuration. The User left these out earlier.
+
+### Observable Outcome
+
+- The Evidence Manifest in both copies lists language, mode, environment and generated-artifact licences, and the acceptance test checks them.
+- The Quality Review records a final trial run through all phases with no open finding, and the Findings table in this Contract lists each earlier gap with its fix.
+- The check for "no trial file" passes (see the Decisions table): before the first run the Tester records a baseline of the work tree, and after the last run neither the work tree nor the branch history differs from it except for the files named in Affected Artifacts and this Contract.
+
+## Artifacts, Ownership And Process Gates
+
+**Applicability:** Each artifact owner decides and updates its own row.<br>
+**Scope change:** When the approved intent widens after a row reached a terminal status, `Intent and outcome` returns to `draft` until it is approved again, and each owner whose terminal row the wider intent may affect reassesses it: the owner sets the row back to `pending` or records in the row why its evidence still holds.<br>
+**Ownership:** The `Owner` column of this table is the only statement of artifact and gate ownership in the Contract; section headings name no artifact owner.<br>
+**Status:** pending
+
+| Artifact or gate | Included | Owner | Completion evidence | Status |
+|---|---|---|---|---|
+| Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
+| Contract release | yes | User | User authorization to start the Change; no other actor may set this gate. Given by the User in chat on 2026-12-04, after PR #4 merged and the branch was rebased onto `origin/development` as one commit | approved |
+| Version control | yes | Project Manager | Branch `feature/migration-evidence-trial`, one commit on `origin/development` (b4a9d16); squash-integrated into `development` at closure | active |
+| Infrastructure impact | not applicable: no workflow, CI or packaging artifact changes | Admin | none | not applicable |
+| Product specification and architecture decisions | yes | Architect | Evidence fields and trial fixes are consistent with `SYSP_REQ_MIGRATION_CONTRACT`; Affected Artifacts dispositioned | pending |
+| User-facing documentation | yes | Technical Writer | Documentation that names the manifest fields is current; strict build passes | pending |
+| Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with the new fields and each trial fix; commands and results recorded | pending |
+| Acceptance test design and results | yes | Tester | Acceptance tests cover the new fields; the trial runs outside the repository through all phases, repeated until a run shows no gap, at most five runs; findings and fixes recorded here, no trial material in the repository | pending |
+| Quality review | yes | Quality | Quality reviewed the recorded commands and results, and the final trial run; judgment `proceed`; no open quality issue | pending |
+| User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
+| Closure decision | yes | Project Manager | Final outcome, validation disposition and integration state recorded | pending |
+
+## Architecture And Specification
+
+**Status:** pending
+
+### Affected Artifacts
+
+Impact query: pending, built by the Architect from `SYSP_REQ_MIGRATION_CONTRACT`; both directions; depth 2.
+
+| Artifact | Change | Rationale |
+|---|---|---|
+| `docs/Example Contracts/migration.md` and `docs/Syspilot Development Contracts/migration.md` | modified | Evidence Manifest fields and trial fixes |
+| `tests/test_acceptance_migration_contract.py` | modified | Checks for the new fields |
+
+### Decisions And Evidence
+
+| Decision or check | Evidence |
+|---|---|
+| Trial material stays outside the repository and is not named in it | User request of 2026-12-04 |
+| Check for "no trial file in tree and history" | Before the first run the Tester records `git status --short --ignored` as a baseline. After the last run, and again before closure: the same command shows no new path against the baseline, and `git diff --name-only development...HEAD` lists only paths named in Affected Artifacts or this Contract. The trial runs in a folder outside the work tree. The check names no trial path, so it needs none. |
+| Limit of trial runs | At most five. After a fifth run with a gap, the Project Manager asks the User. |
+| OPEN, decided by the User: does at least one run get executed by an actor that knows only the Contract and not this Change? | Not decided. Without it the run may only confirm what its authors already know. |
+| Model or provider configuration is not an evidence field | Model tiers are outside the Contract; User agreed to the PM recommendation on 2026-12-04 |
+
+## User-Facing Documentation
+
+**Status:** pending
+
+### Documentation Plan And Ownership
+
+| Documentation surface | `doc` Need | Requirements included | Status |
+|---|---|---|---|
+| Surfaces that list the manifest fields | to be determined by the Technical Writer | `SYSP_REQ_MIGRATION_CONTRACT` | pending |
+
+### Consultations And Factual Reviews
+
+| Documentation surface | Consulted artifact owner | Review question | Evidence and disposition |
+|---|---|---|---|
+
+### Changed Documentation And Verification
+
+| Artifact | Change | Verification evidence |
+|---|---|---|
+
+## Implementation And Unit Verification
+
+**Status:** pending
+
+### Decisions And Evidence
+
+| Decision | Chosen approach | Relevant alternatives | Rationale and evidence |
+|---|---|---|---|
+
+### Changed Artifacts And Verification
+
+| Artifact | Change | Verification evidence |
+|---|---|---|
+
+## Acceptance Testing
+
+**Status:** pending
+
+| Scenario | Traces to | Result | Evidence |
+|---|---|---|---|
+| Evidence Manifest lists language, mode, environment and generated-artifact licences | Observable outcome 1 | pending | |
+| Trial migration run through all phases and gates, repeated until no gap | Observable outcome 2 | pending | |
+| No trial file in the working tree or the history | Observable outcome 3 | pending | |
+
+### Trial findings
+
+Each row is a gap found by a trial run and its fix. Write findings in general terms only.
+
+| Run | Phase | Gap found in the Contract | Fix |
+|---|---|---|---|
+
+## Quality Review
+
+**Status:** pending
+
+**Current judgment:** pending
+
+### Applied Review Methods
+
+| Method | Selected scope | Evidence | Findings | Limits |
+|---|---|---|---|---|
+
+Verification is fully automated. Quality reviews the commands and results that the Developer and the Tester recorded, and executes a check itself only when a recorded result cannot support its judgment, recording the reason in the table above. A Markdown process artifact whose content has no automated check is verified by Quality's review, and the table above records that review and its limits.
+
+Quality communicates its `proceed` judgment and supporting evidence directly to the Project Manager before the Project Manager presents the verified outcome for validation. Another actor's forwarded claim does not establish Quality's decision.
+
+### Open Quality Issues
+
+| Artifact | Current issue | Required outcome |
+|---|---|---|
+| none yet | | |
+
+## User Validation And Approval
+
+**Recorded by:** Project Manager<br>
+**Status:** pending
+
+Quality's `proceed` judgment verifies that the change is ready for validation; it does not validate user value. The Project Manager presents the observable outcome after receiving Quality's direct judgment and evidence. The User communicates the validation decision directly to the Project Manager, who records it. If the User requests changes, the Project Manager transfers responsibility to an included artifact owner that can produce the required outcome.
+
+**Decision and evidence:** pending
+
+## Closure
+
+**Status:** pending
+
+- [ ] Every included artifact or gate has terminal status and completion evidence.
+- [ ] Intent and outcome are `approved`.
+- [ ] Quality has recorded a `proceed` judgment.
+- [ ] Open Quality Issues contains `None`.
+- [ ] User validation is `accepted`.
+- [ ] The feature branch is squash-integrated into `development`.
+- [ ] Current blocker is `none`.
+- [ ] The observable outcome is demonstrated.
+- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+
+**Final outcome:** pending
