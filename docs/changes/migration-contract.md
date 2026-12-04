@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** Developer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -22,6 +22,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 22:50 | Technical Writer | Tester | Migration is named in methodology, customization and upgrade; the four `doc` Needs include `SYSP_REQ_MIGRATION_CONTRACT`; the five other doc surfaces need no change. Docs build passes with `-W`. |
 | 2026-12-04 | 22:55 | Tester | Quality | 47 acceptance and map tests pass, no defect found; no new failure in the full suite (12 known). One stale test expectation fixed. Check `_4` against the kit is yours. |
 | 2026-12-04 | 23:10 | Quality | Architect | Review done; one open issue: the Architecture section holds an orphan sentence fragment (see Open Quality Issues). Everything else holds. |
+| 2026-12-04 | 23:30 | Project Manager | Developer | User read the result and requested changes: close two gaps in both copies of `migration.md` (edge-extraction ownership; one message with two confirmations for `Contract release` and `Gate 0`). Details in User Validation And Approval. Then Quality re-reviews and the Project Manager presents again. |
 | 2026-12-04 | 22:35 | Architect | Quality | Orphan fragment fixed: the "Input from the User" lead-in is restored; the Open Quality Issues table is cleared. |
 | 2026-12-04 | 22:45 | Quality | Project Manager | Fix confirmed in ddc675e; judgment `proceed`, no open quality issue. Open: present the outcome to the User for validation. |
 
@@ -76,7 +77,7 @@ The User wants to migrate code with Syspilot. A Migration Contract gives the Act
 | Implementation and unit verification | yes | Developer | The Migration Contract text, the taken-over skills and their unit tests, with commands and results | complete |
 | Acceptance test design and results | yes | Tester | Black-box checks that trace to the observable outcome, with commands and results | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment is `proceed` and no open quality issue remains | proceed |
-| User validation and approval | yes | User | Observable outcome is accepted or changes are requested | pending |
+| User validation and approval | yes | User | Observable outcome is accepted or changes are requested | changes requested |
 | Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
 
 ## Architecture And Specification
@@ -277,7 +278,12 @@ Quality's `proceed` judgment verifies that the change is ready for validation; i
 
 Current responsibility remains with the User from Quality's handoff until the validation decision is recorded. The Project Manager's presentation and recording duties support that User-owned artifact; they do not make the Project Manager the validation owner or an intermediate responsibility relay.
 
-**Decision and evidence:** pending
+**Decision and evidence:** Changes requested by the User on 2026-12-04, after the Project Manager read `migration.md` and found two gaps. Both are to be fixed in both copies of `migration.md`, which stay identical:
+
+1. Edge extraction: the Architect specifies it in phase 2 (format `edges.tsv`, rules); the Developer writes the script; Quality reviews it as one of the two skeptical reviews. This becomes a row in the artifact table with owner and evidence.
+2. Start: `Contract release` and `Gate 0` stay two separate User rows. Both are asked in one message, in this order, as two separate confirmations, and both are recorded as rows. The text says so.
+
+Everything else is accepted. The Project Manager presents the outcome again after the fix and Quality's re-review.
 
 ## Closure
 
