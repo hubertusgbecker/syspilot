@@ -210,6 +210,13 @@ Every phase result carries evidence with these fields: phase, command or procedu
 - `unsupported` — the check cannot run in this setup; the row says why.
 - `not verified` — the check did not run; the row says why. It is never counted as `passed`.
 
+Besides the per-phase fields, the manifest records these facts once per migration, in the section Migration Facts of the instance. They do not change between phases, so they are not repeated in each phase row:
+
+- Source language and target language.
+- Migration mode: structure preserving or redesign, as decided in phase 0.
+- Environment: the toolchain versions used, such as compiler, runtime, build tool and formatter, and the operating system.
+- Licence of every generated artifact, one row per artifact, because artifacts may differ.
+
 ## Relation To Change
 
 The Migration Contract is the one process for the migration and carries the phases and their gates itself. For work on parts that are not migrated, it may start a Change Contract. That Change Contract has its own owner and gates and changes no phase or gate of the migration. The Change process keeps its meaning.
@@ -386,6 +393,24 @@ The handing-over actor appends one line as the last act before handing over, in 
 **Integration target:** {User-agreed repository and branch or other integration arrangement}<br>
 **Working branch:** {branch}<br>
 **Integration evidence:** {integrated commit and target; do not claim integration before it exists}
+
+## Migration Facts
+
+Entered once. The Research Actor enters the languages and the mode with the phase 0 verdict; the owner of each phase adds the toolchain versions it used and the licence of each artifact it generates.
+
+| Fact | Value |
+|---|---|
+| Source language | {language and version} |
+| Target language | {language and version} |
+| Migration mode | {structure preserving / redesign, as decided in phase 0} |
+
+| Environment item | Version |
+|---|---|
+| {operating system, compiler, runtime, build tool, formatter} | {version} |
+
+| Generated artifact | Licence |
+|---|---|
+| {artifact} | {licence} |
 
 ## Phase Evidence
 

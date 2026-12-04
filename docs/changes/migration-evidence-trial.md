@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Developer<br>
+**Current responsibility:** Technical Writer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -17,6 +17,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 |--|--|--|--|--|
 | 2026-12-04 | 23:37 | Project Manager | Architect | Contract release approved by the User; operation mode user-guided. Open: impact query and Affected Artifacts; the open row about an actor that knows only the Contract is still the User's decision. |
 | 2026-12-04 | 23:36 | Architect | Developer | Spec and VC 6 name the new manifest fields; Affected Artifacts dispositioned. Open: Developer adds the fields to both copies; trial fixes will need a spec check by the Architect. |
+| 2026-12-04 | 23:45 | Developer | Technical Writer | Manifest fields are in both copies (identical) with a new template section `Migration Facts`; tests and strict build pass. Open: documentation surfaces that name the manifest fields; trial fixes come later. |
 
 ## Intent And Outcome
 
@@ -59,7 +60,7 @@ The User wants to migrate real code with Syspilot. A Contract that was only read
 | Infrastructure impact | not applicable: no workflow, CI or packaging artifact changes | Admin | none | not applicable |
 | Product specification and architecture decisions | yes | Architect | Evidence fields and trial fixes are consistent with `SYSP_REQ_MIGRATION_CONTRACT`; Affected Artifacts dispositioned | complete |
 | User-facing documentation | yes | Technical Writer | Documentation that names the manifest fields is current; strict build passes | pending |
-| Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with the new fields and each trial fix; commands and results recorded | pending |
+| Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with the new fields and each trial fix; commands and results recorded | active |
 | Acceptance test design and results | yes | Tester | Acceptance tests cover the new fields; the trial runs outside the repository through all phases, repeated until a run shows no gap, at most five runs; findings and fixes recorded here, no trial material in the repository | pending |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results, and the final trial run; judgment `proceed`; no open quality issue | pending |
 | User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
@@ -114,17 +115,19 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 
 ## Implementation And Unit Verification
 
-**Status:** pending
+**Status:** manifest fields done; trial fixes pending
 
 ### Decisions And Evidence
 
 | Decision | Chosen approach | Relevant alternatives | Rationale and evidence |
 |---|---|---|---|
+| Where the facts are entered | New template section `Migration Facts` (three small tables: languages and mode, environment, artifact licences); the Evidence Manifest text names the fields | Add columns to each Phase Evidence row | Decision on once-per-migration in this Contract; the licence table has one row per artifact. Mode is read as structure preserving or redesign (open reading, see Decisions And Evidence). |
 
 ### Changed Artifacts And Verification
 
 | Artifact | Change | Verification evidence |
 |---|---|---|
+| Both copies of `migration.md` | Evidence Manifest names the fields; template section `Migration Facts` | Copies identical (`cmp`); 139 tests of migration, setup and adoption pass; strict docs build clean |
 
 ## Acceptance Testing
 
