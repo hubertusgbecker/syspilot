@@ -149,7 +149,8 @@ class GenericContractTests(unittest.TestCase):
             text = read(path)
             for value in SYSPILOT_SPECIFIC:
                 with self.subTest(document=str(path.relative_to(EXAMPLE_CONTRACTS)), value=value):
-                    self.assertNotIn(value, text)
+                    # A kit file name such as "00b-judge-setup.md" is not Syspilot's own setup.md.
+                    self.assertNotRegex(text, r"(?<![\w-])" + re.escape(value))
 
     def test_the_release_example_leaves_project_values_to_fill_in(self):
         text = read(EXAMPLE_CONTRACTS / "release.md")

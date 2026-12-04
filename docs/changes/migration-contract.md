@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Tester<br>
+**Current responsibility:** Quality<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -30,6 +30,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 23:50 | Project Manager | Architect | Second User validation: changes requested. New decision: phase procedures live in the Contract itself (reason in User Validation And Approval). Open: record the decision, check the source mapping against the kit, then Developer writes the Phase Procedures section; Tester and Quality follow. |
 | 2026-12-04 | 22:56 | Architect | Developer | Decisions 11 and 12 recorded; source mapping checked against the kit file, table in Decisions And Evidence. Open: Developer writes Phase Procedures and the source table in both copies of migration.md. |
 | 2026-12-04 | 23:00 | Developer | Tester | Phase Procedures (phases 0 to 7) and the source mapping table are in both copies of `migration.md`; Left Out extended. Two Tester checks conflict with the table (see Implementation section); the rest of the suite shows the 12 known failures. Open: adjust those checks, verify, then Quality. |
+| 2026-12-04 | 23:10 | Tester | Quality | Phase Procedures verified: 48 tests pass, strict build passes, full suite only the 12 known failures. Two checks adjusted (left-out names allowed in the source mapping; kit file names ignored by the generic-values check). |
 
 ## Intent And Outcome
 
@@ -270,7 +271,8 @@ Readings I made where the specification is open to two meanings; Architect and T
 | Standing rules, judge validation, Change relation, templates, result values (`_4`) | Text checked by fragment; the reading against the kit is Quality's (not automated) | passed (text); reading open for Quality | same tests |
 | Source, licence, left-out parts (`_5`) | Kit, licence name and URL in both copies; NOTICE and full Apache text present; no left-out artefact in the body or beside the Contract | passed | same tests |
 | Migration map CLI (`SYSP_VC_MIGRATION_MAP_1` to `_5`) | Black-box runs: chain, cycle, self-edge, duplicates, nodes, groups, manifest, bad inputs leave no output; stdlib only | passed | same tests; no defect found |
-| Regression | Full suite: 12 failures, the same ones the Developer recorded as present before this Change (contract statistics, tracked `.syspilot` files); one stale expectation fixed (`SYSP_DOC_EXAMPLE_CONTRACTS` now includes `SYSP_REQ_MIGRATION_CONTRACT`) | passed (no new failure) | `.venv/bin/python -m unittest discover -s tests` |
+| Phase Procedures (second User validation) | Every phase row 0 to 7 has a `### Phase N:` procedure heading in order | passed | `.venv/bin/python -m unittest tests.test_acceptance_migration_contract tests.test_migration_map`: 48 tests OK |
+| Regression | After the Phase Procedures: left-out check now excludes the source mapping, which names kit paths on purpose; generic-values check ignores kit file names such as `00b-judge-setup.md`. Full suite: 12 failures, the same ones the Developer recorded as present before this Change (contract statistics, tracked `.syspilot` files); one stale expectation fixed (`SYSP_DOC_EXAMPLE_CONTRACTS` now includes `SYSP_REQ_MIGRATION_CONTRACT`) | passed (no new failure) | `.venv/bin/python -m unittest discover -s tests` |
 
 Limits: the Developer's reading of `_3` (User also owns rows) is accepted. `_4` against the kit and the User's confirmation that the Contract can start a migration are not tested here.
 

@@ -183,7 +183,9 @@ class MigrationContractContentTest(unittest.TestCase):
         self.assertGreaterEqual(len(bullets), 7)
         for bullet in bullets:
             self.assertIn(":", bullet, bullet)
-        body = self.text.replace(section, "")
+        # The source mapping names the kit paths and says they are left out; that is the one other place.
+        mapping = self.text.split("## Source And Licence", 1)[1].split("\n## ", 1)[0]
+        body = self.text.replace(section, "").replace(mapping, "")
         for artefact in ("settings.json", "build_daemon", "queue_runner", "cost-log", "approvals.tsv", "depmap_"):
             with self.subTest(artefact=artefact):
                 self.assertNotIn(artefact, body)
@@ -197,6 +199,18 @@ class MigrationContractContentTest(unittest.TestCase):
     def test_contract_is_english_ascii_free_of_adopter_specifics(self):
         for term in ("hubertusgbecker", "enthali"):
             self.assertNotIn(term, self.text)
+
+
+class MigrationContractProceduresTest(unittest.TestCase):
+    """Phase Procedures, from the User's second validation: one procedure per phase row."""
+
+    def test_every_phase_row_has_a_procedure_heading_in_order(self):
+        text = read(EXAMPLE / "migration.md")
+        phases = [r for r in table_rows(canonical_template(text), "| Artifact or gate") if r[0].startswith("Phase ")]
+        section = text.split("## Phase Procedures", 1)[1].split("\n## ", 1)[0]
+        headings = re.findall(r"(?m)^### Phase (\d):", section)
+        self.assertEqual(headings, [str(n) for n in range(len(phases))])
+        self.assertEqual(len(phases), 8)
 
 
 class MigrationMapCliTest(unittest.TestCase):
