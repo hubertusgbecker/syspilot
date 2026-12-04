@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Architect<br>
+**Current responsibility:** Developer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -23,6 +23,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 23:48 | Architect | Developer | Run 1 triaged: all 22 accepted; decisions for licence files, skill formats, phase 3/4 reuse, Gate 4 edit, reviewer substitute and mode values are in Decisions And Evidence. Open: Developer applies fixes to both copies. |
 | 2026-12-04 | 23:58 | Developer | Tester | All 22 run-1 findings are fixed in both copies (identical); tests and strict build pass. Open: run 2 by a fresh agent with only `migration.md`; the Fix column of Trial findings is yours. |
 | 2026-12-04 | 23:58 | Tester | Architect | Run 2 (fresh agent, only `migration.md`) reached the end, parity 18 of 18, but 28 gaps; added under Trial findings. Open: triage (some are minor wording or environment), Developer fixes, run 3. |
+| 2026-12-05 | 00:08 | Architect | Developer | Run 2 triaged: all 28 accepted; five rows in Decisions And Evidence settle the ones that needed a choice. Open: Developer applies fixes to both copies. |
 
 ## Intent And Outcome
 
@@ -103,6 +104,12 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Finding "Gate 4 rulebook decision conflicts with final rulebook at Gate 3": one edit at Gate 4, for that decision only, logged | Standing rule 1 already allows amendment between batches; the edit follows it and stays logged. |
 | Finding "separate reviewer contexts impossible for one agent": minimum substitute is a fresh session with no shared history, run in sequence; if even that is impossible, a Deviation Log entry | It keeps the invariant (the reviewer has not seen the implementer's reasoning) without needing parallel workers. |
 | Finding "Operation Mode values refer to an absent template": list the allowed values inline | The values come from the Change process; the Developer copies them from `change.md` of this repository. |
+| Triage of trial run 2 (28 findings): all accepted with the proposed fix, except the rows below | Each fix closes a gap the run met when following the text. The Developer writes them in both copies. |
+| Run 2 "skill formats not readable without the skill": no change; the run 1 decision stands | The skill is a named prerequisite; the same gap was settled once and a second definition would drift. |
+| Run 2 "translator B blind to the rulebook impossible for one agent": the run 1 substitute applies (fresh session, no shared history, in sequence; else a Deviation Log entry) | One rule for both separation cases keeps the text short. |
+| Run 2 "pilot run versus translator A": pilot output is not reused as translator A output | The pilot tests the process; translator A must work under the stress test conditions. |
+| Run 2 "expected-divergence entry": the User approves it at the phase gate, not the Architect | An entry waives a parity claim; waivers are User decisions, and every entry is also logged in the Deviation Log. |
+| Run 2 "branch in a fresh repository": the Version control row names the branch; the default branch only if the User agrees | The branch is a gate-level fact of the instance, not a Contract default. |
 | Model or provider configuration is not an evidence field | Model tiers are outside the Contract; User agreed to the PM recommendation on 2026-12-04 |
 
 ## User-Facing Documentation
