@@ -10,6 +10,7 @@ The phase order, the standing rules, and the rulebook and inventory templates ar
 
 - Copyright 2026 Anthropic PBC, licensed under the Apache License, Version 2.0 (<https://www.apache.org/licenses/LICENSE-2.0>).
 - This text was reworded and shortened for Syspilot. Tool-specific parts of the kit are left out (see the section Left Out).
+- The licence text is in `LICENSES/Apache-2.0.txt` and the notice is in `NOTICE` of the Syspilot repository. A project that adopts this Contract keeps this section with it.
 
 Every file of the kit is accounted for below. Status is `Taken over` or `Left out`; the last column says where the content lands in this Contract, or why it is left out.
 
@@ -32,7 +33,6 @@ Every file of the kit is accounted for below. Status is `Taken over` or `Left ou
 | `templates/settings.json`, `templates/settings.README.md` | Left out | Tool permission file. |
 | `scripts/*` (`depmap_*`, `queue_runner.mjs`, `build_daemon.sh`) | Left out | One language, runtime or shell each; `make_manifest.py` is replaced by the skill `syspilot.migration-map`. |
 | `fixtures/`, `examples/`, `RUN-NOTES.md`, `LICENSE`, `.gitignore` | Left out | Receipts and test data of the kit; the licence is carried by `NOTICE` and `LICENSES/`. |
-- The licence text is in `LICENSES/Apache-2.0.txt` and the notice is in `NOTICE` of the Syspilot repository. A project that adopts this Contract keeps this section with it.
 
 ## Process Definition
 

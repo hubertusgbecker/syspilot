@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Developer<br>
+**Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -35,6 +35,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 23:35 | Quality | Project Manager | Both issues fixed in 1a6d229 and re-read; judgment `proceed`, no open quality issue. Open: present the outcome to the User again. |
 | 2026-12-04 | 23:12 | Developer | Quality | Both Quality issues fixed in both copies (identical): no gate inside a phase (Phase 2, 3, 4, 6 reworded to the one gate per phase), and the kit-run anecdotes are replaced by neutral statements. Tests (71) and strict docs build pass. Open: re-review. |
 | 2026-12-04 | 00:10 | Project Manager | Developer | User accepted at 2e21e0c with one condition: move the loose bullet under the source table into the licence list, in both copies. Then hand back to the Project Manager for closure; no new validation. |
+| 2026-12-04 | 23:10 | Developer | Project Manager | Condition of the third validation done: the loose licence bullet is now in the Source And Licence list above the table, in both copies (identical). 145 migration and setup tests and the strict docs build pass. Open: closure. |
 
 ## Intent And Outcome
 
