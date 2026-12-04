@@ -16,7 +16,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | Date | Time | From | To | Note |
 |--|--|--|--|--|
 | 2026-12-04 | 21:20 | Project Manager | Architect | Intent approved and Contract release approved by the User; operation mode user-guided. Open: Architect selects kit parts and builds the impact query; input is the Project Manager's proposal in Scope and the skill review below. |
-| 2026-12-04 | 22:40 | Architect | Admin | Kit selection, impact dispositions and decisions 1-10 recorded; User settled license, enforcement and Change relation. The new requirement and user story are not yet written (Developer). Admin: setup.md row and packaging of the Apache notice. |
+| 2026-12-04 | 22:17 | Architect | Admin | Kit selection, impact dispositions and decisions 1-10 recorded; User settled license, enforcement and Change relation. The new requirement and user story are not yet written (Developer). Admin: setup.md row and packaging of the Apache notice. |
 
 ## Intent And Outcome
 
