@@ -4,7 +4,9 @@
 # Dogfooding: syspilot uses itself
 # .syspilot/ is created by setup agent
 # ======================================
-.syspilot/
+.syspilot/*
+!.syspilot/setup-contract.md
+!.syspilot/project.toml
 .jarvis/
 .jarvis-v1/
 .jarvis-v2/
@@ -73,3 +75,4 @@ jarvis-*
 !packages/*/assets/**
 # END JARVIS MANAGED
 
+repomix-output*.xml
