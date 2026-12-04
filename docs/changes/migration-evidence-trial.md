@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Technical Writer<br>
+**Current responsibility:** Tester<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -18,6 +18,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 23:37 | Project Manager | Architect | Contract release approved by the User; operation mode user-guided. Open: impact query and Affected Artifacts; the open row about an actor that knows only the Contract is still the User's decision. |
 | 2026-12-04 | 23:36 | Architect | Developer | Spec and VC 6 name the new manifest fields; Affected Artifacts dispositioned. Open: Developer adds the fields to both copies; trial fixes will need a spec check by the Architect. |
 | 2026-12-04 | 23:45 | Developer | Technical Writer | Manifest fields are in both copies (identical) with a new template section `Migration Facts`; tests and strict build pass. Open: documentation surfaces that name the manifest fields; trial fixes come later. |
+| 2026-12-04 | 23:55 | Technical Writer | Tester | No documentation surface names the manifest fields, so no documentation changed. Open: acceptance tests and trial runs. |
 
 ## Intent And Outcome
 
@@ -59,7 +60,7 @@ The User wants to migrate real code with Syspilot. A Contract that was only read
 | Version control | yes | Project Manager | Branch `feature/migration-evidence-trial`, one commit on `origin/development` (b4a9d16); squash-integrated into `development` at closure | active |
 | Infrastructure impact | not applicable: no workflow, CI or packaging artifact changes | Admin | none | not applicable |
 | Product specification and architecture decisions | yes | Architect | Evidence fields and trial fixes are consistent with `SYSP_REQ_MIGRATION_CONTRACT`; Affected Artifacts dispositioned | complete |
-| User-facing documentation | yes | Technical Writer | Documentation that names the manifest fields is current; strict build passes | pending |
+| User-facing documentation | yes | Technical Writer | Documentation that names the manifest fields is current; strict build passes | complete |
 | Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with the new fields and each trial fix; commands and results recorded | active |
 | Acceptance test design and results | yes | Tester | Acceptance tests cover the new fields; the trial runs outside the repository through all phases, repeated until a run shows no gap, at most five runs; findings and fixes recorded here, no trial material in the repository | pending |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results, and the final trial run; judgment `proceed`; no open quality issue | pending |
@@ -95,13 +96,13 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 
 ## User-Facing Documentation
 
-**Status:** pending
+**Status:** complete
 
 ### Documentation Plan And Ownership
 
 | Documentation surface | `doc` Need | Requirements included | Status |
 |---|---|---|---|
-| Surfaces that list the manifest fields | to be determined by the Technical Writer | `SYSP_REQ_MIGRATION_CONTRACT` | pending |
+| none: no guide or `doc` Need names the manifest fields | none | `SYSP_REQ_MIGRATION_CONTRACT` | complete |
 
 ### Consultations And Factual Reviews
 
@@ -112,6 +113,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 
 | Artifact | Change | Verification evidence |
 |---|---|---|
+| none | `grep -rni manifest` over `docs/*.md`, the Example Contracts registry and `docs/syspilot/documentation` finds no mention of the manifest fields (only unrelated release-note lines); the Migration text added to methodology, customization and upgrade in the earlier Contract names no field | no file changed, so the strict build result of the Developer stays valid |
 
 ## Implementation And Unit Verification
 
