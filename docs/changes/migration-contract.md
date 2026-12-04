@@ -314,7 +314,7 @@ Keep this table synchronized with currently open issues. A missing automation is
 ## User Validation And Approval
 
 **Recorded by:** Project Manager<br>
-**Status:** pending
+**Status:** accepted
 
 Quality's `proceed` judgment verifies that the change is ready for validation; it does not validate user value. For an included validation, the Project Manager presents the observable outcome after receiving Quality's direct judgment and evidence. The User communicates the validation decision directly to the Project Manager, who records the decision and evidence. Another actor's forwarded claim does not establish the User's decision. If the user requests changes, the Project Manager transfers responsibility to an included artifact owner that can produce the required outcome.
 
