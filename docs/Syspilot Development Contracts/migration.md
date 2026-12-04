@@ -10,7 +10,7 @@ The phase order, the standing rules, and the rulebook and inventory templates ar
 
 - Copyright 2026 Anthropic PBC, licensed under the Apache License, Version 2.0 (<https://www.apache.org/licenses/LICENSE-2.0>).
 - This text was reworded and shortened for Syspilot. Tool-specific parts of the kit are left out (see the section Left Out).
-- The licence text is in `LICENSES/Apache-2.0.txt` and the notice is in `NOTICE` of the Syspilot repository. A project that adopts this Contract keeps this section with it. The adopter supplies both files: copy them from the Syspilot repository next to the adopted instance, or put an equivalent notice and licence text where the project keeps such files.
+- The licence text is in `LICENSES/Apache-2.0.txt` and the notice is in `NOTICE` of the Syspilot repository. A project that adopts this Contract keeps this section with it. The adopter supplies both files: copy them from the Syspilot repository next to the adopted instance, or put an equivalent notice and licence text where the project keeps such files. If the files cannot be supplied, record that in the Deviation Log and keep the name, the copyright line and the URL above in the instance. Links to other Contracts in this text are examples: when the linked file is absent, the statement stands without it.
 
 ## Process Definition
 
@@ -58,6 +58,7 @@ The paths below are the defaults. An adopter may change them in the instance, on
 | Dependency map | `migration/depmap/` (`edges.tsv`, `order.txt`, `cycles.txt`) | Phase 2 |
 | Gap inventory | `migration/inventory.tsv` | Phase 2 |
 | Judge harness | `migration/judge/` | Phase 1 |
+| Phase reports (feasibility verdict, build baseline, and the reports of later phases) | `migration/reports/phase-N.md` | Phases 0 to 7 |
 | Work manifest | `migration/manifest.tsv` | Phase 2 |
 | Stress-test report | `migration/stress-test/` | Phase 3 |
 | Translated output | the path the rulebook's naming rules dictate | Phase 4 |
@@ -78,7 +79,7 @@ Phase 0 decides this. If the migration is a redesign, three things change and on
 
 Owner: Research. Read-only toward the code under survey. The result is a report and a verdict; no code is written.
 
-1. Read the codebase and write what a migration to the target language would look like. Read-only commands (search, history, line counts) are allowed. No edits, no test runs, and one build, plus the typecheck if it is a separate command: the time of the current build is the baseline. If there is no build, record the baseline as `n/a` with the reason.
+1. Read the codebase and write what a migration to the target language would look like. Read-only commands (search, history, line counts) are allowed. No edits, no test runs, and one build, plus the typecheck if it is a separate command: the time of the current build is the baseline. If there is no build, record the baseline as `n/a` with the reason. The baseline is written in the phase 0 report and named in the `limits` of the phase 0 evidence row.
 2. Every claim gets a file path or a count that was actually gathered. Everything else is labeled an assumption. When the codebase is too big to read, sample it and say what was skipped.
 3. Start with the case for leaving: pain instances in this code, not the reputation of the language.
 4. Make three calls, each ending in one committed line that names the files that forced it. A call without file paths is no call.
@@ -98,22 +99,22 @@ The migration has no exit condition until a judge exists: one harness that evalu
 The judge runs against both implementations through the same external interface (command line, network call, file input and output, exported API), never through source-language internals. A test that imports an internal function dies with the old language and cannot judge anything. The command that runs the port is not known before phase 2 fixes the layout: write it as a placeholder in the harness and bind it in phase 2 or phase 4, recording the binding in Phase Evidence.
 
 1. **Categorize.** Confirm the phase 0 census against the source and classify every existing test as portable (an external call that both implementations answer) or internal-bound (depends on functions, private state or language features that will not exist in the target). Internal-bound tests are not judge material: note the behavior they guarded so it is not lost, and leave them behind. Report both counts as a file or search receipt, not a narrated total.
-2. **Rewrite for portability.** Convert the portable tests into assertions that run against old and new through the external interface: same inputs, same expected outputs, diffed mechanically. Where no test exists for a behavior the old code clearly has, write a real scenario; a small harness of a handful of real scenarios diffed against the original is enough. Then two reviewers, with disjoint batches, check that no rewrite weakened an assertion: a loosened tolerance, a dropped field, a "truthy" check where the original checked an exact value. A weakening confirmed against the original test is a bug in the rewrite; fix the harness and resample. If no original tests exist, the reviewers check instead that each expected value follows from the source code, citing the lines.
+2. **Rewrite for portability.** Convert the portable tests into assertions that run against old and new through the external interface: same inputs, same expected outputs, diffed mechanically. Where no test exists for a behavior the old code clearly has, write a real scenario; a small harness of a handful of real scenarios diffed against the original is enough. Then two reviewers, with disjoint batches, check that no rewrite weakened an assertion: a loosened tolerance, a dropped field, a "truthy" check where the original checked an exact value. A weakening confirmed against the original test is a bug in the rewrite; fix the harness and resample. If no original tests exist, the reviewers check instead that each expected value follows from the source code, citing the lines. The two reviewer batches are batches of tests, or of scenarios when no tests exist; if there are too few to split, both reviewers take all of them. A live diff against the old code is sufficient: stored expected values are not required.
 3. **Validate the judge against known answers.** A judge that was not tested is a guess. Run the whole harness against the original code: it must pass clean, and any failure is a bug in the judge, because the specification passes its own specification. Then run it against deliberately broken original code: mutate a handful of behaviors by hand (flip a comparison, drop an error path, change an output format) and confirm that the judge fails on each. Report both: N of N pass on the original, and one caught failure per injected mutation.
 
 Show the harness, the portable and internal-bound counts, the reviewer findings and both validation runs. Keep the harness under version control and keep it running until the end; phase 6 runs it. An accepted judge is amended only by the Tester, when a defect of the judge is shown. The amended judge is validated again against the original and against the defective variants, and the amendment is logged in the Deviation Log. Phase 7 uses the same rule when it adds a scenario.
 
 ### Phase 2: Map and rules
 
-Owner: Architect, with the Developer for the edge extraction and Quality for the reviews. Three parts, in this order, all inside this one phase: the dependency map, then the rulebook (from the Rulebook Template), then the gap inventory. The rulebook is drafted with the User, because the policy decisions are the User's; the Architect surveys the code for the facts. The consultation with the User happens as an extra message to the User before Gate 3; the User's answers are recorded in the Contract. The User still sets only gates.
+Owner: Architect, with the Developer for the edge extraction and Quality for the reviews. Three parts, in this order, all inside this one phase: the dependency map, then the rulebook (from the Rulebook Template), then the gap inventory. The rulebook is drafted with the User, because the policy decisions are the User's; the Architect surveys the code for the facts. The Project Manager sends one extra message to the User before Gate 3. It lists the open policy decisions of the rulebook draft, each with the Architect's recommendation. The answers are recorded in the Contract's decisions. The User still sets only gates.
 
 #### Dependency map
 
 The map orders all the work and is written for the agents that read it. It is not built by having agents read files and report imports, because that gives a different map every run, and a nondeterministic artifact cannot be verified.
 
 1. **Specify.** The Architect writes the specification of the edge extraction: the format of `edges.tsv` (columns `from` and `to`, one dependency per row, a row meaning that `from` depends on `to`) and the rules that decide what counts as an edge for this language: imports, include directives, build files. Only in-repo files are edges. Third-party, vendored and generated code are neither edges nor misses.
-2. **Write.** The Developer writes a deterministic script that follows the specification and emits one edge per row. Trial it on five files and check its output by hand before running it on everything. Keep it fast, because it is re-run constantly. Commit the script and write the map to a known path.
-3. **Compute.** The skill `syspilot.migration-map` computes the migration order and the cycles from `edges.tsv` by script, not by judgment: files with no in-repo dependencies first, working upward. Every component of more than one file is a cycle and migrates as one batch. Then condense the graph to the target's package or module boundaries (the skill's `--groups` option) and check for cycles again: a clean file graph does not mean a clean partition, and the partition is the level the compiler enforces. The skill `syspilot.migration-map` is a prerequisite of this phase: install it before step 3 (copy `.github/skills/syspilot.migration-map/` from the Syspilot repository), and read its documentation for the file formats; they are defined there once.
+2. **Write.** The Developer writes a deterministic script that follows the specification and emits one edge per row. Trial it on five files and check its output by hand before running it on everything. Keep it fast, because it is re-run constantly. Commit the script and write the map to a known path. If the codebase has fewer than five files, trial it on all of them.
+3. **Compute.** The skill `syspilot.migration-map` computes the migration order and the cycles from `edges.tsv` by script, not by judgment: files with no in-repo dependencies first, working upward. Every component of more than one file is a cycle and migrates as one batch. Then condense the graph to the target's package or module boundaries (the skill's `--groups` option) and check for cycles again: a clean file graph does not mean a clean partition, and the partition is the level the compiler enforces. The skill `syspilot.migration-map` is a prerequisite of this phase: install it before step 3 (copy `.github/skills/syspilot.migration-map/` from the Syspilot repository), and read its documentation for the file formats; they are defined there once. Draft the rulebook's naming section (section 4 of the template) before this step, because the manifest substitutions in step 6 encode it.
 4. **Review.** Two skeptical reviewers, in parallel, with separate contexts and disjoint samples, verify the map. Each takes 20 files: half random, drawn from non-overlapping halves of the file list, and half adversarial, with the categories split between them. One takes the largest and most macro-heavy files; the other takes platform-specific variants and generated files, to confirm that the script excludes them. For each file, the reviewer lists its direct in-repo dependencies from the source itself and returns rows with file and line evidence, not a verdict. The rows are diffed against the map in both directions: edges the script missed, and edges it invented. Each discrepancy is checked against the source line before the script is touched; only a confirmed one counts. If the codebase has fewer files than the samples need, each reviewer takes all files it can take without overlap, and the report says so.
 5. **Repair.** A confirmed discrepancy is a bug in the script, not in the map. Fix the script so it handles the pattern, not just the caught files, regenerate the whole map and resample with fresh reviewers and fresh files. A round is clean only when both reviewers come back empty in both directions. Stop after three failed rounds, or sooner when the same category keeps recurring, and bring the misses themselves to the User: usually the dependencies are not statically discoverable, and what to do then is the User's decision, not another script patch.
 6. **Manifest.** Once a round is clean, generate the work manifest from the order with the skill's `manifest` command; the `--sub` substitutions encode the rulebook's naming rules. Report the unit count from a line count of the file. A unit with no content to translate (an empty file, a file the target does not need) stays in the manifest, and its target is recorded as `none` by hand after the command ran; it counts as done and is not queued in phase 4.
@@ -124,7 +125,7 @@ Show the counts, the cycle list at both granularities and the file paths, not th
 
 The inventory is one flat table that translators search before they translate a file; nobody reads it top to bottom. It captures whatever the target language demands that the source let the team keep in their heads (the Gap Inventory Template names the columns). A draft rulebook exists first; the inventory records what its defaults will not cover.
 
-1. **Sweep.** Enumerate every site where the gap appears by search and script, not judgment, and write the list to a file with a count. Put the inventory at a fixed, committed path. Queue a rulebook rule that delegates these decisions to the inventory by path; the Architect applies it with the first amendment batch, because the rulebook is how every translator finds out that the inventory exists. The list is the definition of done: the inventory is complete when every site on it has a row, and not before. A site is one source line that the sweep matches.
+1. **Sweep.** Enumerate every site where the gap appears by search and script, not judgment, and write the list to a file with a count. Put the inventory at a fixed, committed path. The rulebook template already has section 5, which delegates these decisions to the inventory by path; fill in its path from the start, because the rulebook is how every translator finds out that the inventory exists. The list is the definition of done: the inventory is complete when every site on it has a row, and not before. A site is one source line that the sweep matches.
 2. **Work the list, complex cases first.** For each site, trace how the value actually flows through the code and propose the answer, citing the call sites that prove it: where it is created, where it changes, where it escapes.
 3. **Attack the entries.** Two skeptical reviewers, batched by file or structure, in parallel, in separate contexts, neither seeing the other's verdict, each citing the line that justifies the call. If a reviewer refutes an entry with evidence, revise once and resubmit; if it is still contested, the row is `UNKNOWN`.
 4. **No guessing.** An `UNKNOWN` row goes into the table with the question the User must answer, and still gets a deterministic translation: the most conservative form the target offers plus a greppable `TODO(port):` marker (standing rule 8). A translator who hits one ports it mechanically, and the open question survives as a searchable artifact instead of a stalled batch.
@@ -139,11 +140,11 @@ Show the counts, the `UNKNOWN` rows and the conflict list. The phase ends here; 
 Owner: Architect. Only for a structure-preserving migration; see Redesign instead of structure-preserving. Nothing translated here ships: the only output that survives is rule changes. Translating a few files twice to throw both away is the cost, and it buys the finding of a both-wrong bug that would otherwise replicate across the whole translation.
 
 1. **Choose the files by criteria, not taste.** Score candidates by how many of the rulebook's riskiest sections and gap-inventory rows they exercise, take the top three, and write the selection with its scores and line proof to the stress-test report. Easy files make a clean diff and a useless step.
-2. **Two translators in separate contexts and separate workspaces.** Translator A works in a throwaway copy that never merges. It follows the rulebook to the letter, cites the rule behind every nontrivial choice, and where the rulebook is silent it flags the silence inline instead of inventing policy. Translator B gets a scratch directory outside the repository that contains only the source files, copied out, so the rulebook and the inventory are not on disk to find, and one instruction: port these the way a fluent engineer of the target language would write them natively. B must never see the rulebook or learn that it exists; one glimpse and it stops being a baseline. The Developer works as translator.
+2. **Two translators in separate contexts and separate workspaces.** Translator A works in a throwaway copy that never merges. It follows the rulebook to the letter, cites the rule behind every nontrivial choice, and where the rulebook is silent it flags the silence inline instead of inventing policy. Translator B gets a scratch directory outside the repository that contains only the source files, copied out, so the rulebook and the inventory are not on disk to find, and one instruction: port these the way a fluent engineer of the target language would write them natively. B must never see the rulebook or learn that it exists; one glimpse and it stops being a baseline. The Developer works as translator. Where one agent has to play both translators, the substitute of standing rule 4 applies: translator B runs in a fresh session with no shared history, after translator A, and the rulebook is not available to it; if that is impossible, record a Deviation Log entry. The pilot run is a separate run: its output is never reused as translator A's output.
 3. **Diff inspector.** A third context sees everything. Run both outputs through the target's formatter first, so style noise never reaches it. Every remaining difference becomes one row: the quoted lines from both versions, the rule section it indicts or the gap it exposes where the rulebook was silent, and a verdict with evidence: rulebook right, native right, both defensible, or both wrong. The rulebook is the defendant, not the judge, but "native is wrong" must stay sayable: a difference the rulebook wins indicts nothing, and a report where every difference indicts a rule is as suspicious as one where none does.
 4. **Pilot run, in parallel.** Run the same files through the production pipeline exactly as phase 4 will use it: one implementer, two reviewers, one fixer, the same prompts and no special pilot version. The reviewers carry one extra standing question: did the implementer follow the rulebook, citing the section for every deviation. A translation that comes out right because the implementer quietly ignored the rules is a failed pilot; phase 4 depends on obedience, not on three files going well.
 5. **Queue amendments.** Every proposed rule change goes to the Architect with its evidence; nobody edits the rulebook inside the loop (standing rule 1). Round 1 ends at the amendment queue: show the queue and the adherence findings, not the translations, delete both workspaces and confirm the deletions in the report, and stop. Applying amendments is the Architect's act, after the phase has ended and before the re-round; a workflow that waits mid-run for a human is forbidden (standing rule 3).
-6. **Re-round.** After the amendments are applied, the procedure resumes from the files on disk: if round-1 artifacts exist in the stress-test folder, skip the file selection of step 1 for round 1 and run one more round on fresh files, weighted toward the sections that just changed, because re-running the same files only proves the patch, plus the pilot against the amended rules. Stop early if the same section is amended twice: that needs a decision of the User, not a third wording. The re-round ends the phase with the amendment queue, the adherence findings and the round-over-round difference. If a small codebase has no fresh files left, skip the re-round and log the skip in the Deviation Log.
+6. **Re-round.** After the amendments are applied, the procedure resumes from the files on disk: if round-1 artifacts exist in the stress-test folder, skip the file selection of step 1 for round 1 and run one more round on fresh files, weighted toward the sections that just changed, because re-running the same files only proves the patch, plus the pilot against the amended rules. Stop early if the same section is amended twice: that needs a decision of the User, not a third wording. The re-round ends the phase with the amendment queue, the adherence findings and the round-over-round difference. If a small codebase has no fresh files left, skip the re-round and log the skip in the Deviation Log. The amendments of a skipped re-round are applied before Gate 4, in a separate commit.
 
 The report ends with an estimated duration of phase 4, from the manifest size and the pilot's per-file timings.
 
@@ -161,7 +162,7 @@ Owner: Developer. By now the rulebook is the instruction: if this procedure need
 
 Owner: Developer. Skip when phase 4 already ran a cheap in-loop referee.
 
-1. **One survey build.** Run the build once over everything. Parse its diagnostics into a machine queue: one row per error with file, module, error code and message, sliced by module and ordered leaves to root by the dependency map. The error list is the queue; nobody re-derives it by judgment. A first build with zero errors ends the phase: the build output is the evidence, and steps 2 to 5 do not apply.
+1. **One survey build.** Run the build once over everything. Parse its diagnostics into a machine queue: one row per error with file, module, error code and message, sliced by module and ordered leaves to root by the dependency map. The error list is the queue; nobody re-derives it by judgment. A first build with zero errors ends the phase: the build output is the evidence, and steps 2 to 5 do not apply. Where the target has a separate typecheck command, one round runs the build and the typecheck together.
 2. **Fixers without compiler access.** Fixers work per module slice and write patches from the error text and the source alone. Reviewers check every fix under the same contract as phase 4. The review doubles each slice's cost, and the failure class it catches otherwise survives into the build.
 3. **One owner of the build.** Only the build's owner reruns the survey build, once per round, to produce the next queue; each round's output lands in a numbered file that fixers read. The transport (a watcher, a script, or a person running the command and saving the output) is the adopter's choice, recorded in the Admin row. Repeat until the error count is zero.
 4. **Recount mechanically.** After writing a file, a fixer counts its `TODO(port)` markers and checks the count against the `todos=` value of its status trailer. The count is the receipt; the trailer is the claim.
@@ -176,7 +177,7 @@ Owner: Tester. Two parts, the second one the judge's work.
 1. **Run it.** Hello world, then the smallest end-to-end command the product supports. Cheap proofs come before expensive ones.
 2. **Match behavior.** If the old tests hit the public surface, they were the judge from the start: run them against the new code, triage every failure by also running it against the old code (regression, inherited, or environment), and burn the queue down. If they import source-language internals, the portable harness of phase 1 is the judge: run it against both implementations and diff the results. Either way the old code is the executable specification (standing rule 7), the judge was validated against broken code before it was trusted, and it has been kept running the whole migration.
 3. **Debug the judge before believing it.** Divergences can come from the comparator, for example whitespace handling or a serializer that turns not-a-number and infinity into null. A judge that fails everything is usually broken, not right.
-4. **Done condition.** Every test of the judge passes, and the original suite has been re-run on the original code with zero inherited failures. Both counts are recorded in Phase Evidence. For a redesign with no inherited suite, the gate is the judge's scenario list, signed off by the User.
+4. **Done condition.** Every test of the judge passes, and the original suite has been re-run on the original code with zero inherited failures. Both counts are recorded in Phase Evidence. For a redesign with no inherited suite, the gate is the judge's scenario list, signed off by the User. The closure count is this phase 6 count. A later phase 7 fix of a real defect makes the judge fail by design for that scenario; that is recorded as an expected-divergence entry, and the closure record states the phase 6 count and the entries.
 
 ### Phase 7: Post-parity
 
@@ -184,7 +185,7 @@ Owner: Developer. Starts only after the done condition of phase 6, never alongsi
 
 1. **Collect.** Collect every `BUG(port)`, `TODO(port)` and `PERF(port)` marker from the target tree by search, not from memory, and open the report with the per-marker counts as a receipt: the search output, not a narrated total.
 2. **Classify.** Each marker is either fix now, document and close, or obsolete (a marker that rests on an assumption the old code refutes; it comes out with the evidence), with one line of reasoning per call. A document-and-close row gets its resolution written next to the marker, and the marker comes out in one reviewed change.
-3. **One marker, one change.** Every fix-now ships as its own flagged change. Each re-runs the judge and proves that the only behavior that changed is the marked defect; a fix that moves any other output is two changes and a failed review. Reviewers are Quality reviewers. If a fix needs a judge scenario that does not exist, the Tester adds it on the Developer's request before the fix.
+3. **One marker, one change.** Every fix-now ships as its own flagged change. Each re-runs the judge and proves that the only behavior that changed is the marked defect; a fix that moves any other output is two changes and a failed review. Reviewers are Quality reviewers. If a fix needs a judge scenario that does not exist, the Tester adds it on the Developer's request before the fix. A fix of a real defect makes the judge fail for the changed behavior by design: add an expected-divergence entry for exactly that scenario. The User approves each entry at the phase gate, because an entry waives a parity claim, and every entry is also logged in the Deviation Log.
 4. **Recurring markers indict the rulebook.** Queue the amendment for the Architect, as in phase 5.
 
 Show the classification table and the per-fix results. Nothing merges before the User signs off.
@@ -199,12 +200,12 @@ The reason follows each rule; disagree with the reason, not only the rule.
 4. **Reviewers are adversarial, separate and read-only.** Quality supplies two reviewers per unit in separate contexts; each assumes the work is wrong and changes nothing. Every finding cites a rule or a source line. A third review rules on disagreements and defaults to not confirmed. Fixers apply confirmed findings only. Where parallel workers are not possible, the minimum substitute is a fresh session with no shared history, run in sequence; if even that is not possible, the reviewer records a Deviation Log entry. Reason: a reviewer who shares context with the author tends to confirm the author.
 5. **Expensive operations run only in their phase.** The compiler, long test runs and mutating version control commands are not run inside translation loops; the survey build belongs to phase 5 and the parity referee to phase 6. If a block stops an actor, the actor escalates and does not route around it. The adopting project decides how the rule is enforced (the Admin row of the artifact table records it). Reason: the principle is portable, the enforcement is tool-specific.
 6. **Recurring failures move upstream.** Fix one instance. When the same failure appears twice more, stop fixing instances, name the rule that produced it, queue the amendment, and propose regenerating the slice that rule touched.
-7. **The old code is the specification.** It stays runnable until behavior matching is done. When a test fails on the new code, run it on the old code before classifying it: old fails too means inherited. Never skip, delete or weaken a test to shrink a queue.
+7. **The old code is the specification.** It stays runnable until behavior matching is done. When a test fails on the new code, run it on the old code before classifying it: old fails too means inherited. Never skip, delete or weaken a test to shrink a queue; the only exception is an expected-divergence entry approved by the User (phase 7).
 8. **Unknown is an answer.** When neither rulebook nor inventory decides a question, translate to the most conservative form the target offers, leave a greppable `TODO(port):` marker with the open question, and keep going.
 
 ## Evidence Manifest
 
-Every phase result carries evidence with these fields: phase, command or procedure, commit, result, and limits. A result has exactly one status: The `commit` field names the commit that holds the evidence artifact; the evidence row itself may be committed later. Commit once per gate row and once per phase evidence row, so that each can be found in the history.
+Every phase result carries evidence with these fields: phase, command or procedure, commit, result, and limits. The `commit` field names the commit that holds the evidence artifact; the evidence row itself may be committed later. Commit once per gate row and once per phase evidence row, so that each can be found in the history. Figures that a procedure asks to report, such as the unit count and the estimated duration of the next phase, go in `limits`. A result has exactly one status:
 
 - `passed` — the check ran and met its condition.
 - `failed` — the check ran and did not meet its condition.
@@ -252,6 +253,8 @@ Phase 2 creates the rulebook from this template. The meta-rule: if two agents co
   unless a rule says otherwise. Translating, not improving.
   (For a redesign, replace this section with the design document.)
 - Drafts need not compile; the compiler runs in phase 5 only.
+- In-loop referee: {none, the build runs in phase 5; or the cheap typecheck
+  command that runs inside the loop}. Chosen once at Gate 4 (phase 4).
 - First pass optimizes for correct translation. Known slow but faithful code
   is marked PERF(port): with one line on the faster version.
 
@@ -289,6 +292,7 @@ Done is a file on disk, so these rules make the run resumable.
 Decisions about {the gap} are looked up in the inventory, not made by
 translators. A missing site is an inventory defect: flag it, apply the
 unknown rule, keep going.
+Classification vocabulary: {the Architect's list of classes for the gap, fixed before the sweep, plus UNKNOWN}.
 
 ## 6. Per-file obligations
 Each translated file ends with a status trailer
@@ -314,13 +318,15 @@ When the source shares one error sentinel across failure kinds, each guard row s
 
 ## Initialization And Handoffs
 
-1. Tailor a copy of the canonical template at the agreed instance path; record intent, source and target language, units of work, the structure-preserving or redesign scope once phase 0 has decided it, and the agreed Operation Mode.
+1. Tailor a copy of the canonical template at the agreed instance path; record intent, source and target language, units of work, the structure-preserving or redesign scope once phase 0 has decided it, and the agreed Operation Mode. Create the instance folder if it does not exist.
 2. Present the instance to the User and ask for `Contract release` and `Gate 0` in one message, in this order, as two separate confirmations. They stay two User rows, and each is recorded in its own row. The answer to one is never read as the answer to the other. No phase starts before both are `approved`.
 3. Commit the initialized instance and hand it to Research for phase 0.
 4. At each gate the phase owner commits its evidence and hands the Contract to the Project Manager, who presents it to the User. The User sets the gate. The Project Manager then hands the Contract to the owner of the next phase.
-5. Quality reviews as the standing rules describe and communicates its `proceed` judgment and evidence directly to the Project Manager before the Project Manager presents the outcome to the User for validation.
+5. Quality reviews as the standing rules describe and communicates its `proceed` judgment and evidence directly to the Project Manager before the Project Manager presents the outcome to the User for validation. After phase 7 the closing sequence is: documentation by the Technical Writer, then the Quality review, then the Project Manager presents the outcome to the User for validation, then closure.
 
-Each handoff commits the current Contract state, its Handover log entry, and related artifacts before sending the Contract path and the commit. The receiving actor reads its context, role card, and Contract and verifies the committed `Current responsibility` before ACK.
+A row cannot hold the hash of its own commit. Use two commits: first the evidence artifact, then the row and the handover entry that name the first commit. Each handoff commits the current Contract state, its Handover log entry, and related artifacts before sending the Contract path and the commit. The receiving actor reads its context, role card, and Contract and verifies the committed `Current responsibility` before ACK.
+
+Header status transitions: `proposed` to `active` when the User approves `Contract release`; `active` to `blocked` when a blocker is recorded, and back to `active` when it is resolved; `active` to `review` when phase 7 is complete and the documentation is done; `review` to `accepted` when the User accepts the outcome; `accepted` to `closed` at closure.
 
 ## Canonical Template
 
@@ -400,8 +406,8 @@ The handing-over actor appends one line as the last act before handing over, in 
 
 **Status:** pending | integrated<br>
 **Integration target:** {User-agreed repository and branch or other integration arrangement}<br>
-**Working branch:** {branch}<br>
-**Integration evidence:** {integrated commit and target; do not claim integration before it exists}
+**Working branch:** {branch; the default branch only if the User agrees}<br>
+**Integration evidence:** {integrated commit and target, the commit before the final Contract commit, because a commit cannot contain its own hash; do not claim integration before it exists}
 
 ## Migration Facts
 
@@ -411,6 +417,7 @@ Entered once. The Research Actor enters the languages and the mode with the phas
 |---|---|
 | Source language | {language and version} |
 | Target language | {language and version} |
+| Batch size of phase 4 | {units per batch} |
 | Migration mode | {structure preserving / redesign, as decided in phase 0} |
 
 | Environment item | Version |
@@ -447,6 +454,7 @@ Keep only current issues; resolve each through its artifact owner. At closure th
 
 | Artifact | Current issue | Required outcome |
 |---|---|---|
+| None | none | none |
 
 ## User Validation
 
