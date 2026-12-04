@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Tester<br>
+**Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -31,6 +31,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 00:40 | Tester | Architect | Run 4 (fresh agent, only `migration.md`) reached the end, judge 17 of 17, 15 gaps; added under Trial findings. Open: triage, Developer fixes, run 5. Runs used: 4 of 5; after run 5 with a gap the Project Manager asks the User. |
 | 2026-12-05 | 00:26 | Architect | Developer | Run 4 triaged: 15 accepted; five settled in Decisions And Evidence. Open: Developer applies fixes to both copies and checks that earlier fixes landed. |
 | 2026-12-05 | 00:28 | Developer | Tester | Run-4 findings are fixed in both copies (identical); earlier fixes (skill fallback sentence added, Gate 4 referee edit and judge amendment already present) checked; tests and strict build pass. Open: run 5 by a new fresh agent with only `migration.md`. |
+| 2026-12-05 | 01:00 | Tester | Project Manager | Run 5 of 5 (fresh agent, only `migration.md`) reached the end, judge 18 of 18, but 11 gaps remain under Trial findings. The limit of five is reached: please ask the User how to proceed. Gaps per run: 22, 28, 14, 15, 11. |
 
 ## Intent And Outcome
 
@@ -180,7 +181,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Scenario | Traces to | Result | Evidence |
 |---|---|---|---|
 | Evidence Manifest lists language, mode, environment and generated-artifact licences | Observable outcome 1 | passed | `.venv/bin/python -m unittest tests.test_acceptance_migration_contract`: 44 tests OK (`SYSP_VC_MIGRATION_CONTRACT_6`) |
-| Trial migration run through all phases and gates, repeated until no gap | Observable outcome 2 | run 1: 22 gaps, fixed; run 2 by a fresh agent with only `migration.md`: all phases and gates reached, parity 18 of 18, 28 gaps, fixed; run 3 by a fresh agent: all phases and gates reached, judge 14 of 14, 14 gaps, fixed; run 4 by a fresh agent: all phases and gates reached, judge 17 of 17, 15 gaps found; fixes open | Findings table below; baseline of the work tree recorded before run 1 |
+| Trial migration run through all phases and gates, repeated until no gap | Observable outcome 2 | run 1: 22 gaps, fixed; run 2 by a fresh agent with only `migration.md`: all phases and gates reached, parity 18 of 18, 28 gaps, fixed; run 3 by a fresh agent: all phases and gates reached, judge 14 of 14, 14 gaps, fixed; run 4 by a fresh agent: all phases and gates reached, judge 17 of 17, 15 gaps, fixed; run 5 by a fresh agent: all phases and gates reached, judge 18 of 18, 11 gaps found. Fifth run still shows gaps: the limit is reached and the User decides how to proceed | Findings table below; baseline of the work tree recorded before run 1 |
 | No trial file in the working tree or the history | Observable outcome 3 | pending | |
 
 ### Trial findings
@@ -268,6 +269,17 @@ Each row is a gap found by a trial run and its fix. Write findings in general te
 | 4 | Handoff | Order of evidence, row, handover and gate commits unstated | Proposed: State the order per gate |
 | 4 | Deviation Log | `Sanctioned by` for a reviewer's own rule 4 substitute | Proposed: The reviewer's name with the reason |
 | 4 | Init | Admin row has no completion point | Proposed: Complete before the Contract release request |
+| 5 | 0, Gate 1 | A verdict that says `build the judge first` has no route to phase 1 | Proposed: Allow `migrate, judge first` as a `migrate` verdict |
+| 5 | 2 | Skill formats still only in the skill (fifth run with this finding) | Proposed: Define the three file formats and `--sub` in the Contract |
+| 5 | 2 | Draft order needs naming and classification vocabulary and section 5 before the map | Proposed: Draft rulebook sections 4 and 5 first, the rest after the map |
+| 5 | 3, 4 | Reuse of phase 3 output contradicts a throwaway copy that never merges | Proposed: Drop the reuse sentences or say what may ship |
+| 5 | Gates 2, 3 | `Accepted` has no accepting actor or place | Proposed: Name the actor, for example Quality `proceed`, in the evidence row |
+| 5 | 1 | Judge command placeholder cannot be bound in phase 4: no binary before the build | Proposed: Bind after the first successful build |
+| 5 | 4 | Scaffolding files such as module files are neither unit nor rule | Proposed: Allow scaffold entries in the manifest |
+| 5 | 7 | TODO fixes versus expected-divergence entries; `one marker one change` versus document-and-close | Proposed: Divergence entries for BUG(port) fixes only; one change per marker including document-and-close |
+| 5 | Handoff | Which commit carries the header change and the Project Manager's log line at a gate | Proposed: The gate decision commit carries both |
+| 5 | Init, 2, Template | Quality `proceed` at every gate or only at closure; review wording `specification` versus `source`; Source And Licence section absent from the template | Proposed: State which; align the wording; add a pointer to the template |
+| 5 | Rules | Sequential passes for fewer than five files (low) | Proposed: Note that sequential passes on disjoint halves are acceptable |
 
 ## Quality Review
 
