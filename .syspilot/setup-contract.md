@@ -1,6 +1,6 @@
 # Pristine Syspilot Setup
 
-**Status:** verified<br>
+**Status:** handed off<br>
 **Executor:** Admin<br>
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
@@ -280,7 +280,7 @@ The mandatory gates are the Phase 5 rows. The row `PM handoff` is a delivery row
 | Gate Project preservation | passed | `git diff 0dd7d24` shows only `.gitignore` (approved), this record, `docs/index.rst` (approved); untracked files are declared outputs. |
 | Mandatory verification | passed | All eight Phase 5 gates passed by the Admin, see the gate rows above. |
 | Project commit | passed | dd6f2c0 on `setup/syspilot-v0.12.0`, merged into `development` in 963e36b (`--no-ff`, as the User chose); unrelated untracked `repomix-output-code-migration-kit.xml` not staged. |
-| PM handoff | pending | Project commit: Setup branch committed in dd6f2c0 and merged into `development` with `--no-ff` in 963e36b; handoff commit and message follow. |
+| PM handoff | passed | Project Manager acknowledged and explained the ontology (types, statuses, links); User confirmed it fits the project. Project commit: Setup branch committed in dd6f2c0 and merged into `development` with `--no-ff` in 963e36b; handoff commit and message follow. |
 
 ## Notes for the Admin
 
