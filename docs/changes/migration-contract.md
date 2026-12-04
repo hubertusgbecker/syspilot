@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Architect<br>
+**Current responsibility:** Quality<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -22,6 +22,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 22:50 | Technical Writer | Tester | Migration is named in methodology, customization and upgrade; the four `doc` Needs include `SYSP_REQ_MIGRATION_CONTRACT`; the five other doc surfaces need no change. Docs build passes with `-W`. |
 | 2026-12-04 | 22:55 | Tester | Quality | 47 acceptance and map tests pass, no defect found; no new failure in the full suite (12 known). One stale test expectation fixed. Check `_4` against the kit is yours. |
 | 2026-12-04 | 23:10 | Quality | Architect | Review done; one open issue: the Architecture section holds an orphan sentence fragment (see Open Quality Issues). Everything else holds. |
+| 2026-12-04 | 22:35 | Architect | Quality | Orphan fragment fixed: the "Input from the User" lead-in is restored; the Open Quality Issues table is cleared. |
 
 ## Intent And Outcome
 
@@ -113,7 +114,7 @@ Every ID the five queries reported, one row each (the table above gives the reas
 | `SYSP_DOC_EXAMPLE_CONTRACTS`, `SYSP_DOC_METHODOLOGY`, `SYSP_DOC_CUSTOMIZATION`, `SYSP_DOC_UPGRADE` | Technical Writer decides (see above). |
 | `SYSP_DOC_CHANGE_CONTRACT`, `SYSP_DOC_BRANCHING`, `SYSP_DOC_OPERATIONS`, `SYSP_DOC_PRODUCT_MODEL`, `SYSP_DOC_EXAMPLE_ACTORS` | Reached through Change, Release or Handling; Technical Writer checks whether they list the Contract set. Architect expects no change. |
 
- a draft Skill `syspilot.code-migration` that the User finds useful. It was written for a "Reuse Intelligence Actor" and adapts the kit to Jarvis. Only its `SKILL.md` was provided; the adapter scripts it names (`adapter/workspace.py`, `fetch_kit.py`, `approve.py`, `build_daemon.py`) were not seen. Its own status says it is not operational.
+**Input from the User (2026-12-04):** a draft Skill `syspilot.code-migration` that the User finds useful. It was written for a "Reuse Intelligence Actor" and adapts the kit to Jarvis. Only its `SKILL.md` was provided; the adapter scripts it names (`adapter/workspace.py`, `fetch_kit.py`, `approve.py`, `build_daemon.py`) were not seen. Its own status says it is not operational.
 
 Project Manager's reading, for the Architect to confirm or reject:
 
@@ -264,7 +265,7 @@ Keep this table synchronized with currently open issues. A missing automation is
 
 | Artifact | Current issue | Required outcome |
 |---|---|---|
-| Architecture And Specification, line 115 | A sentence fragment starts with "a draft Skill `syspilot.code-migration` ..." and has no subject or context, so the reader cannot tell who received the draft or why it matters (Actor Authoring Discipline: write the reason with the claim) | Architect completes the sentence or removes it, and keeps the reading that follows it coherent |
+| None | | |
 
 ## User Validation And Approval
 
