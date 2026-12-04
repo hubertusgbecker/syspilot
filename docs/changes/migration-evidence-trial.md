@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Tester<br>
+**Current responsibility:** Architect<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -23,6 +23,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 23:48 | Architect | Developer | Run 1 triaged: all 22 accepted; decisions for licence files, skill formats, phase 3/4 reuse, Gate 4 edit, reviewer substitute and mode values are in Decisions And Evidence. Open: Developer applies fixes to both copies. |
 | 2026-12-04 | 23:58 | Developer | Tester | All 22 run-1 findings are fixed in both copies (identical); tests and strict build pass. Open: run 2 by a fresh agent with only `migration.md`; the Fix column of Trial findings is yours. |
 | 2026-12-04 | 23:58 | Tester | Architect | Run 2 (fresh agent, only `migration.md`) reached the end, parity 18 of 18, but 28 gaps; added under Trial findings. Open: triage (some are minor wording or environment), Developer fixes, run 3. |
+| 2026-12-05 | 00:20 | Tester | Architect | Run 3 (fresh agent, only `migration.md`) reached the end, judge 14 of 14, 14 gaps; added under Trial findings. Open: triage, Developer fixes, run 4. Runs used: 3 of 5. |
 | 2026-12-05 | 00:08 | Architect | Developer | Run 2 triaged: all 28 accepted; five rows in Decisions And Evidence settle the ones that needed a choice. Open: Developer applies fixes to both copies. |
 | 2026-12-05 | 00:25 | Developer | Tester | All 28 run-2 findings are fixed in both copies (identical); tests and strict build pass. Open: run 3 by a new fresh agent with only `migration.md`. |
 
@@ -159,7 +160,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Scenario | Traces to | Result | Evidence |
 |---|---|---|---|
 | Evidence Manifest lists language, mode, environment and generated-artifact licences | Observable outcome 1 | passed | `.venv/bin/python -m unittest tests.test_acceptance_migration_contract`: 44 tests OK (`SYSP_VC_MIGRATION_CONTRACT_6`) |
-| Trial migration run through all phases and gates, repeated until no gap | Observable outcome 2 | run 1: 22 gaps, fixed; run 2 by a fresh agent with only `migration.md`: all phases and gates reached, parity 18 of 18, 28 gaps found; fixes open | Findings table below; baseline of the work tree recorded before run 1 |
+| Trial migration run through all phases and gates, repeated until no gap | Observable outcome 2 | run 1: 22 gaps, fixed; run 2 by a fresh agent with only `migration.md`: all phases and gates reached, parity 18 of 18, 28 gaps, fixed; run 3 by a fresh agent: all phases and gates reached, judge 14 of 14, 14 gaps found; fixes open | Findings table below; baseline of the work tree recorded before run 1 |
 | No trial file in the working tree or the history | Observable outcome 3 | pending | |
 
 ### Trial findings
@@ -218,6 +219,20 @@ Each row is a gap found by a trial run and its fix. Write findings in general te
 | 2 | Evidence Manifest | Sentence before the status list is punctuated as if the list were missing | Proposed: Fix punctuation |
 | 2 | 1 | Batch rule for assertion review has no unit when no tests exist; limit of a handful | Proposed: Apply the rule to scenarios |
 | 2 | 1, 6 | Live diff against the old code versus stored expected values | Proposed: Say a live diff is sufficient |
+| 3 | 2 | Skill output formats have no fallback when the skill is absent | Proposed: State minimal formats inline or a fallback |
+| 3 | 3 | Translator B needs a directory outside the repository when the repository is the whole working area | Proposed: A separate unversioned directory without the rulebook, deleted afterwards, is enough |
+| 3 | 3, 4 | `Nothing translated here ships` contradicts reuse of phase 3 translations in phase 4 | Proposed: Remove the reuse sentence or relax the rule |
+| 3 | 3 | Pilot has no stated purpose and cannot be separate for one agent | Proposed: Define a minimal pilot, or let the first unit of phase 4 serve |
+| 3 | 2 | Adversarial sample categories do not exist in a small codebase | Proposed: Record that no file fits and take what exists |
+| 3 | 1 | Validation against the original is old against old with a live diff and proves nothing | Proposed: State that the mutant runs carry the validation, or require stored values for them |
+| 3 | 2, Gate 3 | User message before Gate 3 and the draft with the User have no point in time or place for answers | Proposed: Name when it is sent and where answers are recorded |
+| 3 | 2 | Sweep patterns can miss or over-match; reviews check rows only | Proposed: Add a reviewer question about the sweep patterns |
+| 3 | 2, 3 | `No translator starts before Gate 3` is loose | Proposed: Say no translation for shipping starts before Gate 4 |
+| 3 | 4 | In-loop referee decision at Gate 4 is easy to miss | Proposed: Make it a row in the Gate 4 completion evidence |
+| 3 | Handoff | Same owner in consecutive phases forces an owner-to-owner log row | Proposed: State whether the row is required |
+| 3 | Template | Version Control and Infrastructure rows have no completion point | Proposed: Say when they are completed |
+| 3 | 6, 7 | Final judge total after phase 7 has no field | Proposed: Add a Phase Evidence field for the current judge total |
+| 3 | 7 | A marker partly fixable has no rule | Proposed: A marker may be split into several rows |
 
 ## Quality Review
 
