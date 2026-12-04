@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Architect<br>
+**Current responsibility:** Admin<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -16,6 +16,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | Date | Time | From | To | Note |
 |--|--|--|--|--|
 | 2026-12-04 | 21:20 | Project Manager | Architect | Intent approved and Contract release approved by the User; operation mode user-guided. Open: Architect selects kit parts and builds the impact query; input is the Project Manager's proposal in Scope and the skill review below. |
+| 2026-12-04 | 22:40 | Architect | Admin | Kit selection, impact dispositions and decisions 1-10 recorded; User settled license, enforcement and Change relation. The new requirement and user story are not yet written (Developer). Admin: setup.md row and packaging of the Apache notice. |
 
 ## Intent And Outcome
 
@@ -63,7 +64,7 @@ The User wants to migrate code with Syspilot. A Migration Contract gives the Act
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate. Approved by the User in chat on 2026-12-04 | approved |
 | Version control | yes | Project Manager | Branch `feature/migration-contract`; squash-integrated into `development` at closure | active |
 | Infrastructure impact | yes | Admin | Check whether setup inventory, packaging, skill installation or CI must list the new Contract and skills | pending |
-| Product specification and architecture decisions | yes | Architect | Selection of kit parts with reasons, Contract structure, and role of each Actor; specification artifacts linked and checked | active |
+| Product specification and architecture decisions | yes | Architect | Selection of kit parts with reasons, Contract structure, and role of each Actor; specification artifacts linked and checked | complete |
 | User-facing documentation | yes | Technical Writer | Documentation that names the Contract is coherent and user-oriented; documentation builds cleanly | pending |
 | Implementation and unit verification | yes | Developer | The Migration Contract text, the taken-over skills and their unit tests, with commands and results | pending |
 | Acceptance test design and results | yes | Tester | Black-box checks that trace to the observable outcome, with commands and results | pending |
@@ -73,7 +74,7 @@ The User wants to migrate code with Syspilot. A Migration Contract gives the Act
 
 ## Architecture And Specification
 
-**Status:** active
+**Status:** complete
 
 ### Affected Artifacts
 
@@ -85,10 +86,29 @@ Impact query (built docs, `--no-build`, depth 1, direction both): `python .githu
 | `SYSP_REQ_CONTRACT_DOCUMENTS`, `SYSP_REQ_CONTRACT_HANDLING` | Unchanged: the new Contract is one more process under them. A new requirement specializes `SYSP_REQ_CONTRACT_DOCUMENTS`, as `SYSP_REQ_PROCESS_MAINTENANCE` does. |
 | `SYSP_REQ_CHANGE_CONTRACT` and its children | Unchanged: the Change Contract keeps its meaning. |
 | `SYSP_REQ_PROCESS_MAINTENANCE`, `SYSP_REQ_RELEASE_CONTRACT` | Peers and pattern: Process Maintenance is the nearest form (optional, example-only, gains authority when installed). Not edited. |
-| `SYSP_DOC_EXAMPLE_CONTRACTS`, `SYSP_DOC_METHODOLOGY`, `SYSP_DOC_CUSTOMIZATION`, `SYSP_DOC_UPGRADE` | Technical Writer decides; they link the Example Contracts and Contract set. |
+| `SYSP_DOC_EXAMPLE_CONTRACTS`, `SYSP_DOC_METHODOLOGY`, `SYSP_DOC_CUSTOMIZATION`, `SYSP_DOC_UPGRADE` | Technical Writer decides. Text that names Process Maintenance and may need the new Contract beside it: `docs/methodology.md` line 56, `docs/customization.md` line 26, `docs/upgrade.md` line 68. |
+| `docs/Syspilot Contracts/setup.md` (selection table, line 63) | Changes, Admin and Developer: the table lists each optional Contract with its file and dependencies; without a row Setup does not install the Migration Contract. Row: Migration, `migration.md`, optional, Contract Documents and Change Process. |
+| `SYSP_VC_EXAMPLES_1` to `_6` | Apply to the new file (they check inventory, links and strict build of the Example Contracts); Developer and Tester confirm each one's text against the added file. |
+| Tests naming `process-maintenance` | Change, Developer and Tester: `tests/test_acceptance_setup_examples.py` (lines 21, 28: file inventory and dependency map), `tests/test_acceptance_setup_feedback_2.py` (lines 32-33: selection sets), `tests/test_acceptance_adoption_feedback.py` (line 54, 102 and others). They enumerate the Example Contracts and break when `migration.md` is added; Developer and Tester decide per test whether it is extended or stays. |
+| Both registries `docs/Example Contracts/index.md` and `docs/Syspilot Development Contracts/index.md` | Both get an entry (list and toctree in the development registry); `docs/Syspilot Contracts/index.md` is Syspilot's active registry and is not an install source, so it is not changed. |
 | Requirements of the nine Actors | Unchanged: no role card names Change or Release; cards say "the applicable Contract" (Admin, Quality, Technical Writer) or nothing (the other six). The Actor roles are declared in the Migration Contract's artifact table, which is the single statement of ownership. |
 
-**Input from the User (2026-12-04):** a draft Skill `syspilot.code-migration` that the User finds useful. It was written for a "Reuse Intelligence Actor" and adapts the kit to Jarvis. Only its `SKILL.md` was provided; the adapter scripts it names (`adapter/workspace.py`, `fetch_kit.py`, `approve.py`, `build_daemon.py`) were not seen. Its own status says it is not operational.
+Every ID the five queries reported, one row each (the table above gives the reasoning for the groups):
+
+| ID | Disposition |
+|---|---|
+| `SYSP_REQ_EXAMPLES` | Changed (file list). |
+| `SYSP_US_EXAMPLES` | Unchanged; the new user story sits beside it. |
+| `SYSP_VC_EXAMPLES_1` to `SYSP_VC_EXAMPLES_6` (six IDs) | Apply to the new file; confirmed by Developer and Tester. |
+| `SYSP_REQ_CONTRACT_DOCUMENTS`, `SYSP_US_CONTRACT_DOCUMENTS` | Unchanged; parents of the new requirement. |
+| `SYSP_REQ_CONTRACT_HANDLING`, `SYSP_VC_CONTRACT_HANDLING_1` to `_6` (six IDs) | Unchanged; the Migration Contract inherits the shared rules. |
+| `SYSP_REQ_CHANGE_CONTRACT`, `_ARTIFACTS`, `_CLOSURE`, `_DOCUMENTATION`, `_MODE`, `_START`, `_VERIFICATION`, `_VERSION_CONTROL`, `SYSP_US_CHANGE_CONTRACT`, `SYSP_VC_CHANGE_CONTRACT_1`, `_2` | Unchanged (Change Contract keeps its meaning). |
+| `SYSP_REQ_RELEASE_CONTRACT`, `_AUTHORIZATION`, `_CLOSURE`, `_INVENTORY`, `_PREFLIGHT`, `_PUBLICATION`, `_RECORD`, `_RECORD_REVIEW`, `_REVALIDATION`, `_VERSION`, `SYSP_US_RELEASE_CONTRACT`, `SYSP_VC_RELEASE_CONTRACT_1` to `_5` | Unchanged; peer, only reached through `SYSP_REQ_CONTRACT_HANDLING`. |
+| `SYSP_REQ_PROCESS_MAINTENANCE`, `SYSP_US_PROCESS_MAINTENANCE`, `SYSP_VC_PROCESS_MAINTENANCE_1` to `_5` | Unchanged; pattern for the new requirement. |
+| `SYSP_DOC_EXAMPLE_CONTRACTS`, `SYSP_DOC_METHODOLOGY`, `SYSP_DOC_CUSTOMIZATION`, `SYSP_DOC_UPGRADE` | Technical Writer decides (see above). |
+| `SYSP_DOC_CHANGE_CONTRACT`, `SYSP_DOC_BRANCHING`, `SYSP_DOC_OPERATIONS`, `SYSP_DOC_PRODUCT_MODEL`, `SYSP_DOC_EXAMPLE_ACTORS` | Reached through Change, Release or Handling; Technical Writer checks whether they list the Contract set. Architect expects no change. |
+
+ a draft Skill `syspilot.code-migration` that the User finds useful. It was written for a "Reuse Intelligence Actor" and adapts the kit to Jarvis. Only its `SKILL.md` was provided; the adapter scripts it names (`adapter/workspace.py`, `fetch_kit.py`, `approve.py`, `build_daemon.py`) were not seen. Its own status says it is not operational.
 
 Project Manager's reading, for the Architect to confirm or reject:
 
@@ -109,7 +129,7 @@ Project Manager's reading, for the Architect to confirm or reject:
 
 ### Decisions And Evidence
 
-**Proposed by the Architect, to be confirmed by the User.** Items marked *open* need the User or another owner. Every rule below states its reason; disagree with the reason, not only the rule.
+**Decisions 1 to 7 are the Architect's; the User checked them on 2026-12-04 and found them sound. Decisions 8 to 10 are settled by the User.** Every rule below states its reason; disagree with the reason, not only the rule.
 
 | Decision or check | Evidence |
 |---|---|
@@ -120,9 +140,9 @@ Project Manager's reading, for the Architect to confirm or reject:
 | 5. Gate ownership: a kit gate is User-owned, and Contract release never implies it (from the User's draft). Reason: the kit's rule 3 ends the workflow at each gate, and release only authorizes the Contract. The artifact table gives each phase one owner and one gate row. | Draft `SKILL.md` as quoted by the Project Manager; kit rule 3. |
 | 6. Banned operations (kit rule 5) become a recorded rule in the Contract: the expensive referee runs only at its phase, and a block is escalated, not bypassed. The enforcement mechanism is left to the adopter. Reason: the principle is portable, the settings file is not. | Kit `AGENTS.md` rule 5. |
 | 7. Roles in the artifact table (proposal): Project Manager initiates, runs gates and closure; Research feasibility report; Architect rulebook, map and gap inventory, and the decision on redesign versus structure-preserving; Developer translation and compile; Tester judge, parity referee and behavior matching; Quality the adversarial reviewers (read-only, separate from the Developer); Technical Writer user documentation of the migrated code; Admin infrastructure, tool and sandbox arrangements; Release only when the migrated product ships. | Nine existing role cards; kit rules 3, 4. |
-| 8. *Open, User:* kit license. The kit's scripts carry `Apache-2.0` (Copyright 2026 Anthropic PBC); this repository is MIT. Text and templates taken over are derived from it, so attribution and licence notice must be settled before release. The Architect does not decide it. | `LICENSE` (MIT); kit `LICENSE`, script headers. |
-| 9. *Open, User:* the draft's control store `approvals.tsv`, argv-only adapter and sandbox policy. The Architect proposes to leave them out of this Change: they protect the gates in code, but a Contract gate is already a User-owned row in a committed file. They can be added later as a separate Change if the User wants enforcement beyond the row. | Draft summary in this Contract. |
-| 10. *Open, User:* whether the Migration Contract replaces the Change Contract for the whole migration or each phase runs as a Change inside it. Proposal: the Migration Contract is the one process for the migration and may spawn Change Contracts for work on non-migrated parts. | None yet. |
+| 8. *Settled by the User on 2026-12-04:* the kit is Apache-2.0 (script headers: Copyright 2026 Anthropic PBC) and this repository is MIT. Text and templates taken over carry the source and the Apache-2.0 notice in the Contract files (NOTICE). Developer writes the wording; Admin checks packaging keeps it. | `LICENSE` (MIT); kit `LICENSE`, script headers. |
+| 9. *Settled by the User on 2026-12-04:* the draft's control store `approvals.tsv`, argv-only adapter and sandbox policy are left out of this Change. Reasons: code enforcement is its own maintenance burden; the adapter scripts were not seen, so they cannot be reviewed; the sandbox details are tool-specific. A gate is a User-owned row in the committed Contract; only the User sets a kit gate, and Contract release never replaces it. Enforcement can be added later as a separate Change. | User answer in chat; draft summary in this Contract. |
+| 10. *Settled by the User on 2026-12-04:* the Migration Contract is the one process for the migration and carries the phases and their gates itself. For work on parts that are not migrated it may start a Change Contract. The relation is written in the Migration Contract: that Change Contract has its own owner and gates and changes no phase or gate of the migration. The Change Contract keeps its meaning. Reason: one owner of the migration gates, and normal work does not need to wait for or alter them. | User answer in chat. |
 
 ## Infrastructure Impact
 
