@@ -22,7 +22,7 @@ class SetupBootstrapPromptTests(unittest.TestCase):
         for path in PROMPT_FILES:
             with self.subTest(path.name):
                 step_one = prompt(path).split("\n2. ", 1)[0]
-                self.assertIn("Look up the version tags of https://github.com/enthali/syspilot", step_one)
+                self.assertIn("Look up the version tags of https://github.com/hubertusgbecker/syspilot", step_one)
                 self.assertNotIn("releases", step_one.lower())
 
     def test_the_prompt_fetches_the_contract_from_the_selected_tag(self):

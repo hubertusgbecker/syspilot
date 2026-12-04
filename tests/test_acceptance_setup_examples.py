@@ -29,7 +29,7 @@ REQUIRES = {
 }
 # Values that only hold for Syspilot's own repository.
 SYSPILOT_SPECIFIC = (
-    "enthali", "docs/Syspilot", "docs/Example", "release.yml", "Example sync",
+    "enthali", "hubertusgbecker", "docs/Syspilot", "docs/Example", "release.yml", "Example sync",
     "setup.md", "setup-contract", "syspilot.code-workspace",
 )
 

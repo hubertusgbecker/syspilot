@@ -149,10 +149,7 @@ other verification provide feedback against it. The Contract brings together
 the goal, guardrails, and required evidence, while the responsible actor finds
 the route. The means depend on the project: a Sphinx-Needs ontology or a SysML v2
 model can structure the specification, and GoogleTest or pytest can provide
-executable checks. The
-[zonal-rc-car project](https://github.com/enthali/zonal-rc-car) adapted the
-Syspilot method by replacing Sphinx-Needs with SysML v2. That required
-project-specific tooling integration; the principle stayed the same.
+executable checks.
 
 So the roles were separated from the orchestration. Each
 [Actor role card](Syspilot%20Actors/index.md) describes what a role durably is and may

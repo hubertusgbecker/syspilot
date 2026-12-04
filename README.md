@@ -14,8 +14,7 @@ actually check.
 
 > Syspilot is a method for contract-driven development, used to
 > build Syspilot itself and other successful projects, including
-> [Jarvis](https://github.com/enthali/Jarvis) and
-> [zonal-rc-car](https://github.com/enthali/zonal-rc-car). Expect some rough
+> [Jarvis](https://github.com/hubertusgbecker/Jarvis). Expect some rough
 > edges — let us know about your experience.
 
 ## Install It
@@ -26,7 +25,7 @@ in your own project and send this:
 ```text
 Install Syspilot into this project.
 
-1. Look up the version tags of https://github.com/enthali/syspilot, tell me
+1. Look up the version tags of https://github.com/hubertusgbecker/syspilot, tell me
    the latest one, and ask me which version to install.
 2. Fetch `docs/Syspilot Contracts/setup.md` from that exact tag.
 3. Save it unchanged as `.syspilot/setup-contract.md` in this repository, and
@@ -81,7 +80,7 @@ decide who can make the next useful move.
 ## Current Reference Stack
 
 - VS Code with GitHub Copilot.
-- **[Jarvis](https://github.com/enthali/Jarvis)** — the framework that makes
+- **[Jarvis](https://github.com/hubertusgbecker/Jarvis)** — the framework that makes
   persistent actors possible in the first place. It gives each actor an
   identity, a memory that survives the session, and a way to message the
   others. Without it, Syspilot is a filing system with strong opinions. Install
@@ -98,12 +97,6 @@ intended direction rather than a feature you have today; a future Change has to
 establish and verify it. Syspilot installs no Python packages behind your back —
 the repository preview uses `docs/requirements.txt`.
 
-The method itself travels, though. **[enthali/zonal-rc-car](https://github.com/enthali/zonal-rc-car)**
-runs the same Contract-driven actor organisation on a SysML v2 model instead of
-Sphinx-Needs — stakeholder intent, architecture, independent review and physical
-evidence, on an actual RC vehicle. What is currently tied to this stack is
-Syspilot's tooling, not the idea behind it.
-
 ## Optional Extensions
 
 - **[`enthali.jarvis-flow`](https://marketplace.visualstudio.com/items?itemName=enthali.jarvis-flow)**
@@ -116,7 +109,7 @@ Syspilot's tooling, not the idea behind it.
   write like any other.
 
 `enthali.jarvis-core` and the two optional extensions above are all developed
-in the **[`enthali/Jarvis`](https://github.com/enthali/Jarvis)** repository.
+in the **[`hubertusgbecker/Jarvis`](https://github.com/hubertusgbecker/Jarvis)** repository.
 
 ## License
 

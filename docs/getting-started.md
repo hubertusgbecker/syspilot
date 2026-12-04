@@ -46,7 +46,7 @@ chat session in your own project and send this prompt:
 ```text
 Install Syspilot into this project.
 
-1. Look up the version tags of https://github.com/enthali/syspilot, tell me
+1. Look up the version tags of https://github.com/hubertusgbecker/syspilot, tell me
    the latest one, and ask me which version to install.
 2. Fetch `docs/Syspilot Contracts/setup.md` from that exact tag.
 3. Save it unchanged as `.syspilot/setup-contract.md` in this repository, and
