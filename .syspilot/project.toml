@@ -1,0 +1,5 @@
+schema_version = 1
+source_repository = "https://github.com/hubertusgbecker/syspilot"
+release_tag = "v0.12.0"
+commit_sha = "61a663773fd8aca47c4fca966d9f46ccab68463a"
+baseline_status = "verified"
