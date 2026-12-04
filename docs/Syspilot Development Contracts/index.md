@@ -15,6 +15,7 @@ The processes below were seeded from Syspilot's generic examples. The project ow
 - [Change Process](change.md)
 - [Release Process](release.md)
 - [Process Maintenance](process-maintenance.md)
+- [Migration Process](migration.md)
 
 ```{toctree}
 :hidden:
@@ -23,6 +24,7 @@ contract-documents
 change
 release
 process-maintenance
+migration
 ```
 
 ---
