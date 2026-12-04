@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Architect<br>
+**Current responsibility:** Developer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -28,6 +28,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 22:45 | Quality | Project Manager | Fix confirmed in ddc675e; judgment `proceed`, no open quality issue. Open: present the outcome to the User for validation. |
 | 2026-12-04 | 22:58 | Quality | Project Manager | Re-review of eeb4101 done; judgment stays `proceed`, no open quality issue. Open: present the outcome to the User again. |
 | 2026-12-04 | 23:50 | Project Manager | Architect | Second User validation: changes requested. New decision: phase procedures live in the Contract itself (reason in User Validation And Approval). Open: record the decision, check the source mapping against the kit, then Developer writes the Phase Procedures section; Tester and Quality follow. |
+| 2026-12-04 | 22:56 | Architect | Developer | Decisions 11 and 12 recorded; source mapping checked against the kit file, table in Decisions And Evidence. Open: Developer writes Phase Procedures and the source table in both copies of migration.md. |
 
 ## Intent And Outcome
 
@@ -154,6 +155,32 @@ Project Manager's reading, for the Architect to confirm or reject:
 | 8. *Settled by the User on 2026-12-04:* the kit is Apache-2.0 (script headers: Copyright 2026 Anthropic PBC) and this repository is MIT. Text and templates taken over carry the source and the Apache-2.0 notice in the Contract files (NOTICE). Developer writes the wording; Admin checks packaging keeps it. | `LICENSE` (MIT); kit `LICENSE`, script headers. |
 | 9. *Settled by the User on 2026-12-04:* the draft's control store `approvals.tsv`, argv-only adapter and sandbox policy are left out of this Change. Reasons: code enforcement is its own maintenance burden; the adapter scripts were not seen, so they cannot be reviewed; the sandbox details are tool-specific. A gate is a User-owned row in the committed Contract; only the User sets a kit gate, and Contract release never replaces it. Enforcement can be added later as a separate Change. | User answer in chat; draft summary in this Contract. |
 | 10. *Settled by the User on 2026-12-04:* the Migration Contract is the one process for the migration and carries the phases and their gates itself. For work on parts that are not migrated it may start a Change Contract. The relation is written in the Migration Contract: that Change Contract has its own owner and gates and changes no phase or gate of the migration. The Change Contract keeps its meaning. Reason: one owner of the migration gates, and normal work does not need to wait for or alter them. | User answer in chat. |
+| 11. *Settled by the User on 2026-12-04 (second validation):* the phase procedures live in `migration.md` itself, in a section `Phase Procedures` below the phase table and gates, one heading per phase. Reason: the Contract is the one checklist the Actors read, and a procedure kept in a companion document can drift from the phase table it serves. The procedures are the kit's prompts 00 to 06 including 00b, reworded and neutral to tool and language. Architect's reading of the scope: each procedure keeps the kit's decisions and stop rules, and drops only the tool-bound mechanism, with its reason recorded under Left Out (see decision 12). The section may be long; the phase table and gates stay first. | Second validation text in User Validation And Approval; kit `prompts/00` to `06`. |
+| 12. Source mapping, checked by the Architect against the kit file on 2026-12-04. Result: every kit file is accounted for in the table below; the delivered `migration.md` has no such table yet (it lists sources in prose and misses files), so the Developer adds it to the section `Source And Licence` of both copies. The table cites kit paths (for example `prompts/03-stress-test.md`), never the packed kit file. | See table below. |
+
+**Source mapping (Architect's check, for the Developer to carry into `migration.md`).** Columns in the delivered table: kit file, status, where it lands or why it is left out.
+
+| Kit file | Status | Lands in, or reason |
+|---|---|---|
+| `README.md` | Taken over | Phase table and gates; Phase Procedures; "If you're redesigning" (redesign changes the rulebook and drops the bake-off); "When you don't need this kit" (incremental adoption needs no Contract) as applicability. Left out: quick-start steps (tool installation), provenance and status notes, cost and rate-limit note (token plans are vendor-bound), contributing. |
+| `CLAUDE.md` and `AGENTS.md` | Taken over | Same text for two tools; Standing Rules 1, 3, 4, 6, 7, 8; rule 5 as the recorded principle only. "Where things live" becomes the artifact paths in the Phase Procedures. Left out: the tool-specific enforcement text and model-tier guidance (vendor tiers); the documentation and branch workflow (Syspilot's own Change and Version control rows apply). |
+| Standing rule 2 (queues live on disk) | Taken over | Standing Rule 2; its code (`queue_runner.mjs`) is left out. |
+| Standing rule 5 (banned operations) | Taken over as principle | Standing Rule 5; the settings file that enforces it is left out. |
+| `skill/SKILL.md` | Taken over | Routing becomes the phase order and gates; the judge-before-Step-1 rule; the "redesign makes the bake-off invalid" check; constant behaviors (burndown as numbers, a failure seen three times is a rule bug, "don't migrate" is a valid verdict). Left out: install path placeholders and the instruction to have the human install the tool settings file (tool-bound). |
+| `prompts/00-feasibility.md` | Taken over | Phase 0 procedure: the case for leaving; the three calls (structure-preserving or redesign, cost of verification, do the tests survive), each naming the files that forced it; cost as a band, never a number; verdict migrate, later or not, with the one fact that would change it. Left out: the model plan section (vendor tiers) and the cost-log line (statistics skill). |
+| `prompts/00b-judge-setup.md` | Taken over | Phase 1 procedure: categorize portable versus internal-bound tests; rewrite for portability with two adversarial reviewers checking that no assertion was weakened; validate against the original (must pass) and against deliberately broken code (must fail). |
+| `prompts/01-dependency-map.md` | Taken over | Phase 2 procedure: deterministic edge extraction (Architect specifies `edges.tsv`, Developer writes, Quality reviews), order and cycles by the skill, check at the target's package level, two skeptical reviewers with half random and half adversarial samples, stop after three failed rounds, manifest by the skill. Left out: the three per-language mappers. |
+| `prompts/02-gap-inventory.md` | Taken over | Phase 2 procedure: sweep by script first, first 20 rows shown before fan-out, two skeptic reviewers, UNKNOWN rows with a conservative translation and marker, shards merged with a line-count receipt, joint audit of inventory against rulebook. Left out: the three-minute stall rule's tooling (the invariant is kept: output must grow). |
+| `prompts/03-stress-test.md` | Taken over | Phase 3 procedure: files chosen by score; two translators, one with the rulebook and one without ever seeing it; diff inspector; pilot run with the production pipeline; amendments queued for the Architect; stop when the same section is amended twice. Left out: the check and installation of the tool permission file, the throwaway worktree and sub-agent mechanics, and model assignment. Separation of the two translators stays as a requirement; only the mechanism is left to the adopter. |
+| `prompts/04-translation-kickoff.md` | Taken over | Phase 4 procedure: queue is every manifest entry without a target file; batches; one implementer, two reviewers, a third on disagreement, fixers on confirmed findings; no compiler inside the loop; status trailer; progress must grow. Left out: permission file check, model parameters. |
+| `prompts/05-survey-build.md` | Taken over | Phase 5 procedure: one survey build, errors as a queue by module leaves to root, fixers without build access, trailer-versus-marker recount, recurring pattern is a rule indictment. Left out: the build daemon transport (shell-bound; the adopter names its own transport). |
+| `prompts/06-post-parity.md` | Taken over | Phase 7 procedure: collect markers by grep with counts as receipt, classify fix now or document and close, one marker one change, parity re-run proves only the marked behavior changed. Phase 6 (run, then match behavior) comes from `README.md` steps 5 and 6. |
+| `templates/RULEBOOK.md`, `templates/inventory.tsv` | Taken over | Rulebook Template and Gap Inventory Template (already present). |
+| `templates/settings.json`, `templates/settings.README.md` | Left out | Tool permission file. |
+| `scripts/*` (`depmap_*`, `queue_runner.mjs`, `build_daemon.sh`) | Left out | One language or one runtime or shell each; `make_manifest.py` is replaced by the skill `syspilot.migration-map`. |
+| `fixtures/`, `examples/`, `RUN-NOTES.md`, `LICENSE`, `.gitignore` | Left out | Receipts and test data of the kit; the licence is carried by `NOTICE` and `LICENSES/`. |
+
+Heading rule: the procedure headings follow the phase table, phases 0 to 7, with prompt 00b under phase 1 and prompts 01 and 02 under phase 2. Reason: the Tester's check, that every phase row has a procedure heading, then needs no second list.
 
 ## Infrastructure Impact
 
