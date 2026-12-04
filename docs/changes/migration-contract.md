@@ -180,18 +180,25 @@ Checked against the infrastructure itself, not only the Needs: `.github/workflow
 
 ## Implementation And Unit Verification
 
-**Status:** pending
+**Status:** in progress. Open, owner Architect: text, IDs and verification criteria of the new requirement and user story, and the behavior contract of `syspilot.migration-map`; asked by CONSULT, not invented.
 
 ### Decisions And Evidence
 
 | Decision | Chosen approach | Relevant alternatives | Rationale and evidence |
 |---|---|---|---|
+| Licence copy | `NOTICE` at repo root and `LICENSES/Apache-2.0.txt`, as the User decided | Notice inside the Contract only | The User decided on 2026-12-04. The copy was taken from the kit `LICENSE` (200 lines, ends with the kit's line `Copyright 2026 Anthropic, PBC`, kept as shipped). |
+| Notice wording in `migration.md` | Section "Source And Licence": copyright line, Apache-2.0 name, URL, pointer to `LICENSES/Apache-2.0.txt` and `NOTICE` | none | Decision 8. The kit has no NOTICE file, so section 4(d) adds nothing; the Contract is reworded, not copied, so no per-file header. |
+| Contract structure | Process Maintenance form: process definition, standing rules, canonical template; one gate row and one phase row per kit phase; Actor roles from decision 7 | none | Decisions 2, 5, 6, 7, 10. |
 
 ### Changed Artifacts And Verification
 
 | Artifact | Change | Verification evidence |
 |---|---|---|
-
+| `docs/Example Contracts/migration.md`, `docs/Syspilot Development Contracts/migration.md` | New, identical | `.venv/bin/python -m sphinx -W --keep-going -b html .` in `docs/`: build succeeded, no warnings |
+| Both `index.md` registries | Entry added | same build |
+| `NOTICE`, `LICENSES/Apache-2.0.txt` | New | Read against the kit `LICENSE` |
+| `tests/test_acceptance_setup_examples.py`, `tests/test_acceptance_setup_feedback_2.py`, `tests/test_acceptance_adoption_feedback.py` | `migration.md` added to file inventory, dependency map, selection sets; "Present" marker also for migration | `.venv/bin/python -m unittest discover -s tests`: 12 failures remain, all present before this Change (same 12 test names on the base commit; contract-statistics and tracked `.syspilot` files); one earlier failure, the Setup selection table check, now passes |
+| `docs/Syspilot Contracts/setup.md` | Row added by Admin | Selection table test above passes |
 ## Acceptance Testing
 
 **Status:** pending

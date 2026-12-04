@@ -19,6 +19,7 @@ ROLE_CARDS = {
 }
 EXAMPLE_CONTRACT_FILES = {
     "index.md", "contract-documents.md", "change.md", "release.md", "process-maintenance.md",
+    "migration.md",
 }
 # Setup's Contract selection table: each installable Contract and what it requires.
 REQUIRES = {
@@ -26,6 +27,7 @@ REQUIRES = {
     "change.md": {"contract-documents.md"},
     "release.md": {"contract-documents.md"},
     "process-maintenance.md": {"contract-documents.md", "change.md"},
+    "migration.md": {"contract-documents.md", "change.md"},
 }
 # Values that only hold for Syspilot's own repository.
 SYSPILOT_SPECIFIC = (
