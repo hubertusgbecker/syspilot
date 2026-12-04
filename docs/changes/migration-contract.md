@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Developer<br>
+**Current responsibility:** Quality<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -23,6 +23,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 22:55 | Tester | Quality | 47 acceptance and map tests pass, no defect found; no new failure in the full suite (12 known). One stale test expectation fixed. Check `_4` against the kit is yours. |
 | 2026-12-04 | 23:10 | Quality | Architect | Review done; one open issue: the Architecture section holds an orphan sentence fragment (see Open Quality Issues). Everything else holds. |
 | 2026-12-04 | 23:30 | Project Manager | Developer | User read the result and requested changes: close two gaps in both copies of `migration.md` (edge-extraction ownership; one message with two confirmations for `Contract release` and `Gate 0`). Details in User Validation And Approval. Then Quality re-reviews and the Project Manager presents again. |
+| 2026-12-04 | 22:52 | Developer | Quality | Both gaps closed in both copies of `migration.md` (still identical): edge extraction has an Architect row (specification) and a Developer row (script), and Quality's two skeptical reviews cover it; the start asks `Contract release` and `Gate 0` in one message as two confirmations. Strict build clean; suite shows the same 12 base failures; Tester's `test_acceptance_migration_contract` passes (41). Open: Quality re-review. |
 | 2026-12-04 | 22:35 | Architect | Quality | Orphan fragment fixed: the "Input from the User" lead-in is restored; the Open Quality Issues table is cleared. |
 | 2026-12-04 | 22:45 | Quality | Project Manager | Fix confirmed in ddc675e; judgment `proceed`, no open quality issue. Open: present the outcome to the User for validation. |
 

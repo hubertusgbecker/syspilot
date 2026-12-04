@@ -19,7 +19,7 @@ The phase order, the standing rules, and the rulebook and inventory templates ar
 - **Canonical template:** The `Migration Contract: {NAME}` section below, at the project-approved location of this example's adopted copy.
 - **Concrete instances:** `docs/changes/migration-{name}.md`, unless the adopting project explicitly selects another location.
 - **Initial responsibility:** Project Manager, who settles the intent, the source and target language, and the approval arrangements with the User.
-- **First handoff:** Research, after the User approves `Contract release`.
+- **First handoff:** Research, after the User approves `Contract release` and `Gate 0`.
 - **Closure responsibility:** Project Manager.
 - **Closure conditions:** The template's Closure checklist.
 
@@ -31,7 +31,7 @@ Each phase starts only after its gate row is `approved` by the User. A gate is a
 |---|---|---|---|
 | 0 | Feasibility | Research | Report with a verdict: migrate or not; structure-preserving or redesign; verification cost; which tests survive through the public surface |
 | 1 | Judge | Tester | A harness that runs the old and the new code through the same external interface, validated against the original and against defective variants |
-| 2 | Map and rules | Architect | Dependency map (edge list by a deterministic script per language; order and manifest by the skill `syspilot.migration-map`), rulebook, gap inventory, work manifest |
+| 2 | Map and rules | Architect, Developer | Edge extraction specified by the Architect and written by the Developer, reviewed by Quality; order and manifest by the skill `syspilot.migration-map`; rulebook; gap inventory; work manifest |
 | 3 | Stress test | Architect | Rule changes found by translating a few real files twice; nothing translated here ships |
 | 4 | Translate | Developer | Every unit translated to the path its naming rule dictates |
 | 5 | Compile | Developer | One survey build, its errors as a queue, fixes applied by module |
@@ -155,7 +155,7 @@ When the source shares one error sentinel across failure kinds, each guard row s
 ## Initialization And Handoffs
 
 1. Tailor a copy of the canonical template at the agreed instance path; record intent, source and target language, units of work, the structure-preserving or redesign scope once phase 0 has decided it, and the agreed Operation Mode.
-2. Present the instance to the User and ask the User to approve `Contract release`. No phase starts before that.
+2. Present the instance to the User and ask for `Contract release` and `Gate 0` in one message, in this order, as two separate confirmations. They stay two User rows, and each is recorded in its own row. The answer to one is never read as the answer to the other. No phase starts before both are `approved`.
 3. Commit the initialized instance and hand it to Research for phase 0.
 4. At each gate the phase owner commits its evidence and hands the Contract to the Project Manager, who presents it to the User. The User sets the gate. The Project Manager then hands the Contract to the owner of the next phase.
 5. Quality reviews as the standing rules describe and communicates its `proceed` judgment and evidence directly to the Project Manager before the Project Manager presents the outcome to the User for validation.
@@ -210,7 +210,9 @@ The handing-over actor appends one line as the last act before handing over, in 
 | Gate 1: start judge | yes | User | Approval after the verdict "migrate" | pending / approved |
 | Phase 1: judge | yes | Tester | Harness runs against both implementations; validated against the original and defective variants | pending / complete |
 | Gate 2: start map and rules | yes | User | Approval after the judge is accepted | pending / approved |
-| Phase 2: dependency map, rulebook, gap inventory, manifest | yes | Architect | Map from a deterministic script; rulebook and inventory committed; manifest lists every unit; two adversarial reviews by Quality | pending / complete |
+| Phase 2: dependency map, rulebook, gap inventory, manifest | yes | Architect | Order and manifest from the skill `syspilot.migration-map` over `edges.tsv`; rulebook and inventory committed; manifest lists every unit; both reviews of the edge extraction by Quality recorded | pending / complete |
+| Edge extraction specification (phase 2) | yes | Architect | Format of `edges.tsv` (columns `from` and `to`, in-repo files only) and the rules that decide what is an edge, committed before the script is written | pending / complete |
+| Edge extraction script (phase 2) | yes | Developer | Deterministic script that writes `edges.tsv` by the Architect's rules, trialed by hand on a few files, committed and re-runnable | pending / complete |
 | Gate 3: start stress test | yes | User | Approval after map, rules and inventory are accepted | pending / approved / not applicable (redesign) |
 | Phase 3: stress test | yes | Architect | Rule changes recorded; files translated by Developer, reviewed by Quality | pending / complete / not applicable |
 | Gate 4: start translation | yes | User | Approval after the rulebook is final | pending / approved |
@@ -221,7 +223,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | Phase 6: run and match behavior | yes | Tester | Parity count and original-suite count on the original code, both recorded | pending / complete |
 | Gate 7: start post-parity | yes | User | Approval after the done condition of phase 6 | pending / approved |
 | Phase 7: post-parity | yes | Developer | Marker classification and one change per fix, each re-running the referee | pending / complete |
-| Adversarial review | yes | Quality | Two separate read-only reviews per unit and a third on disagreement; findings resolved or dismissed with reason | pending / complete |
+| Adversarial review | yes | Quality | Two separate read-only reviews per unit and a third on disagreement; for phase 2, the two skeptical reviews of the edge extraction script against its specification; findings resolved or dismissed with reason | pending / complete |
 | User-facing documentation | yes | Technical Writer | Documentation of the migrated code is coherent and builds cleanly | pending / complete |
 | Release | no | Release | Only when the migrated product ships: release per the project's Release Contract | not applicable |
 | Quality review | yes | Quality | Recorded commands and results reviewed; judgment `proceed` | pending / proceed / blocked |
