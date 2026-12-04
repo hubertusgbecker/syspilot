@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Architect<br>
+**Current responsibility:** Developer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -20,6 +20,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 23:45 | Developer | Technical Writer | Manifest fields are in both copies (identical) with a new template section `Migration Facts`; tests and strict build pass. Open: documentation surfaces that name the manifest fields; trial fixes come later. |
 | 2026-12-04 | 23:55 | Technical Writer | Tester | No documentation surface names the manifest fields, so no documentation changed. Open: acceptance tests and trial runs. |
 | 2026-12-04 | 23:59 | Tester | Architect | Manifest-field tests pass. Trial run 1 (Python to Go, small library, User gates stood in for) reached the end but showed 22 gaps, listed under Trial findings. Open: Architect triage (some may be environment limits of the trial), then Developer fixes, then run 2. Final run by a fresh agent with only `migration.md`, as the User decided. |
+| 2026-12-04 | 23:48 | Architect | Developer | Run 1 triaged: all 22 accepted; decisions for licence files, skill formats, phase 3/4 reuse, Gate 4 edit, reviewer substitute and mode values are in Decisions And Evidence. Open: Developer applies fixes to both copies. |
 
 ## Intent And Outcome
 
@@ -93,6 +94,13 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Decided by the User in chat on 2026-12-04: the last run is executed by a fresh agent that receives only `migration.md`, no repository and no Change documents. An unclean run is fixed and repeated with a new fresh agent; the trial ends only with such a clean run, within five runs. | Without it the run may only confirm what its authors already know. |
 | Manifest fields are recorded once per migration, not per phase row | Language, mode, environment and licences do not change between phases; the per-phase row keeps its five fields. Licence is one row per generated artifact, because artifacts may differ. |
 | Reading of "migration mode": structure preserving or redesign, as decided in phase 0 | It is the only mode the Contract defines for a migration; the Operation Mode of the Contract is a different field. To be confirmed by the Project Manager or the User. |
+| Triage of trial run 1 (22 findings): all accepted with the proposed fix, except the rows below | Each fix closes a gap the run met when following the text; none widens scope. The Developer writes them in both copies. |
+| Finding "licence files do not exist in an adopting project": the adopter supplies the notice and licence text | The Contract names Syspilot's `NOTICE` and `LICENSES/Apache-2.0.txt` as the source to copy. Inline text would duplicate the licence in every Contract; the spec (VC 5) keeps name and URL in the Contract and the full text in the repository. |
+| Finding "skill output formats only referenced": the skill `syspilot.migration-map` is a named prerequisite of phase 2 and its formats stay in the skill | The formats are specified once in the skill; a second definition in the Contract would drift. Phase 2 says to install the skill first; the Developer checks that its documentation states the formats. |
+| Finding "phase 3 translations reused in phase 4": phase 4 translates again from the final rulebook; a phase 3 translation is reused only if no rule changed since | Phase 3 tests the rules and Gate 3 may amend them, so a translation made under older rules proves nothing for the final ones. |
+| Finding "Gate 4 rulebook decision conflicts with final rulebook at Gate 3": one edit at Gate 4, for that decision only, logged | Standing rule 1 already allows amendment between batches; the edit follows it and stays logged. |
+| Finding "separate reviewer contexts impossible for one agent": minimum substitute is a fresh session with no shared history, run in sequence; if even that is impossible, a Deviation Log entry | It keeps the invariant (the reviewer has not seen the implementer's reasoning) without needing parallel workers. |
+| Finding "Operation Mode values refer to an absent template": list the allowed values inline | The values come from the Change process; the Developer copies them from `change.md` of this repository. |
 | Model or provider configuration is not an evidence field | Model tiers are outside the Contract; User agreed to the PM recommendation on 2026-12-04 |
 
 ## User-Facing Documentation
