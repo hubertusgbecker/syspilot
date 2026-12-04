@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Quality<br>
+**Current responsibility:** Architect<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -21,6 +21,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 22:30 | Developer | Technical Writer | Migration Contract (both copies), registries, NOTICE, licence copy, `syspilot.migration-map` with tests, and the three Contract-listing tests are done; the licence copy was the User's choice. Full suite shows the same 12 failures as the base commit (contract-statistics, tracked `.syspilot` files). Open: readings listed in the Implementation section. |
 | 2026-12-04 | 22:50 | Technical Writer | Tester | Migration is named in methodology, customization and upgrade; the four `doc` Needs include `SYSP_REQ_MIGRATION_CONTRACT`; the five other doc surfaces need no change. Docs build passes with `-W`. |
 | 2026-12-04 | 22:55 | Tester | Quality | 47 acceptance and map tests pass, no defect found; no new failure in the full suite (12 known). One stale test expectation fixed. Check `_4` against the kit is yours. |
+| 2026-12-04 | 23:10 | Quality | Architect | Review done; one open issue: the Architecture section holds an orphan sentence fragment (see Open Quality Issues). Everything else holds. |
 
 ## Intent And Outcome
 
@@ -72,7 +73,7 @@ The User wants to migrate code with Syspilot. A Migration Contract gives the Act
 | User-facing documentation | yes | Technical Writer | Documentation that names the Contract is coherent and user-oriented; documentation builds cleanly | complete |
 | Implementation and unit verification | yes | Developer | The Migration Contract text, the taken-over skills and their unit tests, with commands and results | complete |
 | Acceptance test design and results | yes | Tester | Black-box checks that trace to the observable outcome, with commands and results | complete |
-| Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment is `proceed` and no open quality issue remains | pending |
+| Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment is `proceed` and no open quality issue remains | in progress |
 | User validation and approval | yes | User | Observable outcome is accepted or changes are requested | pending |
 | Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
 
@@ -239,14 +240,19 @@ Limits: the Developer's reading of `_3` (User also owns rows) is accepted. `_4` 
 
 ## Quality Review
 
-**Status:** pending
+**Status:** in progress
 
-**Current judgment:** pending
+**Current judgment:** Not yet `proceed`: one documentation defect is open (below). Contract text, skill, licence files and tests hold up against the recorded evidence.
 
 ### Applied Review Methods
 
 | Method | Selected scope | Evidence | Findings | Limits |
 |---|---|---|---|---|
+| Recorded evidence | Tester and Developer results | 47 migration tests re-run by Quality: OK; builds and full-suite counts taken from the recorded results | none | The 12 known full-suite failures were not re-run |
+| Reading of `_4` against the kit | Standing rules 1-8, templates, result values vs `AGENTS.md` of the kit | Rules 1, 3, 4, 6, 7, 8 match the kit's meaning; rule 5 and rule 2 are reworded without tool parts as decided; the kit's "slow-but-passing goes in a ledger" part of rule 7 is not carried (acceptable, no ledger artifact in the Contract) | none | Only the rule text was read, not the prompts `00`-`06` |
+| `syspilot.mece`, `all-type` | `SYSP_REQ_MIGRATION_CONTRACT`, `SYSP_REQ_MIGRATION_MAP` | Script findings empty; the two requirements divide the work cleanly (Contract text vs skill), no overlap or contradiction | none | `semantic-content-review-required`, `structured-coverage-data-unavailable` |
+| `syspilot.trace`, depth 2, both | same two requirements | No unresolved targets; user story, acceptance criterion, ten verification criteria and four `doc` Needs resolve | none | `semantic-content-review-required` |
+| Coding guidelines | Changed code and tests | Rule 1: each requirement has VCs and tests; the skill names its requirement. Rule 3: the two Contract copies are byte-identical by test, not by competing text | none | |
 
 Verification is fully automated. Quality reviews the commands and results that the Developer and the Tester recorded, and executes a check itself only when a recorded result cannot support its judgment, recording the reason in the table above. A Markdown process artifact whose content has no automated check is verified by Quality's review, and the table above records that review and its limits.
 
@@ -258,6 +264,7 @@ Keep this table synchronized with currently open issues. A missing automation is
 
 | Artifact | Current issue | Required outcome |
 |---|---|---|
+| Architecture And Specification, line 115 | A sentence fragment starts with "a draft Skill `syspilot.code-migration` ..." and has no subject or context, so the reader cannot tell who received the draft or why it matters (Actor Authoring Discipline: write the reason with the claim) | Architect completes the sentence or removes it, and keeps the reading that follows it coherent |
 
 ## User Validation And Approval
 
