@@ -19,11 +19,11 @@ The handing-over actor appends one line as the last act before handing over, in 
 ## Intent And Outcome
 
 **Status:** approved<br>
-**Approval evidence:** The User stated the request in chat on 2026-12-04 and chose the role of the new Contract: an alternative next to the Change Contract, which stays for normal work.
+**Approval evidence:** The User stated the request in chat on 2026-12-04 and chose the role of the new Contract (an alternative next to the Change Contract, which stays for normal work) and, in a second message, that no new Actor is created and all existing Actors know and use it.
 
 ### Goal
 
-Syspilot has a Migration Contract, a process checklist for moving a codebase from one language to another. It is an alternative to the Change Contract and sits next to it in `docs/Example Contracts/` and in `docs/Syspilot Development Contracts/`. Every Actor has a defined role in it.
+Syspilot has a Migration Contract, a process checklist for moving a codebase from one language to another. It is an alternative to the Change Contract and sits next to it in `docs/Example Contracts/` and in `docs/Syspilot Development Contracts/`. No new Actor is added: the nine existing Actors stay as they are, and each of them knows the Migration Contract and uses it when a migration is started.
 
 The method comes from the Code Migration Kit (`repomix-output-code-migration-kit.xml`). Only the parts that fit Syspilot are taken over: the phase order with sign-off gates, the rulebook, the dependency map and the gap inventory, the adversarial review, and behavior matching against the old code as the specification. Tool-specific parts of the kit are left out.
 
@@ -35,17 +35,17 @@ The User wants to migrate code with Syspilot. A Migration Contract gives the Act
 
 - Add the Migration Contract to `docs/Example Contracts/` (product example) and to `docs/Syspilot Development Contracts/` (this project's own copy), and list it in both Contract registries.
 - Bring over the skills and methods from the kit that Syspilot needs. The Architect selects them, and the selection is strict: a part is taken over only when the Contract needs it and it is not specific to one tool or one language.
-- Give each Actor its role in the Migration Contract, in the Contract's artifact table and in the Actor role cards where they must name it.
+- Give each of the nine existing Actors its role in the Migration Contract, in the Contract's artifact table and in the Actor role cards where they must name it. No Actor for migration or for handover is added.
 - The Change Contract does not change in meaning. This Change itself runs as a Change Contract, because the Migration Contract does not exist yet.
 
 **Open decision, owner Architect with the User:** which kit parts become skills and which stay inside the Contract text. The Project Manager's first proposal, to be checked and not settled: take over the phases and gates, the rulebook and inventory templates, and a language-neutral dependency-map skill. Leave out the tool-specific settings file, the build daemon, the cost log, the three language-specific mappers, the example run and the test fixtures.
 
-**Open reading, owner Project Manager with the User:** "all Actors go through the Migration Contract" is read as "every Actor has a role in it", not as "every future change must use it".
+**Settled by the User on 2026-12-04:** all existing Actors know and use the Migration Contract; no extra Actor is created. The Change Contract stays the process for normal work.
 
 ### Observable Outcome
 
 - The Migration Contract exists in both Contract folders, is listed in both registries, and the documentation builds without warnings.
-- Each of the nine Actors appears with a role in the Migration Contract's artifact table.
+- Each of the nine existing Actors appears with a role in the Migration Contract's artifact table, and no tenth Actor exists.
 - Each taken-over skill or method is traced to its source in the kit, and each left-out part has a recorded reason.
 - The User confirms that the Contract can be used to start a migration.
 
