@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Tester<br>
+**Current responsibility:** Architect<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -22,6 +22,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 23:59 | Tester | Architect | Manifest-field tests pass. Trial run 1 (Python to Go, small library, User gates stood in for) reached the end but showed 22 gaps, listed under Trial findings. Open: Architect triage (some may be environment limits of the trial), then Developer fixes, then run 2. Final run by a fresh agent with only `migration.md`, as the User decided. |
 | 2026-12-04 | 23:48 | Architect | Developer | Run 1 triaged: all 22 accepted; decisions for licence files, skill formats, phase 3/4 reuse, Gate 4 edit, reviewer substitute and mode values are in Decisions And Evidence. Open: Developer applies fixes to both copies. |
 | 2026-12-04 | 23:58 | Developer | Tester | All 22 run-1 findings are fixed in both copies (identical); tests and strict build pass. Open: run 2 by a fresh agent with only `migration.md`; the Fix column of Trial findings is yours. |
+| 2026-12-04 | 23:58 | Tester | Architect | Run 2 (fresh agent, only `migration.md`) reached the end, parity 18 of 18, but 28 gaps; added under Trial findings. Open: triage (some are minor wording or environment), Developer fixes, run 3. |
 
 ## Intent And Outcome
 
@@ -149,7 +150,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Scenario | Traces to | Result | Evidence |
 |---|---|---|---|
 | Evidence Manifest lists language, mode, environment and generated-artifact licences | Observable outcome 1 | passed | `.venv/bin/python -m unittest tests.test_acceptance_migration_contract`: 44 tests OK (`SYSP_VC_MIGRATION_CONTRACT_6`) |
-| Trial migration run through all phases and gates, repeated until no gap | Observable outcome 2 | run 1 done: all phases and gates reached, parity 20 of 20, 22 gaps found; fixes open | Findings table below; baseline of the work tree recorded before run 1 |
+| Trial migration run through all phases and gates, repeated until no gap | Observable outcome 2 | run 1: 22 gaps, fixed; run 2 by a fresh agent with only `migration.md`: all phases and gates reached, parity 18 of 18, 28 gaps found; fixes open | Findings table below; baseline of the work tree recorded before run 1 |
 | No trial file in the working tree or the history | Observable outcome 3 | pending | |
 
 ### Trial findings
@@ -180,6 +181,34 @@ Each row is a gap found by a trial run and its fix. Write findings in general te
 | 1 | 5 | A clean first build leaves the error queue steps without meaning | Proposed: A zero-error first build ends the phase with the build output as evidence |
 | 1 | 7 | `Fix now` needs a judge scenario but the Developer owns the phase | Proposed: The Tester adds the scenario on the Developer's request |
 | 1 | 7 | A marker can rest on an assumption the old code refutes | Proposed: Add the class `obsolete` |
+| 2 | Init | Instance folder may not exist | Proposed: Create it if absent |
+| 2 | Source and Licence | Licence files and linked Contracts absent in a bare project; fallback missing (possibly environment) | Proposed: State a fallback, for example record in the Deviation Log |
+| 2 | 0 | Artifact paths table has no path for the feasibility report and phase 4 to 7 reports | Proposed: Add default paths |
+| 2 | 0 | No place for the baseline build time | Proposed: Name where it is recorded |
+| 2 | 2 | Skill formats not readable without the skill (possibly environment, same as run 1 finding 10) | Proposed: Architect decides: inline formats or prerequisite |
+| 2 | 2 | Manifest substitutions need naming rules that are drafted after the map step | Proposed: Draft rulebook naming section before the compute step |
+| 2 | 2 | Five-file trial impossible for fewer files | Proposed: All files if fewer |
+| 2 | 2 | Section 5 rule delegating to the inventory is queued but already in the template; owner of the first amendment batch unclear when phase 3 is skipped | Proposed: Include section 5 from the start; drop the queuing |
+| 2 | 2 | Inventory classification vocabulary undefined | Proposed: Add a vocabulary to the Rulebook Template |
+| 2 | 2 | Extra User message before Gate 3 has no recipient or format | Proposed: Define the message and where answers go |
+| 2 | 2 | No field for unit count and duration estimate | Proposed: Add a field to Phase Evidence |
+| 2 | 3 | Translator B blind to the rulebook impossible for one agent | Proposed: Define a substitute logged in the Deviation Log |
+| 2 | 3 | Pilot run versus translator A indistinguishable | Proposed: Say whether output may be reused |
+| 2 | 3 | Amendments have no place when the re-round is skipped | Proposed: Apply before Gate 4 in a separate commit |
+| 2 | 4 | No field for batch size | Proposed: Add to the instance template |
+| 2 | 4 | In-loop referee decision has no rulebook field and looks like a rule 1 breach | Proposed: Add a row to Rulebook section 0 |
+| 2 | 5 | Separate typecheck command: one build or two | Proposed: Define build for such targets |
+| 2 | 6, Closure | Final parity count undefined after a phase 7 fix of a real defect | Proposed: Closure count is the phase 6 count, or record an expected-divergence list |
+| 2 | 7 | Judge must fail by design on a fixed defect; rule 7 conflicts with judge amendment rule | Proposed: Allow an Architect-approved expected-divergence entry |
+| 2 | Handoff | Commit granularity conflicts with one consistent state; a row cannot hold its own commit | Proposed: State the two-commit pattern |
+| 2 | Closure | Integration commit cannot contain its own hash | Proposed: Integration commit is the commit before the final Contract commit |
+| 2 | Template | Branch for the migration in a fresh repository | Proposed: Say whether the default branch is acceptable |
+| 2 | Template | Status transitions of the header undefined | Proposed: Add a transition table |
+| 2 | After 7 | Order of documentation, Quality and User validation not stated | Proposed: Add a closing sequence |
+| 2 | Template | Row format for `None` in Open Quality Issues | Proposed: Give the row |
+| 2 | Evidence Manifest | Sentence before the status list is punctuated as if the list were missing | Proposed: Fix punctuation |
+| 2 | 1 | Batch rule for assertion review has no unit when no tests exist; limit of a handful | Proposed: Apply the rule to scenarios |
+| 2 | 1, 6 | Live diff against the old code versus stored expected values | Proposed: Say a live diff is sufficient |
 
 ## Quality Review
 
