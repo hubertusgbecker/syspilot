@@ -99,7 +99,7 @@ Generate `.syspilot/project.toml` as:
 
 ```toml
 schema_version = 1
-source_repository = "https://github.com/enthali/syspilot"
+source_repository = "https://github.com/hubertusgbecker/syspilot"
 release_tag = "{provided tag}"
 commit_sha = "{full commit SHA for provided tag}"
 baseline_status = "preparing"
