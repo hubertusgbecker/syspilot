@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Tester<br>
+**Current responsibility:** Quality<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -20,6 +20,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 22:18 | Admin | Developer | Setup row for Migration added to `docs/Syspilot Contracts/setup.md`; CI, release scripts and skill installation need no change. Open: Apache-2.0 notice wording in `migration.md` and the skill files, and whether the User wants a licence copy (see Infrastructure Impact). |
 | 2026-12-04 | 22:30 | Developer | Technical Writer | Migration Contract (both copies), registries, NOTICE, licence copy, `syspilot.migration-map` with tests, and the three Contract-listing tests are done; the licence copy was the User's choice. Full suite shows the same 12 failures as the base commit (contract-statistics, tracked `.syspilot` files). Open: readings listed in the Implementation section. |
 | 2026-12-04 | 22:50 | Technical Writer | Tester | Migration is named in methodology, customization and upgrade; the four `doc` Needs include `SYSP_REQ_MIGRATION_CONTRACT`; the five other doc surfaces need no change. Docs build passes with `-W`. |
+| 2026-12-04 | 22:55 | Tester | Quality | 47 acceptance and map tests pass, no defect found; no new failure in the full suite (12 known). One stale test expectation fixed. Check `_4` against the kit is yours. |
 
 ## Intent And Outcome
 
@@ -70,7 +71,7 @@ The User wants to migrate code with Syspilot. A Migration Contract gives the Act
 | Product specification and architecture decisions | yes | Architect | Selection of kit parts with reasons, Contract structure, and role of each Actor; specification artifacts linked and checked | complete |
 | User-facing documentation | yes | Technical Writer | Documentation that names the Contract is coherent and user-oriented; documentation builds cleanly | complete |
 | Implementation and unit verification | yes | Developer | The Migration Contract text, the taken-over skills and their unit tests, with commands and results | complete |
-| Acceptance test design and results | yes | Tester | Black-box checks that trace to the observable outcome, with commands and results | pending |
+| Acceptance test design and results | yes | Tester | Black-box checks that trace to the observable outcome, with commands and results | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment is `proceed` and no open quality issue remains | pending |
 | User validation and approval | yes | User | Observable outcome is accepted or changes are requested | pending |
 | Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
@@ -222,10 +223,19 @@ Readings I made where the specification is open to two meanings; Architect and T
 | `.github/skills/syspilot.migration-map/` (`SKILL.md`, `scripts/migration_map.py`) | New | `tests/test_migration_map.py`: 6 tests, OK, covering `SYSP_VC_MIGRATION_MAP_1` to `_5` |
 ## Acceptance Testing
 
-**Status:** pending
+**Status:** complete
 
 | Scenario | Traces to | Result | Evidence |
 |---|---|---|---|
+| Contract files, registries, Setup row (`SYSP_VC_MIGRATION_CONTRACT_1`) | Both copies byte-identical; both registries list it; Setup row optional with dependencies; `sphinx -W` build succeeded | passed | `.venv/bin/python -m unittest tests.test_acceptance_migration_contract tests.test_migration_map`: 47 tests OK; `cd docs && ../.venv/bin/python -m sphinx -W --keep-going -b html .` |
+| Eight phases, eight User gates, Contract release replaces none (`_2`) | Phase rows follow their gate rows in order; gate owner is User | passed | same tests |
+| Nine Actors own rows, no tenth owner or role card (`_3`) | Owners are the nine Actors plus User only; role-card folders hold exactly nine cards | passed | same tests |
+| Standing rules, judge validation, Change relation, templates, result values (`_4`) | Text checked by fragment; the reading against the kit is Quality's (not automated) | passed (text); reading open for Quality | same tests |
+| Source, licence, left-out parts (`_5`) | Kit, licence name and URL in both copies; NOTICE and full Apache text present; no left-out artefact in the body or beside the Contract | passed | same tests |
+| Migration map CLI (`SYSP_VC_MIGRATION_MAP_1` to `_5`) | Black-box runs: chain, cycle, self-edge, duplicates, nodes, groups, manifest, bad inputs leave no output; stdlib only | passed | same tests; no defect found |
+| Regression | Full suite: 12 failures, the same ones the Developer recorded as present before this Change (contract statistics, tracked `.syspilot` files); one stale expectation fixed (`SYSP_DOC_EXAMPLE_CONTRACTS` now includes `SYSP_REQ_MIGRATION_CONTRACT`) | passed (no new failure) | `.venv/bin/python -m unittest discover -s tests` |
+
+Limits: the Developer's reading of `_3` (User also owns rows) is accepted. `_4` against the kit and the User's confirmation that the Contract can start a migration are not tested here.
 
 ## Quality Review
 
