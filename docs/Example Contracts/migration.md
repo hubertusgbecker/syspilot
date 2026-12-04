@@ -31,12 +31,14 @@ Each phase starts only after its gate row is `approved` by the User. A gate is a
 |---|---|---|---|
 | 0 | Feasibility | Research | Report with a verdict: migrate or not; structure-preserving or redesign; verification cost; which tests survive through the public surface |
 | 1 | Judge | Tester | A harness that runs the old and the new code through the same external interface, validated against the original and against defective variants |
-| 2 | Map and rules | Architect | Dependency map, rulebook, gap inventory, work manifest |
+| 2 | Map and rules | Architect | Dependency map (edge list by a deterministic script per language; order and manifest by the skill `syspilot.migration-map`), rulebook, gap inventory, work manifest |
 | 3 | Stress test | Architect | Rule changes found by translating a few real files twice; nothing translated here ships |
 | 4 | Translate | Developer | Every unit translated to the path its naming rule dictates |
 | 5 | Compile | Developer | One survey build, its errors as a queue, fixes applied by module |
 | 6 | Run and match behavior | Tester | Every parity test passing, and the original suite re-run clean on the original code, both counts recorded |
 | 7 | Post-parity | Developer | Every `BUG(port)`, `TODO(port)` and `PERF(port)` marker classified and resolved, one marker per change |
+
+The judge of phase 1 must be accepted before translation starts. It is validated twice: against the original code, where it passes, and against deliberately defective variants of it, where it fails. A judge that cannot fail proves nothing.
 
 Phase 3 applies only to a structure-preserving migration. For a redesign, replace the rulebook's scope section with the Architect's design document and delete phase 3; the bake-off would measure the redesign, not the rules.
 
@@ -77,6 +79,78 @@ Taken from the kit only what is neutral to tool and language. Not taken over, wi
 - The example run, the fixtures and the run notes: receipts of the kit, not method.
 - Model tier guidance: it binds to one vendor's tiers.
 - A control store for approvals, an argv-only adapter and a sandbox policy: left out of this process by the User's decision; enforcement may be added later as a separate Change.
+
+## Rulebook Template
+
+Phase 2 creates the rulebook from this template. The meta-rule: if two agents could answer a question differently, the answer goes in the rulebook. Every translator, reviewer and fixer reads it before touching code.
+
+```
+# Translation Rulebook: {source language} to {target language}
+
+## 0. Scope and posture
+- Structure-preserving: same architecture, data structures and file boundaries
+  unless a rule says otherwise. Translating, not improving.
+  (For a redesign, replace this section with the design document.)
+- Drafts need not compile; the compiler runs in phase 5 only.
+- First pass optimizes for correct translation. Known slow but faithful code
+  is marked PERF(port): with one line on the faster version.
+
+## 1. Ecosystem adoption
+| Area | Decision | Reason |
+| Async model | {adopted or banned} | {why} |
+| Standard library I/O | {what to use, what never} | {why} |
+| String and bytes policy | {rule} | {why} |
+| Third-party dependencies | none, unless a rule here names the package | {why} |
+| Error model | see section 2 | |
+
+## 2. Constructs with no equivalent
+One canonical target translation per source construct. An unlisted construct
+found by a reviewer is flagged for this table.
+| Source construct | Canonical target translation | Notes and evidence |
+- Bug rule: a defect of the source is reproduced bug for bug, marked
+  BUG(port): with a repro. Fixes belong to phase 7.
+- Error recovery rule: a failure that aborts and a failure that records an
+  error and returns a partial result must not share one target construct.
+- Unknown rule: standing rule 8.
+
+## 3. The sanctioned escape hatch
+{The one pressure valve, used visibly, each use with a justification comment.}
+Markers, format fixed: TODO(port):, PERF(port):, BUG(port):.
+
+## 4. Naming and output paths
+Done is a file on disk, so these rules make the run resumable.
+- Source {path pattern} maps to target {path pattern}; one source file, one
+  target file unless a rule says otherwise.
+- {Module, package and test file naming.}
+- {Import convention of the target's module system.}
+- {Home module of every shared type and helper.}
+
+## 5. The gap inventory
+Decisions about {the gap} are looked up in the inventory, not made by
+translators. A missing site is an inventory defect: flag it, apply the
+unknown rule, keep going.
+
+## 6. Per-file obligations
+Each translated file ends with a status trailer
+`PORT STATUS: confidence={high|medium|low} todos={N}`. A trailer that
+undercounts the file's TODO(port) markers is a review finding.
+```
+
+## Gap Inventory Template
+
+Phase 2 builds the inventory as one flat table that translators search before they translate a file. The columns are fixed. It records the sites where the target language demands what the source let the team keep in their heads (for example ownership, nullability, or error propagation). Each row is one site.
+
+| Column | Content |
+|---|---|
+| `file` | Source file |
+| `symbol` | Symbol at the site |
+| `source_construct` | What the source does |
+| `classification` | The Architect's class for the site, from the rulebook's vocabulary or `UNKNOWN` |
+| `target_translation` | The answer; for `UNKNOWN`, the conservative form with its `TODO(port):` marker and the open question |
+| `evidence` | Source lines that show creation, use and end of life |
+| `status` | `confirmed` or `unknown` |
+
+When the source shares one error sentinel across failure kinds, each guard row says in `evidence` whether it is an `allocation-guard` or a `precondition-guard`.
 
 ## Initialization And Handoffs
 

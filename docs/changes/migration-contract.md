@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Developer<br>
+**Current responsibility:** Technical Writer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -18,6 +18,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 21:20 | Project Manager | Architect | Intent approved and Contract release approved by the User; operation mode user-guided. Open: Architect selects kit parts and builds the impact query; input is the Project Manager's proposal in Scope and the skill review below. |
 | 2026-12-04 | 22:17 | Architect | Admin | Kit selection, impact dispositions and decisions 1-10 recorded; User settled license, enforcement and Change relation. The new requirement and user story are not yet written (Developer). Admin: setup.md row and packaging of the Apache notice. |
 | 2026-12-04 | 22:18 | Admin | Developer | Setup row for Migration added to `docs/Syspilot Contracts/setup.md`; CI, release scripts and skill installation need no change. Open: Apache-2.0 notice wording in `migration.md` and the skill files, and whether the User wants a licence copy (see Infrastructure Impact). |
+| 2026-12-04 | 22:30 | Developer | Technical Writer | Migration Contract (both copies), registries, NOTICE, licence copy, `syspilot.migration-map` with tests, and the three Contract-listing tests are done; the licence copy was the User's choice. Full suite shows the same 12 failures as the base commit (contract-statistics, tracked `.syspilot` files). Open: readings listed in the Implementation section. |
 
 ## Intent And Outcome
 
@@ -67,7 +68,7 @@ The User wants to migrate code with Syspilot. A Migration Contract gives the Act
 | Infrastructure impact | yes | Admin | Check whether setup inventory, packaging, skill installation or CI must list the new Contract and skills | complete |
 | Product specification and architecture decisions | yes | Architect | Selection of kit parts with reasons, Contract structure, and role of each Actor; specification artifacts linked and checked | complete |
 | User-facing documentation | yes | Technical Writer | Documentation that names the Contract is coherent and user-oriented; documentation builds cleanly | pending |
-| Implementation and unit verification | yes | Developer | The Migration Contract text, the taken-over skills and their unit tests, with commands and results | pending |
+| Implementation and unit verification | yes | Developer | The Migration Contract text, the taken-over skills and their unit tests, with commands and results | complete |
 | Acceptance test design and results | yes | Tester | Black-box checks that trace to the observable outcome, with commands and results | pending |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment is `proceed` and no open quality issue remains | pending |
 | User validation and approval | yes | User | Observable outcome is accepted or changes are requested | pending |
@@ -180,7 +181,14 @@ Checked against the infrastructure itself, not only the Needs: `.github/workflow
 
 ## Implementation And Unit Verification
 
-**Status:** in progress. Open, owner Architect: text, IDs and verification criteria of the new requirement and user story, and the behavior contract of `syspilot.migration-map`; asked by CONSULT, not invented.
+**Status:** complete. The Architect delivered the specification in commit 4c2b1a5 (`SYSP_REQ_MIGRATION_CONTRACT`, `SYSP_REQ_MIGRATION_MAP`); `migration.md` and the skill follow its bullets.
+
+Readings I made where the specification is open to two meanings; Architect and Tester confirm or correct:
+
+- `SYSP_VC_MIGRATION_CONTRACT_3` says no other owner appears. I read it as no other Actor; the `User` owns gates, release and validation as in the Change Contract.
+- `SYSP_VC_MIGRATION_CONTRACT_5` says the Contract files carry the Apache-2.0 text. I carry the name, copyright line and URL in `migration.md`, and the text itself in `LICENSES/Apache-2.0.txt` (User decision on 2026-12-04).
+- `group-cycles.txt` takes "in the same form" as header `# strongly connected components > 1 group: N`.
+- `migration_map.py` is written new, not copied from the kit's `make_manifest.py`, so it has no Apache header; the origin is stated in `migration.md`.
 
 ### Decisions And Evidence
 
@@ -199,6 +207,8 @@ Checked against the infrastructure itself, not only the Needs: `.github/workflow
 | `NOTICE`, `LICENSES/Apache-2.0.txt` | New | Read against the kit `LICENSE` |
 | `tests/test_acceptance_setup_examples.py`, `tests/test_acceptance_setup_feedback_2.py`, `tests/test_acceptance_adoption_feedback.py` | `migration.md` added to file inventory, dependency map, selection sets; "Present" marker also for migration | `.venv/bin/python -m unittest discover -s tests`: 12 failures remain, all present before this Change (same 12 test names on the base commit; contract-statistics and tracked `.syspilot` files); one earlier failure, the Setup selection table check, now passes |
 | `docs/Syspilot Contracts/setup.md` | Row added by Admin | Selection table test above passes |
+| `docs/Example Contracts/migration.md` (both copies, byte-identical) | Added rulebook template, gap-inventory template, judge validation rule and the skill reference to match the requirement bullets | Strict build (`-W`) succeeded; Quality's reading confirms each bullet against the kit (VC_4, not automated) |
+| `.github/skills/syspilot.migration-map/` (`SKILL.md`, `scripts/migration_map.py`) | New | `tests/test_migration_map.py`: 6 tests, OK, covering `SYSP_VC_MIGRATION_MAP_1` to `_5` |
 ## Acceptance Testing
 
 **Status:** pending
