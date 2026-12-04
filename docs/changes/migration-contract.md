@@ -1,6 +1,6 @@
 # Change Contract: migration-contract
 
-**Status:** active<br>
+**Status:** closed<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
@@ -36,6 +36,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-04 | 23:12 | Developer | Quality | Both Quality issues fixed in both copies (identical): no gate inside a phase (Phase 2, 3, 4, 6 reworded to the one gate per phase), and the kit-run anecdotes are replaced by neutral statements. Tests (71) and strict docs build pass. Open: re-review. |
 | 2026-12-04 | 00:10 | Project Manager | Developer | User accepted at 2e21e0c with one condition: move the loose bullet under the source table into the licence list, in both copies. Then hand back to the Project Manager for closure; no new validation. |
 | 2026-12-04 | 23:10 | Developer | Project Manager | Condition of the third validation done: the loose licence bullet is now in the Source And Licence list above the table, in both copies (identical). 145 migration and setup tests and the strict docs build pass. Open: closure. |
+| 2026-12-04 | 00:25 | Developer | Project Manager | Condition met in 7b62dd0, tests pass. Closure done; PR #2 is squash-merged into `development`. |
 
 ## Intent And Outcome
 
@@ -75,21 +76,21 @@ The User wants to migrate code with Syspilot. A Migration Contract gives the Act
 **Applicability:** Each artifact owner decides and updates its own row.<br>
 **Scope change:** When the approved intent widens after a row reached a terminal status, `Intent and outcome` returns to `draft` until it is approved again, and each owner whose terminal row the wider intent may affect reassesses it: the owner sets the row back to `pending` or records in the row why its evidence still holds.<br>
 **Ownership:** The `Owner` column of this table is the only statement of artifact and gate ownership in the Contract; section headings name no artifact owner.<br>
-**Status:** pending
+**Status:** complete
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate. Approved by the User in chat on 2026-12-04 | approved |
-| Version control | yes | Project Manager | Branch `feature/migration-contract`; squash-integrated into `development` at closure | active |
+| Version control | yes | Project Manager | Branch `feature/migration-contract`; squash-integrated into `development` through PR #2 at closure | merged |
 | Infrastructure impact | yes | Admin | Check whether setup inventory, packaging, skill installation or CI must list the new Contract and skills | complete |
 | Product specification and architecture decisions | yes | Architect | Selection of kit parts with reasons, Contract structure, and role of each Actor; specification artifacts linked and checked | complete |
 | User-facing documentation | yes | Technical Writer | Documentation that names the Contract is coherent and user-oriented; documentation builds cleanly | complete |
 | Implementation and unit verification | yes | Developer | The Migration Contract text, the taken-over skills and their unit tests, with commands and results | complete |
 | Acceptance test design and results | yes | Tester | Black-box checks that trace to the observable outcome, with commands and results | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment is `proceed` and no open quality issue remains | proceed |
-| User validation and approval | yes | User | Observable outcome is accepted or changes are requested | accepted, with one condition: the loose bullet fix below |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| User validation and approval | yes | User | Observable outcome is accepted or changes are requested | accepted |
+| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | complete |
 
 ## Architecture And Specification
 
@@ -339,19 +340,19 @@ Order of work: Architect (decision and mapping check), Developer (text), Technic
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-04 (third validation, at commit 2e21e0c, with one condition). The condition is met: in commit 7b62dd0 the loose licence bullet is inside the Source And Licence list in both copies of `migration.md`; the Project Manager read both copies, they are byte-identical, and the 48 migration tests pass. The branch is squash-integrated into `development` through PR #2. The statistics record is `.syspilot/stats/migration-contract-stat.md` (local, ignored by Git).
 
 ## Third User Validation
 
