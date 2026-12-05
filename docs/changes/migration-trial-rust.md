@@ -179,9 +179,9 @@ Checked against the infrastructure itself. The trial changes only the text of th
 ### Changed Artifacts And Verification
 
 | Artifact | Change | Verification evidence |
+|---|---|---|
 | Both copies of `migration.md` (run 1 fixes) | 8 blocking and 8 editorial groups as triaged: intentional drops (`divergences.tsv`, Gate 1), min(20, n) sample with language categories, group level chosen with cyclic-module case, `support` rows, rule 5 refinement (build owner rebuild, batch-end commit), failed probe record, recount on a clean build, mixed inherited suite, reference version, `hidden` class, Gate 7 request, single-agent pointer, scenario format, `from pkg import name` edge, inventory re-run, rulebook examples, insertion convention, cost unit, gate numbering. | 152 tests OK, strict docs build clean, copies identical |
 | Both copies of `migration.md` (run 2 fixes) | 19 editorial rows as triaged: block by effect with bypass named, second proof shows the compiler lift and return, Gate 2 amendment of intentional drops, scenario `args`/`stdin` and `channel` divergence column, min(20, floor(n/2)) sample, `--out` meaning, inventory key with category and `rule`/`target_path` columns, scenario request path, single-agent rule table, Infrastructure Arrangements template section, Shared surface rule, omission thresholds, closure statistics item | 152 acceptance and skill tests OK; strict docs build clean; copies identical (`cmp`) |
-|---|---|---|
 
 ## Acceptance Testing
 
