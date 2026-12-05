@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Tester<br>
+**Current responsibility:** Architect<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -18,6 +18,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 10:41 | Project Manager | Architect | Contract released by the User; the User installs Rust himself before the first run. Branch is on origin/development. |
 | 2026-12-05 | 10:42 | Architect | Admin | Trial design recorded: source features, checkpoints, runs and triage. Open: Admin records Rust and the trial workspace; the User decides what a run actor receives besides migration.md (row in Decisions And Evidence). |
 | 2026-12-05 | 10:42 | Admin | Tester | Rust is installed on the User's machine (1.100.1) and a trial folder outside the work tree exists. Open: the User's decision on what a run actor receives besides `migration.md`; no run starts before it. |
+| 2026-12-05 | 12:00 | Tester | Architect | Run 1 done: all phases and gates reached, judge 279 of 282; 8 BLOCKING and 8 editorial finding groups, all six checkpoints loaded and each showed a gap (Acceptance Testing). Open: triage, Developer fixes in both copies, run 2. |
 
 ## Intent And Outcome
 
@@ -108,7 +109,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Trial design: source | A command-line program of about 40 files, written by an actor in a fresh context that sees only the feature list below, never the Contract, in the trial folder outside the repository. Features: a class hierarchy of at least three levels with an abstract base; custom exceptions with chaining and non-zero exit codes; at least two packages that import each other, with no file cycle between them, and one file cycle; shared mutable state, parent and child references, callbacks that hold references and iterators over borrowed data (the ownership and lifetime classes of the gap inventory); and its own test suite, part of it calling the program as a command-line program. The writer states in its report which file holds which feature, so the Tester can check the checkpoints. |
 | Trial design: checkpoints | Each of the six User checkpoints is bound to a source feature that forces it: the 20-file sample needs at least 40 files, half of the sample random and half targeted at cycle and lifetime files; group cycles need the package cycle without a file cycle; the inventory needs the ownership and lifetime features; the probe needs the Admin's disposable copy; phase 5 needs a real compiler; the inherited suite needs the source tests that call the program. The Tester records per run which checkpoints it loaded and whether a gap showed, in the Findings table. |
 | Trial design: runs and triage | At most five runs, each by an actor in a fresh context. After each run the Tester records findings with the Blocking column; the Architect triages: a blocking finding is fixed, an editorial one is fixed in the same pass but not retested. A finding that returns is fixed in the Contract text itself, not by a pointer, because the earlier trial showed that a pointer leaves a reader with only the Contract without the answer. |
-| OPEN, decided by the User: what the run actor receives besides `migration.md` | The Contract names a Syspilot checkout (the skill `syspilot.migration-map`, `NOTICE`, `LICENSES/Apache-2.0.txt`) as a prerequisite, and the scope says only `migration.md`. A 40-file graph by hand is heavy and the skill is needed for group cycles. Recommendation: the trial folder also holds read-only copies of exactly those named prerequisites, no Change documents. Without it phase 2 runs by hand computation, which the Contract allows. |
+| Decided by the User: what the run actor receives besides `migration.md` | User decision in chat on 2026-12-05: `migration.md` plus exactly three read-only copies in the run folder, the skill `syspilot.migration-map`, `NOTICE` and `LICENSES/Apache-2.0.txt`. No Change documents and no repository. Hand computation stays an allowed way out in the Contract. The Tester copies them fresh into each run folder. |
 | Open, for the Admin: who installs Rust | Decided by the User on 2026-12-05: the User installs Rust before the first run (`brew install rust`). The Admin records that this is settled. |
 
 ## Infrastructure Impact
@@ -121,7 +122,7 @@ Checked against the infrastructure itself. The trial changes only the text of th
 |---|---|---|
 | Rust toolchain | Settled, no install needed | The User decided to install Rust himself; it is already installed on the User's machine (macOS, arm64): `rustc 1.100.1` and `cargo 1.100.1` from Homebrew, found at `/opt/homebrew/bin`. A scratch `cargo new` and `cargo build` in the trial folder ran and printed its output, exit 0; the scratch project was removed. The runs use this version; if it changes between runs, the Tester records the new version in the run. |
 | Trial workspace | Arranged | A folder outside the work tree exists and is empty; `git status --short` in the repository shows no new path. Fresh-context actors and the source writer work only there. |
-| Access of fresh-context actors | Open, depends on the User's decision in Decisions And Evidence | The folder holds `migration.md` and, if the User agrees to the recommendation, read-only copies of the prerequisites it names (the skill `syspilot.migration-map`, `NOTICE`, `LICENSES/Apache-2.0.txt`). The Tester copies them at the start of a run, so each run is a clean copy. Without the decision the Tester does not start a run. |
+| Access of fresh-context actors | Settled by the User's decision in Decisions And Evidence | The folder holds `migration.md` and, if the User agrees to the recommendation, read-only copies of the prerequisites it names (the skill `syspilot.migration-map`, `NOTICE`, `LICENSES/Apache-2.0.txt`). The Tester copies them at the start of a run, so each run is a clean copy. Without the decision the Tester does not start a run. |
 | Probe of the rule 5 blocks | Prepared | The Admin makes the proof in a disposable copy inside the trial folder, before the Gate 3 request and before the first phase 6 fix loop of each run; the Tester asks for it. |
 | `.github/workflows/release.yml`, `scripts/check_release_*.py`, `docs/Syspilot Contracts/setup.md`, skills, packaging | Not applicable | No file of them is edited; the Change edits both copies of `migration.md` and one test. The Contract file name and its Setup row are unchanged since the migration-contract Change. |
 
@@ -162,12 +163,12 @@ Checked against the infrastructure itself. The trial changes only the text of th
 
 **Status:** in progress
 
-Baseline: `git status --short --ignored` recorded on 2026-12-05 before the first run (16 lines, saved outside the work tree). Source: written by a separate fresh-context actor from the feature list only; 45 files, all five required feature groups present (class hierarchy, chained exceptions with exit codes, package cycle without file cycle plus one file cycle, shared state with parent references, callbacks and iterators, own test suite with command-line tests), 80 tests green. The Tester checked the cycle claims against the imports. No run starts before the User decides what a run actor receives besides `migration.md`.
+Baseline: `git status --short --ignored` recorded on 2026-12-05 before the first run (16 lines, saved outside the work tree). Source: written by a separate fresh-context actor from the feature list only; 45 files, all five required feature groups present (class hierarchy, chained exceptions with exit codes, package cycle without file cycle plus one file cycle, shared state with parent references, callbacks and iterators, own test suite with command-line tests), 80 tests green. The Tester checked the cycle claims against the imports. Run actors receive `migration.md` plus the three read-only prerequisite copies (User decision).
 
 | Scenario | Traces to | Result | Evidence |
 |---|---|---|---|
-| Runs through all phases and gates, at most five | Observable outcome 1 | pending | |
-| The six checkpoints are loaded | Observable outcome 2 | pending | |
+| Runs through all phases and gates, at most five | Observable outcome 1 | in progress | run 1 reached all phases and gates, 8 blocking gaps; see Trial findings |
+| The six checkpoints are loaded | Observable outcome 2 | passed for run 1 | table Checkpoints |
 | Both copies identical, tests pass | Observable outcome 3 | pending | |
 | No trial file in the work tree or the history | Observable outcome 4 | pending | |
 
@@ -177,6 +178,40 @@ Each row is a gap found by a run and its fix. Write findings in general terms on
 
 | Run | Phase | Gap found in the Contract | Blocking | Fix |
 |---|---|---|---|---|
+
+### Trial findings
+
+Each row is a gap found by a run and its fix. Findings are in general terms only. Run 1: source of 45 files, all phases and gates reached, judge 279 of 282 with 3 listed divergences, original suite 80 of 80 on the old code, first build clean, Migration Facts filled.
+
+| Run | Blocking | Phase | Finding | Proposed fix |
+|---|---|---|---|---|
+| 1 | 1, 7 | Behaviour the port drops on purpose (not a bug fix) has no home: expected divergences are allowed in phase 1 but in phase 7 only for fixed bug markers | BLOCKING: Proposed: Define an intentional-drop entry with User approval at the gate that releases the policy |
+| 1 | 2 | A sample of 20 files is impossible below 20 files, and the adversarial categories do not fit every language | BLOCKING: Proposed: State the size as min(20, n); make the categories language-parametrised |
+| 1 | 2 | The group-cycle check assumes the target compiler enforces the partition; a target whose modules may be cyclic does not | BLOCKING: Proposed: Say that the Architect chooses the group level and what to do when the target allows cycles |
+| 1 | 2 | Support or shim modules (standard library replacements, I/O helpers) have no row type in inventory or manifest | BLOCKING: Proposed: Add a row type |
+| 1 | Rule 5 | The compiler block in fix loops conflicts with a rebuild per fix; the version control block conflicts with a commit per phase | BLOCKING: Proposed: Name the build owner as the exception and say when a commit counts as inside a loop |
+| 1 | Rule 5 | No record is defined when the probe shows nothing is refused and no waiver is intended | BLOCKING: Proposed: Define the record and the next step |
+| 1 | 5 | A clean first build skips the steps that recount open markers, so the trailer counts stay hand-set | BLOCKING: Proposed: Require the recount at the end of phase 4 or 5 even on a clean build |
+| 1 | 6 | The inherited suite is mixed (part portable, part bound to internals); the Contract knows only the two pure cases | BLOCKING: Proposed: Handle the mixed case; state that the done condition rests on the judge plus the portable part |
+| 1 | 6 | The reference language version is not fixed | EDITORIAL: Proposed: Record it in the facts |
+| 1 | 6, 7 | A hidden divergence found in the old code has no class | EDITORIAL: Proposed: Add the class |
+| 1 | 7 | When Gate 7 must be set is unclear | EDITORIAL: Proposed: State it |
+| 1 | 4 to 7 | Per-unit roles cannot be separated by one agent | EDITORIAL: Proposed: Single-agent mode (seen before) |
+| 1 | 2, 3 | Inventory not re-run after amendments; `from pkg import name` edge to the package init | EDITORIAL: Proposed: Say so in both places |
+| 1 | 1 | Scenario format unspecified | EDITORIAL: Proposed: Name a minimal format |
+| 1 | 4 | Rulebook has no guidance on view values, failure channel, borrow-splitting; recurring character-class markers point at the rulebook | EDITORIAL: Proposed: Add examples; name a generated-table approach |
+| 1 | Evidence | No insertion convention; a row cannot hold its own commit; per-gate commit order heavy; Gate 3/4 numbering in phase 2/3 prose confusing; cost units undefined; `no test runs` versus a baseline import | EDITORIAL: Proposed: Clarify each |
+
+### Checkpoints
+
+| Checkpoint | Run 1 reached it | Gap shown |
+|---|---|---|
+| 20-file sample of the reviewers | yes | yes |
+| Group cycles | yes | yes |
+| Gap inventory with ownership and lifetimes | yes | yes |
+| Probe of the rule 5 blocks before Gate 3 and phase 6 | yes, twice; no block exists in the run environment, the waiver form was used | yes |
+| Phase 5 with a real compiler | yes, first build clean | yes |
+| Inherited test suite at the end of phase 6 | yes, 61 of 80 bound to internals, 19 portable | yes |
 
 ## Quality Review
 
