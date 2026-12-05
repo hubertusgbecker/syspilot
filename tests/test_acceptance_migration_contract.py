@@ -221,6 +221,55 @@ class MigrationContractManifestFactsTest(unittest.TestCase):
         self.assertIn("| Version |", facts)
 
 
+class MigrationContractRuleFiveProofTest(unittest.TestCase):
+    """SYSP_VC_MIGRATION_CONTRACT_8"""
+
+    def rule_five(self, folder):
+        text = read(folder / "migration.md")
+        start = text.index("5. **Expensive operations run only in their phase.**")
+        return text[start:].split("\n6. ", 1)[0]
+
+    def test_rule_names_classes_timing_prover_reader_validity_and_waiver(self):
+        for folder in (EXAMPLE, OWN):
+            with self.subTest(folder=folder.name):
+                rule = self.rule_five(folder)
+                lowered = rule.lower()
+                for word in ("compilers", "long test runs", "mutating version control"):
+                    self.assertIn(word, lowered)
+                self.assertIn("before the Gate 3 request", rule)
+                self.assertIn("before the first phase 6 fix loop", rule)
+                self.assertRegex(rule, r"The Admin proves")
+                self.assertRegex(rule, r"Quality reads the row")
+                self.assertIn("Evidence Manifest row", rule)
+                self.assertRegex(lowered, r"holds only at the time of the probe")
+                self.assertIn("Deviation Log entry", rule)
+                self.assertIn("`not verified`", rule)
+                self.assertRegex(lowered, r"silent omission is an error")
+
+    def test_gate_3_phase_6_and_admin_rows_name_the_proof(self):
+        for folder in (EXAMPLE, OWN):
+            with self.subTest(folder=folder.name):
+                text = read(folder / "migration.md")
+                rows = {r[0]: r for r in table_rows(canonical_template(text), "| Artifact or gate")}
+                self.assertIn("standing rule 5", rows["Gate 3: start stress test"][3])
+                self.assertIn("Admin's proof", rows["Gate 3: start stress test"][3])
+                admin = rows["Infrastructure and tool arrangements"][3]
+                self.assertIn("before Gate 3 and before the first phase 6 fix loop", admin)
+                procedure = text.split("### Phase 6", 1)[1].split("### Phase 7", 1)[0]
+                self.assertRegex(procedure, r"Before the first fix loop, the Admin proves the standing rule 5 blocks")
+
+    def test_gate_stays_the_users_and_text_names_no_tool(self):
+        for folder in (EXAMPLE, OWN):
+            with self.subTest(folder=folder.name):
+                text = read(folder / "migration.md")
+                rows = {r[0]: r for r in table_rows(canonical_template(text), "| Artifact or gate")}
+                self.assertEqual(rows["Gate 3: start stress test"][2], "User")
+                rule = self.rule_five(folder)
+                self.assertIn("does not replace it", rule)
+                for tool in ("settings.json", "copilot", "claude", "vs code", "vscode", "sandbox", "hooks"):
+                    self.assertNotIn(tool, rule.lower())
+
+
 class MigrationContractProceduresTest(unittest.TestCase):
     """Phase Procedures, from the User's second validation: one procedure per phase row."""
 

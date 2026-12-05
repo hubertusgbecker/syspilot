@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Tester<br>
+**Current responsibility:** Technical Writer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -22,6 +22,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 10:45 | Project Manager | Developer | User approved the completed Observable Outcome with two additions (floor of three classes; Tester row included, checks VC 8). Open: Developer writes the text in both copies of `migration.md` and sets its unit row; Admin sets its infrastructure row; documentation row is the Technical Writer's decision. |
 | 2026-12-05 | 10:20 | Developer | Admin | Rule 5 proof written into both copies of `migration.md` (identical): classes, timing, proof by probe, validity, waiver; Gate 3 row, phase 6 step 2 and the Admin row name the proofs. No code. Open: Admin sets its infrastructure row; then Tester, Technical Writer, Quality. |
 | 2026-12-05 | 10:15 | Admin | Tester | Infrastructure row set to not applicable with reasons; CI, release scripts, Setup and packaging need no change and both `migration.md` copies are identical. Open: Tester checks `SYSP_VC_MIGRATION_CONTRACT_8`. |
+| 2026-12-05 | 11:00 | Tester | Technical Writer | `SYSP_VC_MIGRATION_CONTRACT_8` is checked in both copies by three tests, all pass; Acceptance row complete. Open: documentation row decision, then Quality. |
 
 ## Intent And Outcome
 
@@ -83,7 +84,7 @@ The rows marked `to be decided` depend on the reach the User chooses (open decis
 | Product specification and architecture decisions | yes | Architect | Reach proposed with reasons and decided with the User; the four open decisions settled and recorded; Affected Artifacts dispositioned | complete |
 | User-facing documentation | to be decided | Technical Writer | Documentation that names rule 5 or its enforcement is current; strict build passes | pending |
 | Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with the settled text; code and unit tests only if the reach includes code; commands and results recorded | complete |
-| Acceptance test design and results | yes | Tester | Acceptance test checks `SYSP_VC_MIGRATION_CONTRACT_8`: both copies require the proof before Gate 3 and before the first phase 6 fix loop, and are identical; no trial material in the repository | pending |
+| Acceptance test design and results | yes | Tester | Acceptance test checks `SYSP_VC_MIGRATION_CONTRACT_8`: both copies require the proof before Gate 3 and before the first phase 6 fix loop, and are identical; no trial material in the repository | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment `proceed`; no open quality issue | pending |
 | User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
 | Closure decision | yes | Project Manager | Final outcome, validation disposition and integration state recorded | pending |
@@ -164,10 +165,13 @@ Checked against the infrastructure, not only the Needs. The Change edits process
 
 ## Acceptance Testing
 
-**Status:** pending
+**Status:** complete
 
 | Scenario | Traces to | Result | Evidence |
 |---|---|---|---|
+| Rule 5 names the three classes, timing, Admin as prover, Quality as reader, probe-time validity, waiver form; Gate 3, phase 6 and Admin rows name the proof; gate stays the User's; text names no tool | `SYSP_VC_MIGRATION_CONTRACT_8` | passed | `.venv/bin/python -m unittest tests.test_acceptance_migration_contract tests.test_migration_map tests.test_acceptance_setup_examples`: 84 tests OK (class `MigrationContractRuleFiveProofTest`, checked in both copies) |
+| Both copies identical | `SYSP_VC_MIGRATION_CONTRACT_8` | passed | `cmp` of both copies: no difference; `test_both_copies_exist_and_are_identical` OK |
+| No trial material in the repository | Observable outcome (constraint) | passed | `git status --short --ignored` against the baseline: no new path except the test file; no trial path in the new commits |
 
 ## Quality Review
 
