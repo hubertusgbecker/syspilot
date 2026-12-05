@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Admin<br>
+**Current responsibility:** Tester<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -75,7 +75,7 @@ Prerequisite: Rust is not installed on the User's machine. The Admin settles who
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate; released by the User in chat on 2026-12-05 | approved |
 | Version control | yes | Project Manager | Branch `feature/migration-trial-rust` from `origin/development`; squash-integrated into `development` at closure | active |
-| Infrastructure impact | yes | Admin | Who installs Rust, on which machine and at which version, is settled and recorded; the trial workspace outside the repository and the access of the fresh-context actors are arranged; other workflow, CI and packaging artifacts are confirmed by their owner or `not applicable` with a reason | pending |
+| Infrastructure impact | yes | Admin | Who installs Rust, on which machine and at which version, is settled and recorded; the trial workspace outside the repository and the access of the fresh-context actors are arranged; other workflow, CI and packaging artifacts are confirmed by their owner or `not applicable` with a reason | complete |
 | Product specification and architecture decisions | yes | Architect | Trial design (source features, checkpoints, how a fresh-context actor writes the source and how runs are triaged) and impact on the Contract text recorded; Affected Artifacts dispositioned | complete |
 | User-facing documentation | to be decided | Technical Writer | Documentation that names the Contract's procedures is current if a fix changes it; strict build passes | pending |
 | Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with each fix; commands and results recorded | pending |
@@ -112,10 +112,17 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 
 ## Infrastructure Impact
 
-**Status:** pending
+**Status:** complete
+
+Checked against the infrastructure itself. The trial changes only the text of the Contract and its checks; the location of the trial folder is not recorded here, because the Contract rules say no repository file names it. The Admin gives the location to the Tester in a message.
 
 | Infrastructure artifact | Impact | Required action and evidence |
 |---|---|---|
+| Rust toolchain | Settled, no install needed | The User decided to install Rust himself; it is already installed on the User's machine (macOS, arm64): `rustc 1.100.1` and `cargo 1.100.1` from Homebrew, found at `/opt/homebrew/bin`. A scratch `cargo new` and `cargo build` in the trial folder ran and printed its output, exit 0; the scratch project was removed. The runs use this version; if it changes between runs, the Tester records the new version in the run. |
+| Trial workspace | Arranged | A folder outside the work tree exists and is empty; `git status --short` in the repository shows no new path. Fresh-context actors and the source writer work only there. |
+| Access of fresh-context actors | Open, depends on the User's decision in Decisions And Evidence | The folder holds `migration.md` and, if the User agrees to the recommendation, read-only copies of the prerequisites it names (the skill `syspilot.migration-map`, `NOTICE`, `LICENSES/Apache-2.0.txt`). The Tester copies them at the start of a run, so each run is a clean copy. Without the decision the Tester does not start a run. |
+| Probe of the rule 5 blocks | Prepared | The Admin makes the proof in a disposable copy inside the trial folder, before the Gate 3 request and before the first phase 6 fix loop of each run; the Tester asks for it. |
+| `.github/workflows/release.yml`, `scripts/check_release_*.py`, `docs/Syspilot Contracts/setup.md`, skills, packaging | Not applicable | No file of them is edited; the Change edits both copies of `migration.md` and one test. The Contract file name and its Setup row are unchanged since the migration-contract Change. |
 
 ## User-Facing Documentation
 
