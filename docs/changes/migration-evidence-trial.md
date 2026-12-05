@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** Architect<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -36,6 +36,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 06:11 | Architect | Developer | Run 5 triaged, formats decided for the Contract, spec and VC 7 updated, recurrence row added. Open: Developer fixes all 11 gaps in both copies, then run 6. |
 | 2026-12-05 | 06:14 | Developer | Tester | All 11 run-5 findings are fixed in both copies (identical), with the file formats in phase 2 and no reuse of phase 3 output; tests and strict build pass. Open: confirmation run 6 by a fresh subagent with only `migration.md`. |
 | 2026-12-05 | 06:40 | Tester | Project Manager | Confirmation run 6 (fresh agent, only `migration.md`) reached the end, judge 28 of 28, but 4 BLOCKING and 8 editorial gaps (Trial findings, run 6). By the User's decision the Project Manager asks the User again before anything else happens. |
+| 2026-12-05 | 06:40 | Project Manager | Architect | User decided after run 6: fix all 12 gaps with the settlements in Decisions And Evidence, then run 7 as the last run. Open: triage of run 6, Developer fixes in both copies, run 7. |
 
 ## Intent And Outcome
 
@@ -144,6 +145,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Run 5 "judge placeholder in phase 4": the command is bound after the first successful build | There is no binary before the build. |
 | Run 5 "TODO fixes versus divergence entries": divergence entries only for `BUG(port)` fixes; one change per marker, including document-and-close | Keeps `one marker, one change` and limits waivers to real defects. |
 | Run 5 "commit that carries header change and log line": the gate decision commit carries both | One commit gives one consistent state at the gate. |
+| User decision after run 6 (chat, 2026-12-05) | Run 6 showed 4 blocking and 8 editorial gaps. Fix all 12 in both copies of `migration.md` (identical), tests green. Settled: (1) the Tester records the judge command as a fixed value in the phase evidence at the first successful build or at the start of phase 6, before the first parity run; this is no judge amendment. (2) The edge-extraction specification requires `nodes.txt` with every source path next to `edges.tsv`; the skill already supports `--nodes`, no code changes. (3) Phase 5 always runs; a target without a build step records it `not applicable` with a reason; the wording `reduced to the final survey build` is removed. (4) The User approves expected divergences at User validation; no new gate. Then exactly one run 7 by a fresh subagent with only `migration.md`. If run 7 shows a blocking gap, stop and report to the User; no run 8. |
 | Model or provider configuration is not an evidence field | Model tiers are outside the Contract; User agreed to the PM recommendation on 2026-12-04 |
 
 ## User-Facing Documentation
