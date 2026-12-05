@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Architect<br>
+**Current responsibility:** Developer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -19,6 +19,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 10:42 | Architect | Admin | Trial design recorded: source features, checkpoints, runs and triage. Open: Admin records Rust and the trial workspace; the User decides what a run actor receives besides migration.md (row in Decisions And Evidence). |
 | 2026-12-05 | 10:42 | Admin | Tester | Rust is installed on the User's machine (1.100.1) and a trial folder outside the work tree exists. Open: the User's decision on what a run actor receives besides `migration.md`; no run starts before it. |
 | 2026-12-05 | 12:00 | Tester | Architect | Run 1 done: all phases and gates reached, judge 279 of 282; 8 BLOCKING and 8 editorial finding groups, all six checkpoints loaded and each showed a gap (Acceptance Testing). Open: triage, Developer fixes in both copies, run 2. |
+| 2026-12-05 | 11:50 | Architect | Developer | Run 1 triaged: all accepted, eight blocking settled in Decisions And Evidence; spec updated for the rule 5 refinement. Open: Developer fixes both copies, then run 2. |
 
 ## Intent And Outcome
 
@@ -110,6 +111,15 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Trial design: checkpoints | Each of the six User checkpoints is bound to a source feature that forces it: the 20-file sample needs at least 40 files, half of the sample random and half targeted at cycle and lifetime files; group cycles need the package cycle without a file cycle; the inventory needs the ownership and lifetime features; the probe needs the Admin's disposable copy; phase 5 needs a real compiler; the inherited suite needs the source tests that call the program. The Tester records per run which checkpoints it loaded and whether a gap showed, in the Findings table. |
 | Trial design: runs and triage | At most five runs, each by an actor in a fresh context. After each run the Tester records findings with the Blocking column; the Architect triages: a blocking finding is fixed, an editorial one is fixed in the same pass but not retested. A finding that returns is fixed in the Contract text itself, not by a pointer, because the earlier trial showed that a pointer leaves a reader with only the Contract without the answer. |
 | Decided by the User: what the run actor receives besides `migration.md` | User decision in chat on 2026-12-05: `migration.md` plus exactly three read-only copies in the run folder, the skill `syspilot.migration-map`, `NOTICE` and `LICENSES/Apache-2.0.txt`. No Change documents and no repository. Hand computation stays an allowed way out in the Contract. The Tester copies them fresh into each run folder. |
+| Triage of run 1 (16 finding groups, 8 blocking): all accepted; the blocking ones settled in the rows below | Each is a point the run met when following the text. The Developer writes the editorial ones as proposed. |
+| Run 1 "intentional drop": a behavior dropped on purpose is an entry in the expected-divergence list, decided by the User at the gate that releases the policy (Gate 1); phase 7 adds entries only for fixed `BUG(port)` markers | Separates a policy choice from a bug fix; keeps the earlier phase 7 rule. |
+| Run 1 "sample of 20 impossible below 20 files; categories": the sample is min(20, n) files; the adversarial categories are written for the target language and named by the Architect in phase 2 | The categories are language-bound; the size must not exceed the codebase. |
+| Run 1 "group-cycle check assumes the compiler enforces the partition": the Architect chooses the group level; where the target allows cyclic modules the cycles are recorded in `group-cycles.txt` as information and the choice is logged | The check finds what a strict target would reject; where nothing is rejected the report is still a fact the rulebook needs. |
+| Run 1 "support modules": `support` is a row type in the inventory and the manifest | Shims have no source unit and no rule, yet need a place. |
+| Run 1 "rule 5 versus rebuild per fix and commit per phase": the build owner may rebuild in phase 6 fix loops and commits at the end of a batch are outside the loop; history rewriting, branch and worktree changes stay blocked | A fix loop is graded by a build; a commit at batch end is not mutation inside the loop. This refines the migration-enforcement decision; the User confirms it at validation. |
+| Run 1 "probe shows nothing is refused": the manifest result is `failed`, the phase does not start, and the Admin installs the block and probes again, or the User chooses a waiver | A missing block must stop the phase, not pass silently. |
+| Run 1 "clean first build skips the recount": the open-marker recount is required at the end of phase 5 even on a clean build | The trailer counts must not stay hand-set. |
+| Run 1 "mixed inherited suite": the part portable as written must pass in the target; the part bound to internals is replaced by judge scenarios and listed with the reason; done rests on the judge plus the portable part | The Contract knew only the two pure cases. |
 | Open, for the Admin: who installs Rust | Decided by the User on 2026-12-05: the User installs Rust before the first run (`brew install rust`). The Admin records that this is settled. |
 
 ## Infrastructure Impact

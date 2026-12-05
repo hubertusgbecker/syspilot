@@ -55,6 +55,10 @@ Migration Contract
      only at the time of the probe; the gate stays a User row; a waiver is a
      Deviation Log entry with a reason, confirmed by the User at the gate, with
      the manifest result ``not verified``, and a silent omission is an error;
+     a probe in which a command is not refused and no waiver is intended
+     records the result ``failed`` and the phase does not start; the build
+     owner's rebuild and a commit at the end of a batch are not inside a
+     blocked loop;
    - name the Code Migration Kit as source and carry the Apache-2.0 notice for
      the material taken over; and
    - leave out the kit's tool settings file, build daemon, queue runner, cost
