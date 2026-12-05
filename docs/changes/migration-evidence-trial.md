@@ -2,8 +2,8 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Project Manager<br>
-**Current blocker:** User approval of the changed Intent and outcome<br>
+**Current responsibility:** Architect<br>
+**Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
 
@@ -40,15 +40,16 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 06:42 | Architect | Developer | Run 6 triaged: all 12 accepted, four settled by the User, nodes.txt added to the formats. Open: Developer fixes both copies, then run 7. |
 | 2026-12-05 | 06:50 | Developer | Tester | All 12 run-6 findings are fixed in both copies (identical), with `nodes.txt` and the four User settlements; tests and strict build pass. Open: run 7, the last run, by a fresh subagent with only `migration.md`. |
 | 2026-12-05 | 07:20 | Tester | Project Manager | Run 7 (last) reached the end, judge 34 of 34, but shows 3 BLOCKING and 12 editorial gaps (Trial findings, run 7). By the User decision no run 8: stop and report to the User. |
+| 2026-12-05 | 08:00 | Project Manager | Architect | User approved the changed Intent and outcome after run 7. Open: triage of run 7 (the Findings row on the test-setup boundary), Developer fixes in both copies, Tester tests for `--groups` and `--sub`, Quality review. No run 8. Each owner reassesses terminal rows against the new wording. |
 
 ## Intent And Outcome
 
-**Status:** draft<br>
-**Approval evidence:** pending: the new wording of Goal and Observable Outcome 2 follows the User's decision after run 7 (see Decisions And Evidence) and needs the User's approval. Earlier evidence:  The User asked in chat on 2026-12-04 for this Change: add the missing evidence fields to the Migration Contract, and prove the Migration Contract by applying it to a small trial migration that is never committed, until the Contract holds.
+**Status:** approved<br>
+**Approval evidence:** The User approved the new wording of Goal and Observable Outcome 2 in chat on 2026-12-05, after two corrections (what the tests prove; the open limit). Earlier evidence:  The User asked in chat on 2026-12-04 for this Change: add the missing evidence fields to the Migration Contract, and prove the Migration Contract by applying it to a small trial migration that is never committed, until the Contract holds.
 
 ### Goal
 
-The Evidence Manifest of `migration.md` names the facts a later reader needs: source and target language, the migration mode, the environment with toolchain versions, and the licence of every generated artifact. The Migration Contract is also proven by use: a small trial migration from one language to another is run through every phase and gate of the Contract, and every gap it shows is fixed in the Contract. The trial ran seven times, each time by a fresh agent that had only `migration.md` (from run 2 on); the User raised the limit twice (run 6, run 7) and then stopped further runs. Every gap shown by run 7 is fixed, and the fixes are proven by tests and Quality's review, not by a further run.
+The Evidence Manifest of `migration.md` names the facts a later reader needs: source and target language, the migration mode, the environment with toolchain versions, and the licence of every generated artifact. The Migration Contract is also proven by use: a small trial migration from one language to another is run through every phase and gate of the Contract, and every gap it shows is fixed in the Contract. The trial ran seven times. Run 1 was made by the Tester; runs 2 to 7 were each made by a fresh agent (runs 2 and 6 record that it had only `migration.md`). The User raised the limit twice (run 6, run 7) and then stopped further runs. Every gap shown by run 7 is fixed. Tests prove only the two fixes about the `--groups` format and the `--sub` rules; Quality's review alone proves the other text fixes. Open limit: no further run has confirmed any fix of run 7.
 
 ### Value
 
@@ -64,7 +65,7 @@ The User wants to migrate real code with Syspilot. A Contract that was only read
 ### Observable Outcome
 
 - The Evidence Manifest in both copies lists language, mode, environment and generated-artifact licences, and the acceptance test checks them.
-- The trial migration ran seven times. Every gap of run 7 (3 blocking, 12 editorial) is fixed in both copies of `migration.md`, which stay identical. The fixes are shown by tests (the Tester adds one small test for the `--groups` format and one for the `--sub` rules) and by Quality's review of the text changes and of the identity of the two copies. The Findings table lists each gap with its fix, including the boundary of the test setup (a run that has only `migration.md`).
+- The trial migration ran seven times. Every gap of run 7 (3 blocking, 12 editorial) is fixed in both copies of `migration.md`, which stay identical. Tests prove only two fixes: the Tester adds one small test for the `--groups` format and one for the `--sub` rules. Quality's review alone proves the other text fixes and checks that the two copies are identical. The Findings table lists each gap with its fix, including the boundary of the test setup (a run that has only `migration.md`). Open limit, stated here on purpose: no further run has confirmed the fixes of run 7.
 - The check for "no trial file" passes (see the Decisions table): before the first run the Tester records a baseline of the work tree, and after the last run neither the work tree nor the branch history differs from it except for the files named in Affected Artifacts and this Contract.
 
 ## Artifacts, Ownership And Process Gates
@@ -76,7 +77,7 @@ The User wants to migrate real code with Syspilot. A Contract that was only read
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
-| Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | draft |
+| Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate. Given by the User in chat on 2026-12-04, after PR #4 merged and the branch was rebased onto `origin/development` as one commit | approved |
 | Version control | yes | Project Manager | Branch `feature/migration-evidence-trial`, one commit on `origin/development` (b4a9d16); squash-integrated into `development` at closure | active |
 | Infrastructure impact | not applicable: no workflow, CI or packaging artifact changes | Admin | none | not applicable |
