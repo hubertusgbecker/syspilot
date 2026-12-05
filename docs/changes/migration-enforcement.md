@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Quality<br>
+**Current responsibility:** Developer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -24,6 +24,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 10:15 | Admin | Tester | Infrastructure row set to not applicable with reasons; CI, release scripts, Setup and packaging need no change and both `migration.md` copies are identical. Open: Tester checks `SYSP_VC_MIGRATION_CONTRACT_8`. |
 | 2026-12-05 | 11:00 | Tester | Technical Writer | `SYSP_VC_MIGRATION_CONTRACT_8` is checked in both copies by three tests, all pass; Acceptance row complete. Open: documentation row decision, then Quality. |
 | 2026-12-05 | 11:10 | Technical Writer | Quality | No documentation names rule 5 or its enforcement, so the documentation row is not applicable and no file changed. Open: Quality review. |
+| 2026-12-05 | 11:30 | Quality | Developer | Review of d58d4aa done: one open issue (second proof has no gate that confirms its waiver). Open: Developer fixes the text in both copies, then Quality re-reviews. |
 
 ## Intent And Outcome
 
@@ -86,7 +87,7 @@ The rows marked `to be decided` depend on the reach the User chooses (open decis
 | User-facing documentation | not applicable: no guide or `doc` Need names rule 5 or its enforcement | Technical Writer | Documentation that names rule 5 or its enforcement is current; strict build passes | not applicable |
 | Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with the settled text; code and unit tests only if the reach includes code; commands and results recorded | complete |
 | Acceptance test design and results | yes | Tester | Acceptance test checks `SYSP_VC_MIGRATION_CONTRACT_8`: both copies require the proof before Gate 3 and before the first phase 6 fix loop, and are identical; no trial material in the repository | complete |
-| Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment `proceed`; no open quality issue | pending |
+| Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment `proceed`; no open quality issue | active |
 | User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
 | Closure decision | yes | Project Manager | Final outcome, validation disposition and integration state recorded | pending |
 
@@ -177,14 +178,16 @@ Checked against the infrastructure, not only the Needs. The Change edits process
 
 ## Quality Review
 
-**Status:** pending
+**Status:** active
 
-**Current judgment:** pending
+**Current judgment:** Not yet `proceed`: one open issue. Copies identical, 84 tests pass, strict docs build clean, only the five expected files in the branch diff, no trial material.
 
 ### Applied Review Methods
 
 | Method | Selected scope | Evidence | Findings | Limits |
 |---|---|---|---|---|
+| Recorded evidence | Developer and Tester results | Re-run by Quality: `.venv/bin/python -m unittest tests.test_acceptance_migration_contract tests.test_migration_map tests.test_acceptance_setup_examples` 84 OK; `cmp` of both copies identical; strict docs build clean; `git log --name-only origin/development..HEAD`: Contract, two copies, requirement, test file | none | Tests check phrases, not whether the rule works |
+| Contract text against the User decisions and `SYSP_VC_MIGRATION_CONTRACT_8`; `syspilot.mece` and `syspilot.trace` on `SYSP_REQ_MIGRATION_CONTRACT` | Rule 5, Gate 3 row, phase 6 step 2, Admin row, requirement text | Both skills: no findings, no unresolved targets, VC 8 reached. Reading found: the first proof is tied to Gate 3, but no gate names or confirms the second proof | Issue 1 | Semantic review only; no migration run exercises the new text |
 
 Verification is fully automated. Quality reviews the commands and results that the Developer and the Tester recorded, and executes a check itself only when a recorded result cannot support its judgment, recording the reason in the table above. A Markdown process artifact whose content has no automated check is verified by Quality's review, and the table above records that review and its limits.
 
@@ -194,7 +197,7 @@ Quality communicates its `proceed` judgment and supporting evidence directly to 
 
 | Artifact | Current issue | Required outcome |
 |---|---|---|
-| none yet | | |
+| `migration.md` (both copies), rule 5 Waiver and phase 6 step 2 | The text says a waiver is confirmed by the User at the gate and the gate evidence names the proof, but only Gate 3 names a proof. The second proof comes before the first phase 6 fix loop, after Gate 6 was passed, and no gate row names it. A waiver of the second proof has no place where the User confirms it (Coding guideline rule 3: one clear rule; Actor Authoring Discipline: the reason is not written) | The text says for the second proof where it is recorded and which gate or User confirmation covers its waiver; spec and VC 8 stay consistent (consult the Architect if they change); copies identical |
 
 ## User Validation And Approval
 
