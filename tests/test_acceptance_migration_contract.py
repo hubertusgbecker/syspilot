@@ -201,6 +201,75 @@ class MigrationContractContentTest(unittest.TestCase):
             self.assertNotIn(term, self.text)
 
 
+class MigrationContractManifestFactsTest(unittest.TestCase):
+    """SYSP_VC_MIGRATION_CONTRACT_6"""
+
+    def test_manifest_names_the_facts_in_both_copies(self):
+        for folder in (EXAMPLE, OWN):
+            with self.subTest(folder=folder.name):
+                text = read(folder / "migration.md")
+                section = text.split("## Evidence Manifest", 1)[1].split("\n## ", 1)[0].lower()
+                for fact in ("source language", "target language", "migration mode", "environment", "toolchain", "licence"):
+                    self.assertIn(fact, section)
+
+    def test_template_has_an_entry_place_for_each_fact(self):
+        template = canonical_template(read(EXAMPLE / "migration.md"))
+        facts = template.split("## Migration Facts", 1)[1].split("\n## ", 1)[0]
+        for cell in ("Source language", "Target language", "Migration mode", "Environment item", "Generated artifact"):
+            self.assertIn(f"| {cell}", facts)
+        self.assertIn("| Licence |", facts)
+        self.assertIn("| Version |", facts)
+
+
+class MigrationContractRuleFiveProofTest(unittest.TestCase):
+    """SYSP_VC_MIGRATION_CONTRACT_8"""
+
+    def rule_five(self, folder):
+        text = read(folder / "migration.md")
+        start = text.index("5. **Expensive operations run only in their phase.**")
+        return text[start:].split("\n6. ", 1)[0]
+
+    def test_rule_names_classes_timing_prover_reader_validity_and_waiver(self):
+        for folder in (EXAMPLE, OWN):
+            with self.subTest(folder=folder.name):
+                rule = self.rule_five(folder)
+                lowered = rule.lower()
+                for word in ("compilers", "long test runs", "mutating version control"):
+                    self.assertIn(word, lowered)
+                self.assertIn("before the Gate 3 request", rule)
+                self.assertIn("before the first phase 6 fix loop", rule)
+                self.assertRegex(rule, r"The Admin proves")
+                self.assertRegex(rule, r"Quality reads the row")
+                self.assertIn("Evidence Manifest row", rule)
+                self.assertRegex(lowered, r"holds only at the time of the probe")
+                self.assertIn("Deviation Log entry", rule)
+                self.assertIn("`not verified`", rule)
+                self.assertRegex(lowered, r"silent omission is an error")
+
+    def test_gate_3_phase_6_and_admin_rows_name_the_proof(self):
+        for folder in (EXAMPLE, OWN):
+            with self.subTest(folder=folder.name):
+                text = read(folder / "migration.md")
+                rows = {r[0]: r for r in table_rows(canonical_template(text), "| Artifact or gate")}
+                self.assertIn("standing rule 5", rows["Gate 3: start stress test"][3])
+                self.assertIn("Admin's proof", rows["Gate 3: start stress test"][3])
+                admin = rows["Infrastructure and tool arrangements"][3]
+                self.assertIn("before Gate 3 and before the first phase 6 fix loop", admin)
+                procedure = text.split("### Phase 6", 1)[1].split("### Phase 7", 1)[0]
+                self.assertRegex(procedure, r"Before the first fix loop, the Admin proves the standing rule 5 blocks")
+
+    def test_gate_stays_the_users_and_text_names_no_tool(self):
+        for folder in (EXAMPLE, OWN):
+            with self.subTest(folder=folder.name):
+                text = read(folder / "migration.md")
+                rows = {r[0]: r for r in table_rows(canonical_template(text), "| Artifact or gate")}
+                self.assertEqual(rows["Gate 3: start stress test"][2], "User")
+                rule = self.rule_five(folder)
+                self.assertIn("does not replace it", rule)
+                for tool in ("settings.json", "copilot", "claude", "vs code", "vscode", "sandbox", "hooks"):
+                    self.assertNotIn(tool, rule.lower())
+
+
 class MigrationContractProceduresTest(unittest.TestCase):
     """Phase Procedures, from the User's second validation: one procedure per phase row."""
 
@@ -287,6 +356,13 @@ class MigrationMapCliTest(unittest.TestCase):
         self.order("from\tto\na\tb\nb\ta\n", "--groups", groups)
         self.assertEqual(read(self.dir / "out" / "group-cycles.txt").splitlines(), ["# strongly connected components > 1 group: 0"])
 
+    def test_groups_file_without_header_gives_the_group_cycles(self):
+        edges = "from\tto\na1\tb1\nb2\ta2\n"
+        self.order(edges, "--groups", self.write("groups.tsv", "a1\tA\na2\tA\nb1\tB\nb2\tB\n"))
+        self.assertEqual(
+            read(self.dir / "out" / "group-cycles.txt"), "# strongly connected components > 1 group: 1\nA\tB\n"
+        )
+
     def test_node_missing_from_groups_fails(self):
         groups = self.write("groups.tsv", "a\tG\n")
         result = self.order("from\tto\na\tb\n", "--groups", groups)
@@ -325,6 +401,12 @@ class MigrationMapCliTest(unittest.TestCase):
             read(self.dir / "manifest.tsv").splitlines(),
             ["source\ttarget", "src/a.py\tout/a.rs", "src/b.py\tout/b.rs"],
         )
+
+    def test_contract_sub_example_and_overlapping_rules(self):
+        self.manifest("src/a.py\n", "src/=lib/", ".py=.go")
+        self.assertEqual(read(self.dir / "manifest.tsv").splitlines()[1], "src/a.py\tlib/a.go")
+        self.manifest("src/a.py\n", ".py=.go", "src/=lib/", "lib/=src/")
+        self.assertEqual(read(self.dir / "manifest.tsv").splitlines()[1], "src/a.py\tsrc/a.go")
 
     def test_manifest_refuses_unchanged_target(self):
         result = self.manifest("a.py\nb.txt\n", ".py=.rs")
