@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Architect<br>
+**Current responsibility:** Developer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -33,6 +33,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 00:28 | Developer | Tester | Run-4 findings are fixed in both copies (identical); earlier fixes (skill fallback sentence added, Gate 4 referee edit and judge amendment already present) checked; tests and strict build pass. Open: run 5 by a new fresh agent with only `migration.md`. |
 | 2026-12-05 | 01:00 | Tester | Project Manager | Run 5 of 5 (fresh agent, only `migration.md`) reached the end, judge 18 of 18, but 11 gaps remain under Trial findings. The limit of five is reached: please ask the User how to proceed. Gaps per run: 22, 28, 14, 15, 11. |
 | 2026-12-05 | 01:15 | Project Manager | Architect | User decided: fix all 11 run-5 gaps, put the skill file formats into the Contract, then one confirmation run 6 by a fresh subagent with only `migration.md` (see Decisions And Evidence). Open: triage of run 5, including the reason the format finding came back five times, as a row in Trial findings; then Developer fixes. |
+| 2026-12-05 | 06:11 | Architect | Developer | Run 5 triaged, formats decided for the Contract, spec and VC 7 updated, recurrence row added. Open: Developer fixes all 11 gaps in both copies, then run 6. |
 
 ## Intent And Outcome
 
@@ -133,6 +134,14 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Run 4 "site is one line but rows merge lines": one row per site; the receipt counts rows | Without one counting unit the receipt cannot be checked. |
 | Run 4 "rulebook referee field at Gate 4": the Architect edits it on the User's decision | The Architect owns the rulebook; the decision is the User's. |
 | Run 4 "Sanctioned by for a reviewer's own substitute": the reviewer's name, the reason, and the entry is shown to the User at the next gate | A self-sanction alone leaves nobody else who approved it. |
+| Triage of trial run 5 (11 findings): all accepted, as decided by the User | Each is a gap the run met when following the text; the rows below settle the ones that needed a choice. |
+| User decision: the file formats move into the Contract. Phase 2 defines, in one short block, `edges.tsv` (header `from`, `to`; one row per dependency, `from` depends on `to`; duplicates count once), `order.txt` (first line `# migration order: one batch per line, dependencies first`; one batch per line, paths sorted and tab-joined; a batch comes after every batch it depends on; same input gives same bytes), `cycles.txt` (first line `# strongly connected components > 1 file: N`; one line per cycle of more than one path; a self-edge is not a cycle), `manifest.tsv` (header `source`, `target`; one row per path in order) and `--sub OLD=NEW` (plain string replacement, applied in the given order; a target equal to its source is refused). The skill stays the tool; the Contract is the reading a hand computation follows. | A reader who has only the Contract cannot follow the fallback without the formats. The wording matches `SYSP_REQ_MIGRATION_MAP`; a new VC checks the two agree. |
+| Run 5 "phase 3 reuse contradicts a throwaway copy": no reuse. Phase 4 translates from the final rulebook; the stress-test copy never merges | This replaces the run 3 decision. The stress test runs in a throwaway copy, so reuse had no valid path; the earlier rule only fitted a case the Contract does not allow. |
+| Run 5 "build the judge first verdict": a `migrate, judge first` verdict counts as `migrate` and routes to phase 1 | Phase 1 builds the judge; the verdict only names the order of work. |
+| Run 5 "Accepted at Gates 2 and 3": the evidence row names the accepting actor, Quality for review-based evidence. Quality's `proceed` judgment is given only at closure | A gate row without an accepting actor cannot be checked; a `proceed` at every gate would turn Quality into a gate owner. |
+| Run 5 "judge placeholder in phase 4": the command is bound after the first successful build | There is no binary before the build. |
+| Run 5 "TODO fixes versus divergence entries": divergence entries only for `BUG(port)` fixes; one change per marker, including document-and-close | Keeps `one marker, one change` and limits waivers to real defects. |
+| Run 5 "commit that carries header change and log line": the gate decision commit carries both | One commit gives one consistent state at the gate. |
 | Model or provider configuration is not an evidence field | Model tiers are outside the Contract; User agreed to the PM recommendation on 2026-12-04 |
 
 ## User-Facing Documentation
@@ -282,6 +291,7 @@ Each row is a gap found by a trial run and its fix. Write findings in general te
 | 5 | Handoff | Which commit carries the header change and the Project Manager's log line at a gate | Proposed: The gate decision commit carries both |
 | 5 | Init, 2, Template | Quality `proceed` at every gate or only at closure; review wording `specification` versus `source`; Source And Licence section absent from the template | Proposed: State which; align the wording; add a pointer to the template |
 | 5 | Rules | Sequential passes for fewer than five files (low) | Proposed: Note that sequential passes on disjoint halves are acceptable |
+| 1 to 5 | 2 | The skill file formats were reported in every run, and run 5 required them in the Contract | Cause: in runs 1 to 3 I settled the finding as a prerequisite with the formats left in the skill, to keep one definition. That judged by drift risk and ignored that the trial reader has only the Contract, and the later fix text named the skill but not the formats. Fix: formats in the Contract (see Decisions And Evidence); VC 7 checks that Contract and skill agree. |
 
 ## Quality Review
 

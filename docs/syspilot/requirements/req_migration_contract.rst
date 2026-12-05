@@ -38,6 +38,10 @@ Migration Contract
      source language, the target language, the migration mode (structure
      preserving or redesign, as decided in phase 0), the environment with the
      toolchain versions used, and the licence of every generated artifact;
+   - define in phase 2 the formats of the edge list, the order and cycle files,
+     the work manifest and the ``--sub`` substitution, in the words of
+     ``SYSP_REQ_MIGRATION_MAP``, so that the order can be computed by hand when
+     the skill is absent;
    - state that a Change Contract for work on parts that are not migrated has
      its own owner and gates and changes no phase or gate of the migration;
    - name the Code Migration Kit as source and carry the Apache-2.0 notice for
@@ -187,3 +191,12 @@ Migration Contract
    :verifies: SYSP_REQ_MIGRATION_MAP
 
    Each listed error case exits non-zero with a diagnostic and no output file.
+
+.. vc:: Migration Contract formats agree with the migration map skill
+   :id: SYSP_VC_MIGRATION_CONTRACT_7
+   :status: approved
+   :verifies: SYSP_REQ_MIGRATION_CONTRACT
+
+   The formats of ``edges.tsv``, ``order.txt``, ``cycles.txt``, ``manifest.tsv``
+   and ``--sub`` in both copies of the Contract match the formats that
+   ``SYSP_REQ_MIGRATION_MAP`` and the skill guidance state.
