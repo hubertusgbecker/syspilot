@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Architect<br>
+**Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -16,6 +16,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | Date | Time | From | To | Note |
 |--|--|--|--|--|
 | 2026-12-05 | 10:20 | Project Manager | Architect | Contract release approved by the User; operation mode user-guided. Open: propose the reach (text only or text plus code) with reasons, and give a recommendation for each of the four open points; the User decides afterwards and nothing is decided in advance. |
+| 2026-12-05 | 10:04 | Architect | Project Manager | Reach proposed with reasons and one proposal for each of the four points, in Decisions And Evidence. Open: the User decides; then Architect completes Observable Outcome and the spec. |
 
 ## Intent And Outcome
 
@@ -90,7 +91,11 @@ Impact query: pending, built by the Architect from `SYSP_REQ_MIGRATION_CONTRACT`
 
 | Decision or check | Evidence |
 |---|---|
-| Reach, operations, timing and waiver (open decisions 1 to 4) | Open. The Architect proposes the reach first with reasons; the User decides with the Architect. |
+| Reach, operations, timing and waiver (open decisions 1 to 4) | Open until the User decides. Proposal below, one row per point. |
+| Proposal 1, reach: Contract text only | A check script can only find the blocks of a known tool, which breaks the tool-neutral constraint. A neutral proof is a probe: the Admin tries one command of each blocked class and records that it is refused. That needs no code, and the existing acceptance tests already check Contract text. |
+| Proposal 2, operations: the classes rule 5 already names (compiler, long test runs, mutating version control) are the floor; the adopter may add to the list and records it | The classes are neutral to tool; the kit's list is the same classes under tool names. The adopter's list lives in the Admin row. |
+| Proposal 3, timing: blocks apply in phases 3 and 4 and in the phase 6 fix loops. The Admin proves them before the Gate 3 request and again before the first phase 6 fix loop, because phase 5 lifts the compiler block | The proof must precede the first use; the second proof is needed because the blocks change between phases. The proof is an Evidence Manifest row; the gate evidence names it; the gate stays the User's row. |
+| Proposal 4, waiver: a Deviation Log entry with the reason, confirmed by the User at the gate; the manifest result is `not verified`, never `passed` | A waiver is a departure and the log already treats it so. `not verified` is an existing result value, so no new term is needed; silent omission is excluded because the gate evidence requires the proof or the entry. |
 
 ## Infrastructure Impact
 
