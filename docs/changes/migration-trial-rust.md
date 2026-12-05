@@ -98,8 +98,8 @@ Prerequisite: Rust is not installed on the User's machine. The Admin settles who
 | Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with each fix; commands and results recorded | complete |
 | Acceptance test design and results | yes | Tester | Runs by fresh-context actors with only `migration.md`, each with its gaps and the checkpoints it loaded, recorded here in general terms; baseline and final check for "no trial file" recorded; acceptance tests updated where a fix changes checked text | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results and the final run; judgment `proceed`; no open quality issue | complete |
-| User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition and integration state recorded | pending |
+| User validation and approval | yes | User | Observable outcome accepted or changes requested; accepted by the User in chat on 2026-12-05 | complete |
+| Closure decision | yes | Project Manager | Final outcome, validation disposition and integration state recorded | complete |
 
 ## Architecture And Specification
 
@@ -289,24 +289,24 @@ Quality communicates its `proceed` judgment and supporting evidence directly to 
 ## User Validation And Approval
 
 **Recorded by:** Project Manager<br>
-**Status:** pending
+**Status:** complete
 
 Quality's `proceed` judgment verifies that the change is ready for validation; it does not validate user value. The Project Manager presents the observable outcome after receiving Quality's direct judgment and evidence. The User communicates the validation decision directly to the Project Manager, who records it. If the User requests changes, the Project Manager transfers responsibility to an included artifact owner that can produce the required outcome.
 
-**Decision and evidence:** pending
+**Decision and evidence:** `accepted` by the User in chat on 2026-12-05. The User confirmed the three rule 5 refinements (build owner may rebuild in phase 6 fix loops and a commit at batch end is outside the loop; the second proof shows the compiler block lifting in phase 5 and returning; the intentional-drops list may be amended at Gate 2 with the same User confirmation). The User knows the open limit: the fixes of run 2 were not confirmed by a further run, only by tests and Quality review. The change to `req_contract_statistics.rst` is a small follow-up: the Migration Contract example now carries the statistics checklist item.
 
 ## Closure
 
-**Status:** pending
+**Status:** complete
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`.
-- [ ] The feature branch is squash-integrated into `development`.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`.
+- [x] The feature branch is squash-integrated into `development`.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Second trial of the Migration Contract (Python to Rust, about 40 files) done in two runs by fresh-context actors. Run 1 showed 8 blocking and 8 editorial finding groups, all six checkpoints showed a gap; run 2 showed no blocking gap and 39 editorial gaps. All are fixed in both identical copies of `migration.md`. Accepted by the User on 2026-12-05. Open limit: the run 2 fixes were not confirmed by a further run. Statistics record: `.syspilot/stats/migration-trial-rust-stat.md`. Integration: squash merge of PR #7.
