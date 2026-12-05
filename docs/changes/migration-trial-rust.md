@@ -17,6 +17,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 |--|--|--|--|--|
 | 2026-12-05 | 10:41 | Project Manager | Architect | Contract released by the User; the User installs Rust himself before the first run. Branch is on origin/development. |
 | 2026-12-05 | 10:42 | Architect | Admin | Trial design recorded: source features, checkpoints, runs and triage. Open: Admin records Rust and the trial workspace; the User decides what a run actor receives besides migration.md (row in Decisions And Evidence). |
+| 2026-12-05 | 10:42 | Admin | Tester | Rust is installed on the User's machine (1.100.1) and a trial folder outside the work tree exists. Open: the User's decision on what a run actor receives besides `migration.md`; no run starts before it. |
 
 ## Intent And Outcome
 
