@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Developer<br>
+**Current responsibility:** Quality<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -25,6 +25,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 11:00 | Tester | Technical Writer | `SYSP_VC_MIGRATION_CONTRACT_8` is checked in both copies by three tests, all pass; Acceptance row complete. Open: documentation row decision, then Quality. |
 | 2026-12-05 | 11:10 | Technical Writer | Quality | No documentation names rule 5 or its enforcement, so the documentation row is not applicable and no file changed. Open: Quality review. |
 | 2026-12-05 | 11:30 | Quality | Developer | Review of d58d4aa done: one open issue (second proof has no gate that confirms its waiver). Open: Developer fixes the text in both copies, then Quality re-reviews. |
+| 2026-12-05 | 10:30 | Developer | Quality | Issue fixed in both copies (identical): the second proof is made before the Gate 6 request, which is the last gate before the first phase 6 fix loop; the Gate 6 row names it and the User confirms a waiver there. Spec and VC 8 keep their wording ("before the first phase 6 fix loop" still holds); the Architect may want to name Gate 6 there. 152 tests OK, strict build clean. |
 
 ## Intent And Outcome
 
@@ -165,6 +166,7 @@ Checked against the infrastructure, not only the Needs. The Change edits process
 | Artifact | Change | Verification evidence |
 |---|---|---|
 | Both copies of `migration.md` | Standing rule 5 gets the classes (floor of three, adopter may add), the timing (proofs before the Gate 3 request and before the first phase 6 fix loop), the probe proof as an Evidence Manifest row read by Quality, validity at probe time, and the waiver form (`not verified`); Gate 3 row, phase 6 step 2 and the Admin row refer to the proofs. Text only, no tool named; I kept the row included because the copies are changed, not `not applicable`. | 149 tests OK, strict docs build clean, copies identical |
+| Both copies of `migration.md` (Quality issue) | Second proof before the Gate 6 request; Gate 6 row, rule 5 `When`, phase 6 step 2 and the Admin row say so. Test phrases of the Tester stay valid. | 152 tests OK, strict docs build clean, copies identical |
 
 ## Acceptance Testing
 
