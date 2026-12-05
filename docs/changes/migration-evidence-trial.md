@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Developer<br>
+**Current responsibility:** Tester<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -45,6 +45,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 07:10 | Developer | Tester | All 15 run-7 findings are fixed in both copies (identical); tests and strict build pass. Open: your tests for `--groups` and `--sub`, then Quality. Where the triage left a format open (divergence file, `old`/`new` settings, `accepted by` row text, scaffold position), I wrote a minimal wording; the Architect and Quality should check it. |
 | 2026-12-05 | 07:50 | Tester | Quality | Verified both copies identical; added `--groups` and `--sub` tests (52 pass); the full suite shows only the 12 known failures; no trial file in tree or history. Run 7 was not clean and the limit was reached; the User decides on that. Note: the Contract says `groups.tsv` has a header `path`/`group`, but the skill and SKILL.md read it without one; a header row passes only because it is read as a node. Please check. |
 | 2026-12-05 | 07:45 | Quality | Developer | Review of 2f0888d done: three open issues (see Open Quality Issues): groups.tsv header, stale row statuses, test name. Open: fix, then Tester for its row and the test, then Quality. |
+| 2026-12-05 | 07:40 | Developer | Tester | Issue 1 fixed (no header in `groups.tsv`, both copies identical); my Implementation row and status are `complete`. Open: your issues 2 and 3, then Quality; the Architect decision row still names a header. |
 
 ## Intent And Outcome
 
@@ -87,7 +88,7 @@ The User wants to migrate real code with Syspilot. A Contract that was only read
 | Infrastructure impact | not applicable: no workflow, CI or packaging artifact changes | Admin | none | not applicable |
 | Product specification and architecture decisions | yes | Architect | Evidence fields and trial fixes are consistent with `SYSP_REQ_MIGRATION_CONTRACT`; Affected Artifacts dispositioned | complete |
 | User-facing documentation | yes | Technical Writer | Documentation that names the manifest fields is current; strict build passes | complete |
-| Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with the new fields and each trial fix; commands and results recorded | active |
+| Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with the new fields and each trial fix; commands and results recorded | complete |
 | Acceptance test design and results | yes | Tester | Acceptance tests cover the new fields; the trial runs outside the repository through all phases, repeated until a run shows no gap, at most five runs plus one confirmation run decided by the User after run 5; findings and fixes recorded here, no trial material in the repository | pending |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results, and the final trial run; judgment `proceed`; no open quality issue | in progress |
 | User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
@@ -188,7 +189,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 
 ## Implementation And Unit Verification
 
-**Status:** manifest fields and the fixes of runs 1 to 3 done; later runs may add more
+**Status:** complete; manifest fields and the fixes of runs 1 to 7 done, no further run
 
 ### Decisions And Evidence
 
@@ -205,6 +206,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Both copies of `migration.md` (run 5 fixes) | 11 findings applied as triaged: `migrate, judge first` verdict, file formats and `--sub` in phase 2, rulebook sections 4 and 5 drafted first, no reuse of phase 3 output, accepting actor in Gates 2 and 3 rows, judge command bound after the first build, scaffold manifest rows, divergence entries for `BUG(port)` only, gate decision commit carries header and log line, `proceed` only at closure, sequential passes for few files, pointer to Source And Licence. | 147 tests OK, strict build clean, copies identical |
 | Both copies of `migration.md` (run 6 fixes) | 12 findings applied as triaged and settled by the User: judge command recorded as a fixed value at the first build or start of phase 6, `nodes.txt` in formats and specification, phase 5 always runs (`not applicable` only for no build step), divergences approved at User validation, handoff after phase 7 to the Technical Writer, scaffold row columns, several rows per line, implicit initialisation edge, one stress-test path and Architect amendments before Gate 4, no edit for a confirmed referee, `own work` licence, Architect enters batch size, obsolete shown by a scenario. | 147 tests OK, strict build clean, copies identical |
 | Both copies of `migration.md` (run 7 fixes) | 15 findings applied: checkout prerequisite in Initialization, `groups.tsv` format, `--sub` order rules with example, scaffold position and empty marker files, numbered gate commit recipe, same-owner gate, Architect amendments as logged handover, small-codebase skip, interpreted-source baseline, Admin transport wording, guard example, reviewer floor and single-agent mode, judge `old`/`new` settings, `divergences.tsv`, `accepted by` format. | 147 tests OK, strict build clean, copies identical |
+| Both copies of `migration.md` (Quality issue 1) | `groups.tsv` has no header line, as the skill and `SYSP_REQ_MIGRATION_MAP` say; both copies identical. The Architect's run 7 decision row still says `header`; the Architect should correct it. | 147 tests OK, copies identical |
 | Both copies of `migration.md` (run 2 fixes) | All 28 findings applied as triaged: instance folder, licence fallback, phase report paths and baseline place, rulebook naming section before the compute step, trial on all files when fewer than five, section 5 present from the start with a classification vocabulary, defined User message before Gate 3, unit count and duration in `limits`, translator B substitute and pilot not reused, amendments of a skipped re-round before Gate 4, batch size in Migration Facts, in-loop referee row in rulebook section 0, build plus typecheck as one round, closure count and the User-approved expected-divergence entry, two-commit pattern, integration commit before the final Contract commit, branch rule, header transitions, closing sequence, `None` row, manifest punctuation, scenarios for the assertion review, live diff sufficient. The finding on skill formats stays unchanged by decision | Copies identical (`cmp`); 147 tests pass; strict docs build clean |
 | Both copies of `migration.md` (run 1 fixes) | All 22 findings applied as triaged: adopter supplies the licence files; Operation Mode values inline; `commit` names the evidence commit, one commit per gate row and per phase evidence; `n/a` and `0 of 0` legal; judge placeholder command, judge path, no-original-tests review, judge amendment by the Tester only; skill is a prerequisite of phase 2; manifest target `none`; samples shrink for small codebases; rulebook consultation as an extra User message; site defined; re-round skipped and logged when no fresh files; phase 3 translations reused only if no rule changed; one logged edit at Gate 4; fresh-session reviewer substitute; default licence of generated artifacts; zero-error first build ends phase 5; Tester adds the scenario for a fix; marker class `obsolete` | Copies identical (`cmp`); 147 migration, setup, adoption and map tests pass; strict docs build clean |
 | Both copies of `migration.md` | Evidence Manifest names the fields; template section `Migration Facts` | Copies identical (`cmp`); 139 tests of migration, setup and adoption pass; strict docs build clean |

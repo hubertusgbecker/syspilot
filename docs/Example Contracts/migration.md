@@ -121,7 +121,7 @@ The map orders all the work and is written for the agents that read it. It is no
 - `order.txt`: first line `# migration order: one batch per line, dependencies first`; one batch per line, paths sorted and tab-joined; a batch comes after every batch it depends on; the same input gives the same bytes.
 - `cycles.txt`: first line `# strongly connected components > 1 file: N`; one line per cycle of more than one path; a self-edge is not a cycle.
 - `manifest.tsv`: header `source`, `target`; one row per path, in the order of `order.txt`.
-- `groups.tsv` (optional, for `--groups`): tab-separated, header `path` and `group`, one row per node, covering every node; it makes the skill also write `group-cycles.txt`, the cycles between groups.
+- `groups.tsv` (optional, for `--groups`): tab-separated, no header line, one row of `path` and `group` per node, covering every node; it makes the skill also write `group-cycles.txt`, the cycles between groups.
 - `--sub OLD=NEW`: plain string replacement; the rules apply one after the other in the given order, and a later rule sees the result of an earlier one, so rules must not overlap. Example: `--sub 'src/=lib/' --sub '.py=.go'` turns `src/a.py` into `lib/a.go`; with the rules swapped or with an overlapping `lib/=src/` rule a path is rewritten twice. A target equal to its source is refused.
 
 Without the skill, a hand computation of order and cycles is allowed: record a Deviation Log entry and mark the phase 2 evidence as computed by hand. The skill only automates dependency order and the work list; the method does not need it.
