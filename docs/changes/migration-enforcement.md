@@ -1,9 +1,9 @@
 # Change Contract: migration-enforcement
 
-**Status:** proposed<br>
+**Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Project Manager<br>
-**Current blocker:** Contract release by the User<br>
+**Current responsibility:** Architect<br>
+**Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
 
@@ -15,6 +15,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 
 | Date | Time | From | To | Note |
 |--|--|--|--|--|
+| 2026-12-05 | 10:20 | Project Manager | Architect | Contract release approved by the User; operation mode user-guided. Open: propose the reach (text only or text plus code) with reasons, and give a recommendation for each of the four open points; the User decides afterwards and nothing is decided in advance. |
 
 ## Intent And Outcome
 
@@ -62,7 +63,7 @@ The rows marked `to be decided` depend on the reach the User chooses (open decis
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
-| Contract release | yes | User | User authorization to start the Change; no other actor may set this gate | pending |
+| Contract release | yes | User | User authorization to start the Change; no other actor may set this gate. Given by the User in chat on 2026-12-05 | approved |
 | Version control | yes | Project Manager | Branch `feature/migration-enforcement`; squash-integrated into `development` at closure | active |
 | Infrastructure impact | to be decided | Admin | Workflow, CI and packaging artifacts are confirmed by their owner, or `not applicable` with a reason | pending |
 | Product specification and architecture decisions | yes | Architect | Reach proposed with reasons and decided with the User; the four open decisions settled and recorded; Affected Artifacts dispositioned | pending |
