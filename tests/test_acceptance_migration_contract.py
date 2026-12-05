@@ -451,5 +451,280 @@ class MigrationMapCliTest(unittest.TestCase):
         self.assertTrue(imports <= set(sys.stdlib_module_names) | {"__future__"}, imports - set(sys.stdlib_module_names))
 
 
+CHECK_SCRIPT = ROOT / ".github" / "skills" / "syspilot.migration-check" / "scripts" / "migration_check.py"
+
+GATE_ROWS = [
+    ("Gate 0: start feasibility", "Phase 0: feasibility report"),
+    ("Gate 1: start judge", "Phase 1: judge"),
+    ("Gate 2: start map and rules", "Phase 2: dependency map, rulebook, gap inventory, manifest"),
+    ("Gate 3: start stress test", "Phase 3: stress test"),
+    ("Gate 4: start translation", "Phase 4: translation"),
+    ("Gate 5: start compile", "Phase 5: compile"),
+    ("Gate 6: start behavior matching", "Phase 6: run and match behavior"),
+    ("Gate 7: start post-parity", "Phase 7: post-parity"),
+]
+PROBE = "| {n} | probe: absolute-path bypass refused | abc | passed | proof holds at probe time |"
+
+
+def contract_text(gates=None, phases=None, evidence=None, deviations=None, upto=8):
+    """A Migration Contract instance written from the template rows; every part can be replaced."""
+    gates = gates or {}
+    phases = phases or {}
+    rows = ["| Contract release | yes | User | text | approved |"]
+    for n, (gate, phase) in enumerate(GATE_ROWS[:upto]):
+        rows.append(f"| {gate} | yes | User | text | {gates.get(n, 'approved')} |")
+        rows.append(f"| {phase} | yes | Actor | text | {phases.get(n, 'complete')} |")
+    if evidence is None:
+        evidence = [f"| {n} | run it | abc | passed | none |" for n in range(upto)]
+        evidence += [PROBE.format(n=3), PROBE.format(n=6), PROBE.format(n=6)]
+    if deviations is None:
+        deviations = ["| D1 | 2026-01-01 | skipped the re-round | User |"]
+    return "\n".join(
+        ["# Migration Contract: demo", "", "## Migration Facts", "", "| Fact | Value |", "|---|---|", "| Status | nonsense |", "",
+         "## Artifacts, Ownership And Process Gates", "",
+         "| Artifact or gate | Included | Owner | Completion evidence | Status |", "|---|---|---|---|---|"]
+        + rows
+        + ["", "## Phase Evidence", "", "| Phase | Command or procedure | Commit | Status | Limits |", "|---|---|---|---|---|"]
+        + evidence
+        + ["", "## Deviation Log", "", "| ID | Date | Deviation | Sanctioned by |", "|---|---|---|---|"]
+        + deviations
+        + [""]
+    )
+
+
+class MigrationCheckAcceptanceTest(unittest.TestCase):
+    """SYSP_VC_MIGRATION_CHECK_1 and SYSP_VC_MIGRATION_CHECK_2, black box through the command line."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = Path(self.tmp.name) / "instance.md"
+
+    def check(self, text):
+        self.path.write_text(text, encoding="utf-8")
+        before = self.path.read_bytes()
+        result = subprocess.run(
+            [sys.executable, str(CHECK_SCRIPT), "check", "--contract", str(self.path)], capture_output=True, text=True
+        )
+        self.assertEqual(self.path.read_bytes(), before, "check must only read")
+        return result
+
+    def violations(self, text):
+        result = self.check(text)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        parsed = []
+        for line in result.stdout.splitlines():
+            number, code, message = line.split(": ", 2)
+            parsed.append((int(number), code, message))
+        self.assertEqual(parsed, sorted(parsed, key=lambda item: item[0]), "lines are ordered by line number")
+        return parsed
+
+    def line_of(self, text, needle):
+        return next(i for i, line in enumerate(text.splitlines(), 1) if needle in line)
+
+    def test_complete_and_partial_instances_have_no_violation(self):
+        for name, text in (
+            ("all gates", contract_text()),
+            ("through gate 3", contract_text(upto=4, gates={3: "approved"}, phases={3: "pending"})),
+            ("only release", contract_text(upto=0, evidence=[])),
+        ):
+            with self.subTest(case=name):
+                result = self.check(text)
+                self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "", ""))
+
+    def test_gate_order_reports_the_row_of_the_gate(self):
+        text = contract_text(upto=3, gates={1: "pending", 2: "approved"}, phases={1: "pending"}, evidence=[f"| {n} | run | abc | passed | none |" for n in range(3)])
+        found = self.violations(text)
+        self.assertEqual([code for _, code, _ in found], ["GATE-ORDER", "GATE-ORDER"])
+        self.assertEqual(found[0][0], self.line_of(text, "Gate 2: start"))
+        self.assertEqual(found[1][0], found[0][0], "both reasons are reported on the row of the gate")
+
+    def test_not_applicable_gate_and_phase_let_the_next_gate_pass(self):
+        text = contract_text(
+            gates={3: "not applicable (redesign)"},
+            phases={3: "not applicable (redesign)"},
+            evidence=[f"| {n} | run | abc | passed | none |" for n in (0, 1, 2, 4, 5, 6, 7)] + [PROBE.format(n=6), PROBE.format(n=6)],
+        )
+        self.assertEqual(self.check(text).returncode, 0)
+
+    def test_invalid_status_values_in_any_of_the_three_tables(self):
+        text = contract_text(gates={0: "done"}, phases={1: "finished"})
+        found = self.violations(text)
+        codes = {(number, code) for number, code, _ in found}
+        self.assertIn((self.line_of(text, "Gate 0: start"), "STATUS"), codes)
+        self.assertIn((self.line_of(text, "Phase 1: judge"), "STATUS"), codes)
+        bad_result = contract_text(evidence=["| 0 | run | abc | green | none |"] + [f"| {n} | run | abc | passed | none |" for n in range(1, 8)] + [PROBE.format(n=3)] + [PROBE.format(n=6)] * 2)
+        self.assertIn("STATUS", [code for _, code, _ in self.violations(bad_result)])
+
+    def test_text_outside_the_three_sections_is_not_read(self):
+        text = contract_text()
+        self.assertIn("| Status | nonsense |", text)
+        self.assertEqual(self.check(text).returncode, 0)
+
+    def test_failed_phase_is_a_violation_and_the_last_row_of_the_phase_decides(self):
+        base = [f"| {n} | run | abc | passed | none |" for n in range(8)]
+        probes = [PROBE.format(n=3), PROBE.format(n=6), PROBE.format(n=6)]
+        failed_last = base[:1] + ["| 1 | run | abc | passed | none |", "| 1 | rerun | abc | failed | none |"] + base[2:] + probes
+        failed_first = ["| 1 | run | abc | failed | none |"] + base + probes
+        found = self.violations(contract_text(evidence=failed_last))
+        self.assertEqual([code for _, code, _ in found], ["EVIDENCE"])
+        self.assertEqual(self.check(contract_text(evidence=failed_first)).returncode, 0)
+
+    def test_complete_phase_without_evidence_or_with_a_missing_field_is_a_violation(self):
+        base = [f"| {n} | run | abc | passed | none |" for n in range(1, 8)]
+        probes = [PROBE.format(n=3), PROBE.format(n=6), PROBE.format(n=6)]
+        self.assertEqual([c for _, c, _ in self.violations(contract_text(evidence=base + probes))], ["EVIDENCE"])
+        incomplete = ["| 0 | run |  | passed | none |"] + base + probes
+        self.assertEqual([c for _, c, _ in self.violations(contract_text(evidence=incomplete))], ["EVIDENCE"])
+
+    def test_not_verified_needs_a_deviation_that_names_the_phase(self):
+        evidence = [f"| {n} | run | abc | passed | none |" for n in range(8) if n != 5]
+        evidence += ["| 5 | no build tool | abc | not verified | none |", PROBE.format(n=3), PROBE.format(n=6), PROBE.format(n=6)]
+        self.assertEqual([c for _, c, _ in self.violations(contract_text(evidence=evidence))], ["EVIDENCE"])
+        waived = contract_text(evidence=evidence, deviations=["| D1 | 2026-01-01 | phase 5 not verified, no tool | User |"])
+        self.assertEqual(self.check(waived).returncode, 0)
+        wrong_phase = contract_text(evidence=evidence, deviations=["| D1 | 2026-01-01 | phase 4 not verified | User |"])
+        self.assertEqual([c for _, c, _ in self.violations(wrong_phase)], ["EVIDENCE"])
+
+    def test_probe_rows_gate_3_needs_one_gate_6_needs_two_or_a_waiver(self):
+        plain = [f"| {n} | run | abc | passed | none |" for n in range(8)]
+        no_probe = contract_text(evidence=plain)
+        self.assertEqual({c for _, c, _ in self.violations(no_probe)}, {"PROBE"})
+        one_probe = contract_text(evidence=plain + [PROBE.format(n=3)])
+        found = self.violations(one_probe)
+        self.assertEqual([c for _, c, _ in found], ["PROBE"])
+        self.assertEqual(found[0][0], self.line_of(one_probe, "Gate 6: start"))
+        waiver = contract_text(evidence=plain, deviations=["| D1 | 2026-01-01 | rule 5 waiver: no block tool | User |"])
+        self.assertEqual(self.check(waiver).returncode, 0)
+        pending_gate = contract_text(upto=3, evidence=plain[:3])
+        self.assertEqual(self.check(pending_gate).returncode, 0, "no probe is needed before Gate 3 is approved")
+
+    def test_deviation_log_needs_four_fields_and_unique_ids(self):
+        duplicate = contract_text(deviations=["| D1 | 2026-01-01 | a | User |", "| D1 | 2026-01-02 | b | User |"])
+        found = self.violations(duplicate)
+        self.assertEqual([c for _, c, _ in found], ["DEVIATION"])
+        empty = contract_text(deviations=["| D1 | 2026-01-01 |  | User |"])
+        self.assertEqual([c for _, c, _ in self.violations(empty)], ["DEVIATION"])
+
+    def test_every_broken_check_is_reported_in_one_run(self):
+        text = contract_text(gates={1: "pending"}, evidence=[f"| {n} | run | abc | passed | none |" for n in range(8)],
+                             deviations=["| D1 | x | a | User |", "| D1 | x | b | User |"])
+        codes = {code for _, code, _ in self.violations(text)}
+        self.assertEqual(codes, {"GATE-ORDER", "PROBE", "DEVIATION"})
+
+    def test_unreadable_file_and_missing_sections_exit_2_with_a_message(self):
+        missing = subprocess.run(
+            [sys.executable, str(CHECK_SCRIPT), "check", "--contract", str(self.path.with_name("nothing.md"))],
+            capture_output=True, text=True,
+        )
+        self.assertEqual((missing.returncode, missing.stdout), (2, ""))
+        self.assertTrue(missing.stderr.strip())
+        for heading in ("Artifacts, Ownership And Process Gates", "Phase Evidence", "Deviation Log"):
+            with self.subTest(removed=heading):
+                result = self.check(contract_text().replace(f"## {heading}", "## Other"))
+                self.assertEqual((result.returncode, result.stdout), (2, ""))
+                self.assertTrue(result.stderr.strip())
+
+    def test_guidance_names_the_two_unread_points(self):
+        guidance = " ".join(read(CHECK_SCRIPT.parent.parent / "SKILL.md").split()).lower()
+        self.assertIn("who set a gate", guidance)
+        self.assertIn("confirmation of expected divergences", guidance)
+
+
+class MigrationMapStatusAndMarkTest(unittest.TestCase):
+    """SYSP_VC_MIGRATION_MAP_6, the way phase 2 and phase 4 use the commands."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+        self.manifest = self.dir / "manifest.tsv"
+        self.manifest.write_text("source\ttarget\na.py\ta.go\nb.py\tb.go\nc.py\tc.go\n", encoding="utf-8")
+
+    def run_cli(self, *args):
+        return subprocess.run([sys.executable, str(SCRIPT), *map(str, args)], capture_output=True, text=True)
+
+    def status(self):
+        result = self.run_cli("status", "--manifest", self.manifest, "--root", self.dir)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return result.stdout.splitlines()
+
+    def test_status_follows_the_disk_through_a_translation_run(self):
+        self.assertEqual(self.status(), ["done 0", "missing 3", "missing\ta.go", "missing\tb.go", "missing\tc.go"])
+        (self.dir / "b.go").write_text("x", encoding="utf-8")
+        self.assertEqual(self.status(), ["done 1", "missing 2", "missing\ta.go", "missing\tc.go"])
+        for name in ("a.go", "c.go"):
+            (self.dir / name).write_text("x", encoding="utf-8")
+        self.assertEqual(self.status(), ["done 3", "missing 0"])
+
+    def test_mark_rows_count_as_done_and_scaffold_counts_when_its_file_exists(self):
+        result = self.run_cli("mark", "--manifest", self.manifest, "--none", "a.py", "--scaffold", "go.mod", "--support", "io.go")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rows = self.manifest.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(rows, ["source\ttarget", "a.py\tnone", "b.py\tb.go", "c.py\tc.go", "scaffold\tgo.mod", "support\tio.go"])
+        self.assertEqual(self.status()[:2], ["done 1", "missing 4"])
+        (self.dir / "go.mod").write_text("m", encoding="utf-8")
+        self.assertEqual(self.status()[:2], ["done 2", "missing 3"])
+
+    def test_a_refused_mark_changes_nothing_even_when_other_arguments_are_fine(self):
+        before = self.manifest.read_bytes()
+        for case in (("--none", "b.py", "zzz.py"), ("--scaffold", "x.go", "y.go", "x.go"), ("--none", "a.py", "--scaffold", "x.go", "x.go", "x.go")):
+            with self.subTest(case=case):
+                result = self.run_cli("mark", "--manifest", self.manifest, *case)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertTrue(result.stderr.strip())
+                self.assertEqual(self.manifest.read_bytes(), before)
+
+
+class MigrationContractCommandsAndProfileTest(unittest.TestCase):
+    """SYSP_VC_MIGRATION_CONTRACT_9 and SYSP_VC_MIGRATION_CONTRACT_10 on both copies."""
+
+    def texts(self):
+        return {folder.name: read(folder / "migration.md") for folder in (EXAMPLE, OWN)}
+
+    def flat(self, text):
+        return " ".join(text.split())
+
+    def test_copies_are_identical(self):
+        texts = self.texts()
+        self.assertEqual(texts["Example Contracts"], texts["Syspilot Development Contracts"])
+
+    def test_commands_are_a_duty_with_fallback_and_limit(self):
+        text = self.flat(read(EXAMPLE / "migration.md"))
+        for needle in (
+            "`mark` is a duty in this phase",
+            "`status --manifest migration/manifest.tsv --root DIR`",
+            "its counts go in the Gate 5 request",
+            "Before every gate request the Project Manager runs `check --contract PATH`",
+            "a failing check stops the request",
+            "does not read who set a gate and does not read the User's confirmation of expected divergences",
+            "the hand computation is the recorded fallback for all three commands",
+            "starts with the word `probe:`",
+            ".github/skills/syspilot.migration-check/",
+        ):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, text)
+
+    def test_one_profile_section_with_threshold_choice_end_and_both_lists(self):
+        text = read(EXAMPLE / "migration.md")
+        section = text.split("## Small-Migration Profile", 1)[1].split("\n## ", 1)[0]
+        flat = self.flat(section)
+        for needle in ("Fewer than 20", "The User chooses the profile at Gate 1", "`Small-migration profile`", "ends at Gate 3",
+                       "**Relaxed.**", "**Not relaxed.**", "the proof of the rule 5 blocks", "`mark`, `status` and `check`"):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, flat)
+        self.assertEqual(text.count("## Small-Migration Profile"), 1)
+        self.assertIn("| Small-migration profile |", canonical_template(text))
+
+    def test_clauses_elsewhere_refer_to_the_profile_and_state_no_threshold(self):
+        text = read(EXAMPLE / "migration.md")
+        outside = text.replace(text.split("## Small-Migration Profile", 1)[1].split("\n## ", 1)[0], "")
+        # The Gate 1 row names the trigger of the question and is the one place that repeats the number.
+        outside = "\n".join(line for line in outside.splitlines() if not line.startswith("| Gate 1: start judge"))
+        self.assertIn("small-migration profile", outside)
+        self.assertNotRegex(outside, r"fewer than \d+ (?:files|units)")
+        self.assertNotRegex(outside, r"(?:under|below) \d+ (?:files|units)")
+
+
 if __name__ == "__main__":
     unittest.main()
