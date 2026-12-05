@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Tester<br>
+**Current responsibility:** Architect<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -21,6 +21,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 12:00 | Tester | Architect | Run 1 done: all phases and gates reached, judge 279 of 282; 8 BLOCKING and 8 editorial finding groups, all six checkpoints loaded and each showed a gap (Acceptance Testing). Open: triage, Developer fixes in both copies, run 2. |
 | 2026-12-05 | 11:50 | Architect | Developer | Run 1 triaged: all accepted, eight blocking settled in Decisions And Evidence; spec updated for the rule 5 refinement. Open: Developer fixes both copies, then run 2. |
 | 2026-12-05 | 12:10 | Developer | Tester | All 16 groups of run 1 are fixed in both copies (identical), incl. the rule 5 refinement and the eight settlements; tests and strict build pass. Open: run 2 by a fresh actor; my row stays `active` until the last run. |
+| 2026-12-05 | 13:00 | Tester | Architect | Run 2 (fresh actor, fixed Contract) reached all phases and gates, judge 189 of 191 plus 2 expected divergences; no BLOCKING gap, 39 editorial gaps in 19 rows (Trial findings). Open: triage; editorial rows are fixed in one pass and not retested. Rule 5 name-only block and the sample wording are the near-blocking cases. |
 
 ## Intent And Outcome
 
@@ -179,8 +180,8 @@ Baseline: `git status --short --ignored` recorded on 2026-12-05 before the first
 
 | Scenario | Traces to | Result | Evidence |
 |---|---|---|---|
-| Runs through all phases and gates, at most five | Observable outcome 1 | in progress | run 1 reached all phases and gates, 8 blocking gaps; see Trial findings |
-| The six checkpoints are loaded | Observable outcome 2 | passed for run 1 | table Checkpoints |
+| Runs through all phases and gates, at most five | Observable outcome 1 | in progress | run 1: 8 blocking gaps, fixed; run 2: no blocking gap, 19 editorial finding rows; see Trial findings |
+| The six checkpoints are loaded | Observable outcome 2 | passed | table Checkpoints: all six loaded by run 1 and run 2, each showed a gap |
 | Both copies identical, tests pass | Observable outcome 3 | pending | |
 | No trial file in the work tree or the history | Observable outcome 4 | pending | |
 
@@ -193,7 +194,7 @@ Each row is a gap found by a run and its fix. Write findings in general terms on
 
 ### Trial findings
 
-Each row is a gap found by a run and its fix. Findings are in general terms only. Run 1: source of 45 files, all phases and gates reached, judge 279 of 282 with 3 listed divergences, original suite 80 of 80 on the old code, first build clean, Migration Facts filled.
+Each row is a gap found by a run and its fix. Findings are in general terms only. Run 2: all phases and gates reached, judge 189 of 191 plus 2 expected divergences, 14 of 14 mutants caught, original suite 80 of 80 on the old code, 39 gaps in 19 rows below, none blocking (the run actor named three that could be read as blocking; the Tester agrees none blocks a phase, and the rule 5 and sample wording rows are the near cases). Run 1: source of 45 files, all phases and gates reached, judge 279 of 282 with 3 listed divergences, original suite 80 of 80 on the old code, first build clean, Migration Facts filled.
 
 | Run | Blocking | Phase | Finding | Proposed fix |
 |---|---|---|---|---|
@@ -213,17 +214,37 @@ Each row is a gap found by a run and its fix. Findings are in general terms only
 | 1 | 1 | Scenario format unspecified | EDITORIAL: Proposed: Name a minimal format |
 | 1 | 4 | Rulebook has no guidance on view values, failure channel, borrow-splitting; recurring character-class markers point at the rulebook | EDITORIAL: Proposed: Add examples; name a generated-table approach |
 | 1 | Evidence | No insertion convention; a row cannot hold its own commit; per-gate commit order heavy; Gate 3/4 numbering in phase 2/3 prose confusing; cost units undefined; `no test runs` versus a baseline import | EDITORIAL: Proposed: Clarify each |
+| 2 | EDITORIAL | Init | Nothing says who makes the project a version-control repository when it is not one; Intent approval is not part of the User's initial confirmations: Proposed: State both |
+| 2 | EDITORIAL | Init, Admin | The template has no place for the Admin row content (tools, build transport, how rule 5 is enforced, added classes): Proposed: Add a template section |
+| 2 | EDITORIAL | Gate 3, rule 5 | Unclear whether a block that refuses only by command name (bypassed by an absolute path) is a block; near blocking, because the rule forbids routing around a block (reported twice): Proposed: Define the minimum accepted block and require the known bypass in the proof row |
+| 2 | EDITORIAL | Rule 5 | The second proof repeats the first and cannot find anything new; the lift of the compiler block in phase 5 and its return are not proven: Proposed: Prove the lift and that the block returns |
+| 2 | EDITORIAL | 1 | Intentional drops are released at Gate 1, before the judge exists; later finds have no gate: Proposed: Allow a list amendment at Gate 2 with the same User confirmation |
+| 2 | EDITORIAL | 1 | Scenario `args` and `stdin` format unspecified; a divergence excuses the whole scenario, no granularity (stdout, stderr, exit): Proposed: Name a format and divergence columns |
+| 2 | EDITORIAL | 2 | The 20-file sample wording (`min(20, n)`, disjoint) reads as a violation below 40 files; the clause that resolves it is present (reported as possibly blocking by the run actor): Proposed: Say `min(20, floor(n/2))` |
+| 2 | EDITORIAL | 2 | Group level: no hint whether top-level files form a group; order of naming draft, map, manifest and rest of the rulebook stated in two places that differ: Proposed: One sentence on grouping; state the order once |
+| 2 | EDITORIAL | 2 | `--out` is a directory, the text says the skill writes a file; hand edit of generated empty-marker rows is unverifiable: Proposed: Name the option exactly; allow a pattern option or a logged edit |
+| 2 | EDITORIAL | 2 | Merge key drops rows when one line holds two constructs; the sweep has no feedback from audit finds; `symbol` format and target path column missing: Proposed: Add category to the key; re-run the sweep with new patterns; fix the format |
+| 2 | EDITORIAL | 2, 3 | Architect cannot request judge scenarios found while reading the source; no path to the Tester: Proposed: Name the request path |
+| 2 | EDITORIAL | 2 to 4 | One agent cannot be independent (reviewers, translator B, volume of rows): Proposed: Single-agent substitutes; allow a reviewed rule table plus override rows for mechanical categories |
+| 2 | EDITORIAL | 3 | Score-based file choice misses rule classes with few rows; `amended twice` has no unit; inventory rows carry no rule id, so an amendment's reach cannot be measured: Proposed: Add one targeted file per rule class; define the unit; carry the rule id |
+| 2 | EDITORIAL | 3, 4 | No separation of rulebook silences from wrong rules; no template section for shared signatures across files (the only compile error came from there); batch order of scaffold files and the pilot unspecified: Proposed: Add reporting list, `Shared surface` section and batching rule |
+| 2 | EDITORIAL | 4, 5 | Burndown estimate and error queue cost more than the work when the numbers are small: Proposed: Allow omission below a threshold |
+| 2 | EDITORIAL | 6 | Granularity for replacing tests bound to internals unspecified; old runtime version not required to match between phases 1 and 6; an expected-divergence entry that became identical has no rule: Proposed: State each |
+| 2 | EDITORIAL | 7 | A marker that points at a rulebook silence has no closing place; fixtures a file tool cannot write have no allowed path; no rule for gate 7 timing in single-agent mode: Proposed: State each |
+| 2 | EDITORIAL | Gates | Phase-end handover and gate request are two or three log rows; the per-gate commit sequence is longer than a small gate's work; parallel tool calls can break one commit per step: Proposed: One row for both; allow a shared commit; state ordering |
+| 2 | EDITORIAL | 0 | Phase 0 forbids tests but needs counts of tests; receipt of a static count undefined: Proposed: Allow a static count and name its receipt |
+| 2 | EDITORIAL | Closure | The statistics skill is not mentioned for the Migration Contract closure: Proposed: Say whether it is used |
 
 ### Checkpoints
 
-| Checkpoint | Run 1 reached it | Gap shown |
-|---|---|---|
-| 20-file sample of the reviewers | yes | yes |
-| Group cycles | yes | yes |
-| Gap inventory with ownership and lifetimes | yes | yes |
-| Probe of the rule 5 blocks before Gate 3 and phase 6 | yes, twice; no block exists in the run environment, the waiver form was used | yes |
-| Phase 5 with a real compiler | yes, first build clean | yes |
-| Inherited test suite at the end of phase 6 | yes, 61 of 80 bound to internals, 19 portable | yes |
+| Checkpoint | Run 1 reached it | Gap shown | Run 2 reached it | Gap shown in run 2 |
+|---|---|---|---|---|
+| 20-file sample of the reviewers | yes | yes | yes, with 31 files each reviewer took the whole list; the half-random split was not exercised | yes |
+| Group cycles | yes | yes | yes | yes |
+| Gap inventory with ownership and lifetimes | yes | yes | yes, 252 rows | yes |
+| Probe of the rule 5 blocks before Gate 3 and phase 6 | yes, twice; no block exists in the run environment, the waiver form was used | yes | yes, twice, name-only guard | yes |
+| Phase 5 with a real compiler | yes, first build clean | yes | yes, one error then clean | yes |
+| Inherited test suite at the end of phase 6 | yes, 61 of 80 bound to internals, 19 portable | yes | yes, same mix | yes |
 
 ## Quality Review
 
