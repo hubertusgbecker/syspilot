@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Admin<br>
+**Current responsibility:** Quality<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -32,6 +32,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 15:00 | Tester | Developer | Issue 1 fixed: one `Trial findings` table, five columns in every row. Added a test for the by-effect block and the lift and return in the second proof (VC 8 now states them); tests pass. Open: issue 2 (you, then Technical Writer) and issue 4 (Admin), then Quality. |
 | 2026-12-05 | 13:30 | Developer | Technical Writer | Quality issue 2 done: Implementation row and section are `complete` (run 2 was the last run; fixes in 02ba24c). Open: documentation row (Technical Writer), Admin issue 4, then Quality. |
 | 2026-12-05 | 13:40 | Technical Writer | Admin | Documentation row is not applicable: no guide names the Contract's procedures; no file changed. Open: Admin issue 4, then Quality. |
+| 2026-12-05 | 13:21 | Admin | Quality | Issue 4 fixed: the access row states the User's decision as settled. Open: your review of all four fixes. |
 
 ## Intent And Outcome
 
@@ -154,7 +155,7 @@ Checked against the infrastructure itself. The trial changes only the text of th
 |---|---|---|
 | Rust toolchain | Settled, no install needed | The User decided to install Rust himself; it is already installed on the User's machine (macOS, arm64): `rustc 1.100.1` and `cargo 1.100.1` from Homebrew, found at `/opt/homebrew/bin`. A scratch `cargo new` and `cargo build` in the trial folder ran and printed its output, exit 0; the scratch project was removed. The runs use this version; if it changes between runs, the Tester records the new version in the run. |
 | Trial workspace | Arranged | A folder outside the work tree exists and is empty; `git status --short` in the repository shows no new path. Fresh-context actors and the source writer work only there. |
-| Access of fresh-context actors | Settled by the User's decision in Decisions And Evidence | The folder holds `migration.md` and, if the User agrees to the recommendation, read-only copies of the prerequisites it names (the skill `syspilot.migration-map`, `NOTICE`, `LICENSES/Apache-2.0.txt`). The Tester copies them at the start of a run, so each run is a clean copy. Without the decision the Tester does not start a run. |
+| Access of fresh-context actors | Settled by the User's decision in Decisions And Evidence | The User decided on 2026-12-05 (Decisions And Evidence): `migration.md` plus exactly three read-only copies, the skill `syspilot.migration-map`, `NOTICE` and `LICENSES/Apache-2.0.txt`; no Change documents, no repository. The trial folder holds read-only master copies of exactly these files, and the Tester copies them fresh into each run folder, so each run is a clean copy. |
 | Probe of the rule 5 blocks | Prepared | The Admin makes the proof in a disposable copy inside the trial folder, before the Gate 3 request and before the first phase 6 fix loop of each run; the Tester asks for it. |
 | `.github/workflows/release.yml`, `scripts/check_release_*.py`, `docs/Syspilot Contracts/setup.md`, skills, packaging | Not applicable | No file of them is edited; the Change edits both copies of `migration.md` and one test. The Contract file name and its Setup row are unchanged since the migration-contract Change. |
 
@@ -285,7 +286,6 @@ Quality communicates its `proceed` judgment and supporting evidence directly to 
 | Acceptance Testing, `Trial findings` | A second, empty `Trial findings` template table stays above the filled one; the run 1 rows have four cells under a five-column header (the phase sits under `Blocking`, `BLOCKING:` is inside the finding) | One `Trial findings` table; every row has the same five columns | 
 | Artifact table rows and section statuses | Implementation row is `active` and its section `pending`; User-facing documentation row is `to be decided` and its section `pending` with empty tables; Quality row is mine | Developer sets the Implementation row and section to `complete` (run 2 was the last); Technical Writer decides the documentation row (the earlier Changes show `not applicable` with the grep evidence) |
 | `docs/syspilot/requirements/req_migration_contract.rst`, `SYSP_VC_MIGRATION_CONTRACT_8` | The Contract now requires that a block refuses by effect, with the bypass named in the proof row, and that the second proof shows the compiler lift and return. The requirement states neither; the Decisions row says the User confirms them at validation, and Affected Artifacts says the Architect updates the spec when a fix changes what the Contract promises (Coding guideline rule 1: traceability) | Architect adds both to the requirement (and VC 8 if it checks them) or records why the spec stays as it is |
-| Infrastructure Impact, row `Access of fresh-context actors` | Says "if the User agrees to the recommendation", but the User decided (Decisions And Evidence) | Admin states the decided access as settled |
 
 ## User Validation And Approval
 
