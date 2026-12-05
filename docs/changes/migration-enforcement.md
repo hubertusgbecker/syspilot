@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Technical Writer<br>
+**Current responsibility:** Quality<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -23,6 +23,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 10:20 | Developer | Admin | Rule 5 proof written into both copies of `migration.md` (identical): classes, timing, proof by probe, validity, waiver; Gate 3 row, phase 6 step 2 and the Admin row name the proofs. No code. Open: Admin sets its infrastructure row; then Tester, Technical Writer, Quality. |
 | 2026-12-05 | 10:15 | Admin | Tester | Infrastructure row set to not applicable with reasons; CI, release scripts, Setup and packaging need no change and both `migration.md` copies are identical. Open: Tester checks `SYSP_VC_MIGRATION_CONTRACT_8`. |
 | 2026-12-05 | 11:00 | Tester | Technical Writer | `SYSP_VC_MIGRATION_CONTRACT_8` is checked in both copies by three tests, all pass; Acceptance row complete. Open: documentation row decision, then Quality. |
+| 2026-12-05 | 11:10 | Technical Writer | Quality | No documentation names rule 5 or its enforcement, so the documentation row is not applicable and no file changed. Open: Quality review. |
 
 ## Intent And Outcome
 
@@ -82,7 +83,7 @@ The rows marked `to be decided` depend on the reach the User chooses (open decis
 | Version control | yes | Project Manager | Branch `feature/migration-enforcement`; squash-integrated into `development` at closure | active |
 | Infrastructure impact | yes | Admin | Workflow, CI and packaging artifacts are confirmed by their owner, or `not applicable` with a reason | not applicable |
 | Product specification and architecture decisions | yes | Architect | Reach proposed with reasons and decided with the User; the four open decisions settled and recorded; Affected Artifacts dispositioned | complete |
-| User-facing documentation | to be decided | Technical Writer | Documentation that names rule 5 or its enforcement is current; strict build passes | pending |
+| User-facing documentation | not applicable: no guide or `doc` Need names rule 5 or its enforcement | Technical Writer | Documentation that names rule 5 or its enforcement is current; strict build passes | not applicable |
 | Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with the settled text; code and unit tests only if the reach includes code; commands and results recorded | complete |
 | Acceptance test design and results | yes | Tester | Acceptance test checks `SYSP_VC_MIGRATION_CONTRACT_8`: both copies require the proof before Gate 3 and before the first phase 6 fix loop, and are identical; no trial material in the repository | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment `proceed`; no open quality issue | pending |
@@ -130,7 +131,7 @@ Checked against the infrastructure, not only the Needs. The Change edits process
 
 ## User-Facing Documentation
 
-**Status:** pending
+**Status:** not applicable
 
 ### Documentation Plan And Ownership
 
@@ -146,6 +147,7 @@ Checked against the infrastructure, not only the Needs. The Change edits process
 
 | Artifact | Change | Verification evidence |
 |---|---|---|
+| none | `grep -ni "rule 5\|standing rule\|proof by probe"` over `docs/*.md`, the `doc` Needs and the Example Contracts registry finds no mention; the Migration paragraphs in methodology, customization and upgrade stay at the level of phases and gates | no file changed, so no build is needed |
 
 ## Implementation And Unit Verification
 
