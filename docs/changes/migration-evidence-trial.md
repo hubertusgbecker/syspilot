@@ -3,7 +3,7 @@
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
-**Current blocker:** none<br>
+**Current blocker:** User approval of the changed Intent and outcome<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
 
@@ -43,12 +43,12 @@ The handing-over actor appends one line as the last act before handing over, in 
 
 ## Intent And Outcome
 
-**Status:** approved<br>
-**Approval evidence:** The User asked in chat on 2026-12-04 for this Change: add the missing evidence fields to the Migration Contract, and prove the Migration Contract by applying it to a small trial migration that is never committed, until the Contract holds.
+**Status:** draft<br>
+**Approval evidence:** pending: the new wording of Goal and Observable Outcome 2 follows the User's decision after run 7 (see Decisions And Evidence) and needs the User's approval. Earlier evidence:  The User asked in chat on 2026-12-04 for this Change: add the missing evidence fields to the Migration Contract, and prove the Migration Contract by applying it to a small trial migration that is never committed, until the Contract holds.
 
 ### Goal
 
-The Evidence Manifest of `migration.md` names the facts a later reader needs: source and target language, the migration mode, the environment with toolchain versions, and the licence of every generated artifact. The Migration Contract is also proven by use: a small trial migration from one language to another is run through every phase and gate of the Contract, and every gap it shows is fixed in the Contract. The trial repeats until a full run shows no gap. At most five runs are made; if the fifth still shows a gap, work stops and the Project Manager asks the User how to proceed.
+The Evidence Manifest of `migration.md` names the facts a later reader needs: source and target language, the migration mode, the environment with toolchain versions, and the licence of every generated artifact. The Migration Contract is also proven by use: a small trial migration from one language to another is run through every phase and gate of the Contract, and every gap it shows is fixed in the Contract. The trial ran seven times, each time by a fresh agent that had only `migration.md` (from run 2 on); the User raised the limit twice (run 6, run 7) and then stopped further runs. Every gap shown by run 7 is fixed, and the fixes are proven by tests and Quality's review, not by a further run.
 
 ### Value
 
@@ -64,7 +64,7 @@ The User wants to migrate real code with Syspilot. A Contract that was only read
 ### Observable Outcome
 
 - The Evidence Manifest in both copies lists language, mode, environment and generated-artifact licences, and the acceptance test checks them.
-- The Quality Review records a final trial run through all phases with no open finding, and the Findings table in this Contract lists each earlier gap with its fix.
+- The trial migration ran seven times. Every gap of run 7 (3 blocking, 12 editorial) is fixed in both copies of `migration.md`, which stay identical. The fixes are shown by tests (the Tester adds one small test for the `--groups` format and one for the `--sub` rules) and by Quality's review of the text changes and of the identity of the two copies. The Findings table lists each gap with its fix, including the boundary of the test setup (a run that has only `migration.md`).
 - The check for "no trial file" passes (see the Decisions table): before the first run the Tester records a baseline of the work tree, and after the last run neither the work tree nor the branch history differs from it except for the files named in Affected Artifacts and this Contract.
 
 ## Artifacts, Ownership And Process Gates
@@ -76,7 +76,7 @@ The User wants to migrate real code with Syspilot. A Contract that was only read
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
-| Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
+| Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | draft |
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate. Given by the User in chat on 2026-12-04, after PR #4 merged and the branch was rebased onto `origin/development` as one commit | approved |
 | Version control | yes | Project Manager | Branch `feature/migration-evidence-trial`, one commit on `origin/development` (b4a9d16); squash-integrated into `development` at closure | active |
 | Infrastructure impact | not applicable: no workflow, CI or packaging artifact changes | Admin | none | not applicable |
@@ -153,6 +153,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Run 6 "nodes list": the format block adds `nodes.txt` (one source path per line, every path, including files without edges) next to `edges.tsv`, and the compute step passes it with `--nodes` | `edges.tsv` cannot list a file without edges; the skill already supports `--nodes`, so the Contract only states it. |
 | Run 6 "several constructs on one line": one row per site is kept; several rows may share a line, and the sweep patterns are tightened | A site is one construct; the line is only where it sits. |
 | Run 6 "licence of hand-written artifacts": the rule `own work` applies, with the project's own licence | Without it the licence field has no value for artifacts not generated from the source. |
+| User decision after run 7 (chat, 2026-12-05) | No run 8. Fix all 15 gaps of run 7 in both copies of `migration.md`. Blocking: (1) Initialization names as prerequisite a Syspilot checkout with the skill `syspilot.migration-map`, `NOTICE` and `LICENSES`; the boundary of the test setup (only `migration.md`) is recorded in the findings. (2) The `--groups` file format is described in one sentence in the Contract. (3) `--sub` rules apply one after the other, order counts, rules must not overlap, with an example; no code change to the skill. The Tester writes one small test each for `--groups` and `--sub`; Quality reviews the text changes and the identity of both copies. Goal and Observable Outcome 2 change (the trial ran seven times and the fixes are shown by tests and review, not by a further run), so Intent and outcome returns to `draft` until the User approves the new wording. |
 | Model or provider configuration is not an evidence field | Model tiers are outside the Contract; User agreed to the PM recommendation on 2026-12-04 |
 
 ## User-Facing Documentation
