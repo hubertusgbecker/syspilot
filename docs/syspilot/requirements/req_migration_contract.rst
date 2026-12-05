@@ -47,19 +47,32 @@ Migration Contract
      ``LICENSES/Apache-2.0.txt`` as a prerequisite;
    - make the three commands a duty: ``mark`` writes the manifest rows for
      ``target none``, ``scaffold`` and ``support`` in phase 2, ``status`` is the
-     queue of phase 4 and its count goes in the Gate 5 request, and the Project
+     queue of phase 4 and its count goes in the Gate 5 request, ``status``
+     alone never supports Gate 5 (it reads that a file exists, not that it is
+     finished: the request also shows ``missing 0``, the phase 4 review
+     evidence, and a Deviation Log reason for every ``none`` row), and the Project
      Manager runs ``check`` before every gate request, puts its result in the
      request, and a failing check stops the request; when the skills are
      absent, the recorded hand computation stays the fallback; and state that
      ``check`` does not read who set a gate and does not read the User's
      confirmation of expected divergences, which stay with Quality and the
      commit history, and that it replaces no gate;
-   - start the procedure of the proof of the rule 5 blocks in the evidence row
-     with ``probe:``, so that ``check`` can find it;
+   - start the procedure of the evidence row of each proof of the rule 5 blocks
+     with ``probe: gate 3``, ``probe: gate 4`` or ``probe: gate 6``, so that
+     ``check`` can bind the row to its gate; the first proof belongs to Gate 3,
+     or to Gate 4 when Gate 3 is ``not applicable`` (redesign); a waiver is a
+     Deviation Log entry ``rule 5 waiver gate N`` for that gate only and
+     covers a proof row whose result is ``not verified``, never a missing row;
+     a repeated proof after ``failed`` names the commit of the failed row in
+     its ``limits``; for a target without a build step the second proof stays,
+     only the lift and return of the compiler block fall away, and its
+     ``limits`` say so;
    - define once, in one section, a profile for small migrations, fewer than
-     20 source units by the phase 0 count, chosen by the User at Gate 1 and
-     recorded as a migration fact, ended at Gate 3 when the manifest holds 20
-     units or more; the profile collects the existing omissions for small size
+     20 source units (19 or fewer) by the phase 0 count, chosen by the User at
+     Gate 1 and recorded as a migration fact, ended at the first gate after
+     phase 2 that is not ``not applicable`` (Gate 3, or Gate 4 for a redesign)
+     when the manifest holds 20 units or more; a unit row with target ``none``
+     counts as a unit, scaffold and support rows do not; the profile collects the existing omissions for small size
      and relaxes no gate, no standing rule, no proof of the blocks, no judge
      validation and none of the three commands, because each command costs less
      than the hand work it replaces;
@@ -94,8 +107,10 @@ Migration Contract
    fixed and they number 10 or more, or the fix changes a standing rule, a gate
    row or a format block, a fresh actor (fresh session, no shared history)
    makes a confirmation run at the changed text before the Change closes, and
-   the Change Contract records it in general terms. The User reviews the
-   threshold after the first uses.
+   the Change Contract records it in general terms. Such a confirmation run
+   does not count against the limit of five runs of the Change; at most two
+   such runs are made, and the record names the revision of the text that was
+   checked. The User reviews the threshold after the first uses.
 
 .. vc:: Migration Contract is listed and installable
    :id: SYSP_VC_MIGRATION_CONTRACT_1
@@ -194,8 +209,11 @@ Migration Contract
    - It reads the work manifest and prints to standard output ``done N``,
      ``missing M`` and then one line ``missing`` and the target, separated by
      a tab, for each missing target, in manifest order. A row whose target is
-     ``none`` counts as done; any other row counts as done when its target is
-     a file under ``DIR``. Scaffold and support rows are counted like unit rows.
+     ``none`` counts as done; any other row counts as done when its target,
+     resolved under ``DIR``, is a regular file (a directory does not count). It
+     reads that a file exists and nothing about its content, so an empty or
+     unfinished file counts as done; the skill guidance says that ``status``
+     alone does not support Gate 5. Scaffold and support rows are counted like unit rows.
    - It exits 0 for any report, also when files are missing.
 
    ``mark --manifest FILE [--none SOURCE ...] [--scaffold TARGET ...] [--support TARGET ...]``
@@ -204,7 +222,15 @@ Migration Contract
      already has ``none`` is left as it is.
    - ``--scaffold`` and ``--support`` append one row each after the last row,
      with ``scaffold`` or ``support`` in the ``source`` column and the path in
-     the ``target`` column.
+     the ``target`` column. A row is a duplicate when any row of the manifest,
+     or an earlier row of the same call, already has the same target, whatever
+     its ``source`` value; this covers the same row twice.
+   - A ``--none`` source must equal the ``source`` of exactly one row whose
+     source is not ``scaffold`` or ``support``; those two words are reserved
+     source values.
+   - A target is a relative path with ``/`` as separator. An empty path, an
+     absolute path and a path with a ``..`` segment are errors, for ``mark`` and
+     for ``status``.
    - It needs at least one option, applies all of them or none, and keeps the
      header and the order of all other rows.
 
@@ -212,8 +238,8 @@ Migration Contract
    and create no output file for a missing input, a row without two columns, a
    missing header, a node missing from ``--groups``, an unlisted edge node
    with ``--nodes``, or a ``--sub`` without ``=`` or with an empty left side, and, for ``mark``, a
-   ``--none`` source that is no unit row, an appended row that already exists, an
-   empty path, and a call with no option; for ``mark`` nothing is written then.
+   ``--none`` source that is no unit row, an appended row that is a duplicate, a path that is empty, absolute or has a
+   ``..`` segment, and a call with no option; for ``mark`` nothing is written then.
    The skill guidance shall state that edge extraction stays with each
    migration, checked by two separate reviewers, and shall match the tested
    behavior.
@@ -273,8 +299,8 @@ Migration Contract
    :status: approved
    :verifies: SYSP_REQ_MIGRATION_CONTRACT
 
-   Both copies of the Contract require the probe proof before the Gate 3
-   request and before the first phase 6 fix loop, name the Admin as prover and
+   Both copies of the Contract require the probe proof, tied to its gate by
+   ``probe: gate N``, before the Gate 3 request (Gate 4 for a redesign) and before the first phase 6 fix loop, name the Admin as prover and
    Quality as reader of the row, state that a proof holds only at probe time,
    state that a block counts only if it refuses by effect with a bypass named
    in the row, state that the second proof shows the compiler lift and return,
@@ -288,8 +314,12 @@ Migration Contract
    Both copies of the Contract, which are identical, state ``mark`` in phase 2,
    ``status`` as the queue of phase 4 and its count in the Gate 5 request, and
    ``check`` as the duty of the Project Manager before every gate request with
-   its result in the request; state the hand computation as fallback; state the
-   two points that ``check`` does not read; require ``probe:`` at the start of
+   its result in the request; state that ``status`` alone never supports Gate 5
+   and what the request shows instead; state the hand computation as fallback;
+   state the two points that ``check`` does not read and that it reads only that
+   a probe row exists, not what it proves; state the waiver form and the retry
+   reference; state the Gate 4 case and the no-build case of the second proof;
+   require ``probe: gate N`` at the start of
    the procedure of the rule 5 proof row; and name both skills in the
    prerequisite.
 
@@ -302,7 +332,10 @@ Migration Contract
    chooses it and when, the migration fact that records it, when it ends, the
    list of relaxations, and the list of what it does not relax. The single
    clauses elsewhere that name a small size refer to the section and do not
-   state their own threshold. A migration fact row records the profile.
+   state their own threshold. A migration fact row records the profile. The
+   section says that 19 units or fewer is small and 20 is not, which rows
+   count as units, and that the end is decided at Gate 4 when Gate 3 is
+   ``not applicable``.
 
 .. vc:: Confirmation run after a large fix wave is required for the Contract's own development
    :id: SYSP_VC_MIGRATION_CONTRACT_11
@@ -313,8 +346,9 @@ Migration Contract
    the Change Contract's findings table shows, for each run, the number of
    findings fixed and whether a standing rule, a gate row or a format block
    changed; where the threshold is met, a confirmation run by a fresh actor is
-   recorded before closure. Quality reads this at its review. The example text
-   itself does not state the rule.
+   recorded before closure, with the revision it checked; such runs do not count
+   against the limit of five runs and are at most two. Quality reads this at
+   its review. The example text itself does not state the rule.
 
 .. vc:: Status counts from disk and mark writes the special manifest rows
    :id: SYSP_VC_MIGRATION_MAP_6
@@ -338,10 +372,12 @@ Migration Contract
    Contract instance (Markdown) and report violations of five checks,
    deterministically and with the standard library only. It shall only read:
    it edits no file, sets no gate and replaces no gate or User entry. Its
-   command is ``check --contract FILE``. It reads the table of the section
-   ``Artifacts, Ownership And Process Gates`` by the first cell of a row
-   (``Gate N`` and ``Phase N``), the tables of the sections ``Phase Evidence``
-   and ``Deviation Log``, and nothing else.
+   command is ``check --contract FILE [--request-gate N]``. It reads the table
+   of the section ``Artifacts, Ownership And Process Gates`` by the first cell
+   of a row (``Gate N`` and ``Phase N``), the tables of the sections ``Phase
+   Evidence`` and ``Deviation Log``, and nothing else. A row of Gate 0 to 7 or
+   Phase 0 to 7 that is missing is a ``STATUS`` violation at the line of the
+   section heading.
 
    - **Gate order.** A gate row is ``approved`` only when the row of the phase
      before it is ``complete`` or ``not applicable``, every earlier gate is
@@ -355,23 +391,48 @@ Migration Contract
      ``unsupported`` and ``not verified``.
    - **Evidence.** Every phase row that is ``complete`` has at least one Phase
      Evidence row with all five fields filled. The last evidence row of the
-     phase decides: ``failed`` is a violation; ``unsupported`` or ``not
-     verified`` is a violation unless a Deviation Log row names the phase as
-     ``phase N``, because the phase would count as passed.
-   - **Probe.** An ``approved`` Gate 3 needs at least one, and an ``approved``
-     Gate 6 at least two, Phase Evidence rows whose procedure starts with
-     ``probe:``, or a Deviation Log row that contains ``rule 5 waiver``. The
-     check reads only that the row exists, not what it proves.
+     phase that is not a probe row decides: ``failed`` is a violation;
+     ``unsupported`` or ``not verified`` is a violation unless a Deviation Log
+     row names the phase as ``phase N``, because the phase would count as
+     passed. A probe row never decides the result of a phase.
+   - **Probe.** The procedure of a probe row starts with ``probe: gate 3``,
+     ``probe: gate 4`` or ``probe: gate 6`` and binds the row to that gate; a
+     row never counts for another gate. The gate that needs the first proof is
+     Gate 3, or Gate 4 when Gate 3 is ``not applicable``; the second is Gate 6.
+     When one of these gates is ``approved``, it needs a probe row for itself,
+     and the last such row decides: ``passed`` is enough; ``failed`` is a
+     violation; ``not verified`` or ``unsupported`` is enough only with a
+     Deviation Log row that contains ``rule 5 waiver gate N`` for that gate,
+     and a waiver never replaces a missing row. A probe row has all five
+     fields filled; this includes ``limits``, so that a proof for a target
+     without a build step, where Phase 5 is ``not applicable``, cannot leave
+     the reason out. A probe row after a ``failed`` row for the same gate has
+     the commit field of that row in its ``limits``. Position: the row for
+     Gate 3 or Gate 4 stands before every evidence row of a phase from 3 (or
+     from 4) on; the row for Gate 6 stands after every evidence row of the
+     Phases 0 to 5 and before every row of Phase 6 and later. The check reads
+     only that the rows exist and that these fields are filled, not what a
+     proof shows or why.
    - **Deviation Log.** Every row has all four fields filled and a unique ID.
+
+   With ``--request-gate N`` (N from 0 to 7), the five checks run, and the
+   preconditions of the gate that is about to be requested are checked as if
+   it were ``approved`` now: Gate N must be ``pending`` (a request for a gate
+   that is already ``approved`` or ``not applicable`` is a ``GATE-ORDER``
+   violation); the gate order, evidence and probe rules above apply to it as
+   they do to an ``approved`` gate, including the evidence of the phase before
+   it. The violations are reported at the line of the Gate N row. The mode
+   edits nothing and sets no gate.
 
    It prints one line per violation to standard output, ``LINE: CODE: text``,
    with the line number in the file and the code ``GATE-ORDER``, ``STATUS``,
    ``EVIDENCE``, ``PROBE`` or ``DEVIATION``; the order is by line. It exits 0
    when it finds no violation, 1 when it finds any, and 2 with a message on
-   standard error when the file cannot be read or lacks one of the three
-   sections. The skill guidance shall state that the check does not read who
-   set a gate and does not read the User's confirmation of expected
-   divergences, and shall match the tested behavior.
+   standard error when it cannot judge: the file cannot be read, lacks one of
+   the three sections, N is not from 0 to 7, or the row of Gate N is missing.
+   The skill guidance shall state that the check does not read who set a gate
+   and does not read the User's confirmation of expected divergences, and
+   shall match the tested behavior.
 
 .. vc:: Check reports no violation on a valid instance and one line per broken check
    :id: SYSP_VC_MIGRATION_CHECK_1
@@ -380,8 +441,16 @@ Migration Contract
 
    A valid instance exits 0 with no output; for each of the five checks, an
    instance broken in that check alone exits 1 with the expected line, code and
-   line number. A file that cannot be read, and a file without one of the
-   three sections, exit 2.
+   line number. A file that cannot be read, a file without one of the three
+   sections, N outside 0 to 7 and a missing Gate N row in request mode exit 2.
+   In request mode, a negative test must show: Gate 3 ``pending``, Phase 2
+   ``complete``, no probe row for Gate 3, and the output stops the request (exit
+   1, ``PROBE`` at the Gate 3 row); and a positive test shows exit 0 with the
+   row present. Further tests show the probe rules: a row bound to another
+   gate, a repeated first-gate row ahead of a later phase, a waiver for another
+   gate, a missing row with a waiver, a ``failed`` row, a retry without the
+   commit reference, an empty ``limits``, Gate 4 in a redesign, and a probe row
+   last in a phase.
 
 .. vc:: Check only reads
    :id: SYSP_VC_MIGRATION_CHECK_2
