@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Tester<br>
+**Current responsibility:** Developer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -29,6 +29,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 14:30 | Tester | Quality | Path check re-run after the Architect named both requirement files: it passes. Acceptance row complete; run 2 had no blocking gap, no run 3. Open: Quality review. |
 | 2026-12-05 | 15:00 | Quality | Architect | Review of d3221af done: four open issues (Open Quality Issues). Open: Architect decides issue 3; then Tester (1), Developer (2), Technical Writer (2), Admin (4) each fix their own item; then Quality. |
 | 2026-12-05 | 13:20 | Architect | Tester | Quality issue 3 fixed: requirement and VC 8 now state the by-effect block with a named bypass and the compiler lift and return. Open: issues 1, 2 and 4 with their owners, then Quality. |
+| 2026-12-05 | 15:00 | Tester | Developer | Issue 1 fixed: one `Trial findings` table, five columns in every row. Added a test for the by-effect block and the lift and return in the second proof (VC 8 now states them); tests pass. Open: issue 2 (you, then Technical Writer) and issue 4 (Admin), then Quality. |
 
 ## Intent And Outcome
 
@@ -205,53 +206,46 @@ Baseline: `git status --short --ignored` recorded on 2026-12-05 before the first
 
 ### Trial findings
 
-Each row is a gap found by a run and its fix. Write findings in general terms only.
-
-| Run | Phase | Gap found in the Contract | Blocking | Fix |
-|---|---|---|---|---|
-
-### Trial findings
-
 Each row is a gap found by a run and its fix. Findings are in general terms only. Run 2: all phases and gates reached, judge 189 of 191 plus 2 expected divergences, 14 of 14 mutants caught, original suite 80 of 80 on the old code, 39 gaps in 19 rows below, none blocking (the run actor named three that could be read as blocking; the Tester agrees none blocks a phase, and the rule 5 and sample wording rows are the near cases). Run 1: source of 45 files, all phases and gates reached, judge 279 of 282 with 3 listed divergences, original suite 80 of 80 on the old code, first build clean, Migration Facts filled.
 
-| Run | Blocking | Phase | Finding | Proposed fix |
+| Run | Phase | Finding | Blocking | Fix |
 |---|---|---|---|---|
-| 1 | 1, 7 | Behaviour the port drops on purpose (not a bug fix) has no home: expected divergences are allowed in phase 1 but in phase 7 only for fixed bug markers | BLOCKING: Proposed: Define an intentional-drop entry with User approval at the gate that releases the policy |
-| 1 | 2 | A sample of 20 files is impossible below 20 files, and the adversarial categories do not fit every language | BLOCKING: Proposed: State the size as min(20, n); make the categories language-parametrised |
-| 1 | 2 | The group-cycle check assumes the target compiler enforces the partition; a target whose modules may be cyclic does not | BLOCKING: Proposed: Say that the Architect chooses the group level and what to do when the target allows cycles |
-| 1 | 2 | Support or shim modules (standard library replacements, I/O helpers) have no row type in inventory or manifest | BLOCKING: Proposed: Add a row type |
-| 1 | Rule 5 | The compiler block in fix loops conflicts with a rebuild per fix; the version control block conflicts with a commit per phase | BLOCKING: Proposed: Name the build owner as the exception and say when a commit counts as inside a loop |
-| 1 | Rule 5 | No record is defined when the probe shows nothing is refused and no waiver is intended | BLOCKING: Proposed: Define the record and the next step |
-| 1 | 5 | A clean first build skips the steps that recount open markers, so the trailer counts stay hand-set | BLOCKING: Proposed: Require the recount at the end of phase 4 or 5 even on a clean build |
-| 1 | 6 | The inherited suite is mixed (part portable, part bound to internals); the Contract knows only the two pure cases | BLOCKING: Proposed: Handle the mixed case; state that the done condition rests on the judge plus the portable part |
-| 1 | 6 | The reference language version is not fixed | EDITORIAL: Proposed: Record it in the facts |
-| 1 | 6, 7 | A hidden divergence found in the old code has no class | EDITORIAL: Proposed: Add the class |
-| 1 | 7 | When Gate 7 must be set is unclear | EDITORIAL: Proposed: State it |
-| 1 | 4 to 7 | Per-unit roles cannot be separated by one agent | EDITORIAL: Proposed: Single-agent mode (seen before) |
-| 1 | 2, 3 | Inventory not re-run after amendments; `from pkg import name` edge to the package init | EDITORIAL: Proposed: Say so in both places |
-| 1 | 1 | Scenario format unspecified | EDITORIAL: Proposed: Name a minimal format |
-| 1 | 4 | Rulebook has no guidance on view values, failure channel, borrow-splitting; recurring character-class markers point at the rulebook | EDITORIAL: Proposed: Add examples; name a generated-table approach |
-| 1 | Evidence | No insertion convention; a row cannot hold its own commit; per-gate commit order heavy; Gate 3/4 numbering in phase 2/3 prose confusing; cost units undefined; `no test runs` versus a baseline import | EDITORIAL: Proposed: Clarify each |
-| 2 | EDITORIAL | Init | Nothing says who makes the project a version-control repository when it is not one; Intent approval is not part of the User's initial confirmations: Proposed: State both |
-| 2 | EDITORIAL | Init, Admin | The template has no place for the Admin row content (tools, build transport, how rule 5 is enforced, added classes): Proposed: Add a template section |
-| 2 | EDITORIAL | Gate 3, rule 5 | Unclear whether a block that refuses only by command name (bypassed by an absolute path) is a block; near blocking, because the rule forbids routing around a block (reported twice): Proposed: Define the minimum accepted block and require the known bypass in the proof row |
-| 2 | EDITORIAL | Rule 5 | The second proof repeats the first and cannot find anything new; the lift of the compiler block in phase 5 and its return are not proven: Proposed: Prove the lift and that the block returns |
-| 2 | EDITORIAL | 1 | Intentional drops are released at Gate 1, before the judge exists; later finds have no gate: Proposed: Allow a list amendment at Gate 2 with the same User confirmation |
-| 2 | EDITORIAL | 1 | Scenario `args` and `stdin` format unspecified; a divergence excuses the whole scenario, no granularity (stdout, stderr, exit): Proposed: Name a format and divergence columns |
-| 2 | EDITORIAL | 2 | The 20-file sample wording (`min(20, n)`, disjoint) reads as a violation below 40 files; the clause that resolves it is present (reported as possibly blocking by the run actor): Proposed: Say `min(20, floor(n/2))` |
-| 2 | EDITORIAL | 2 | Group level: no hint whether top-level files form a group; order of naming draft, map, manifest and rest of the rulebook stated in two places that differ: Proposed: One sentence on grouping; state the order once |
-| 2 | EDITORIAL | 2 | `--out` is a directory, the text says the skill writes a file; hand edit of generated empty-marker rows is unverifiable: Proposed: Name the option exactly; allow a pattern option or a logged edit |
-| 2 | EDITORIAL | 2 | Merge key drops rows when one line holds two constructs; the sweep has no feedback from audit finds; `symbol` format and target path column missing: Proposed: Add category to the key; re-run the sweep with new patterns; fix the format |
-| 2 | EDITORIAL | 2, 3 | Architect cannot request judge scenarios found while reading the source; no path to the Tester: Proposed: Name the request path |
-| 2 | EDITORIAL | 2 to 4 | One agent cannot be independent (reviewers, translator B, volume of rows): Proposed: Single-agent substitutes; allow a reviewed rule table plus override rows for mechanical categories |
-| 2 | EDITORIAL | 3 | Score-based file choice misses rule classes with few rows; `amended twice` has no unit; inventory rows carry no rule id, so an amendment's reach cannot be measured: Proposed: Add one targeted file per rule class; define the unit; carry the rule id |
-| 2 | EDITORIAL | 3, 4 | No separation of rulebook silences from wrong rules; no template section for shared signatures across files (the only compile error came from there); batch order of scaffold files and the pilot unspecified: Proposed: Add reporting list, `Shared surface` section and batching rule |
-| 2 | EDITORIAL | 4, 5 | Burndown estimate and error queue cost more than the work when the numbers are small: Proposed: Allow omission below a threshold |
-| 2 | EDITORIAL | 6 | Granularity for replacing tests bound to internals unspecified; old runtime version not required to match between phases 1 and 6; an expected-divergence entry that became identical has no rule: Proposed: State each |
-| 2 | EDITORIAL | 7 | A marker that points at a rulebook silence has no closing place; fixtures a file tool cannot write have no allowed path; no rule for gate 7 timing in single-agent mode: Proposed: State each |
-| 2 | EDITORIAL | Gates | Phase-end handover and gate request are two or three log rows; the per-gate commit sequence is longer than a small gate's work; parallel tool calls can break one commit per step: Proposed: One row for both; allow a shared commit; state ordering |
-| 2 | EDITORIAL | 0 | Phase 0 forbids tests but needs counts of tests; receipt of a static count undefined: Proposed: Allow a static count and name its receipt |
-| 2 | EDITORIAL | Closure | The statistics skill is not mentioned for the Migration Contract closure: Proposed: Say whether it is used |
+| 1 | 1, 7 | Behaviour the port drops on purpose (not a bug fix) has no home: expected divergences are allowed in phase 1 but in phase 7 only for fixed bug markers | BLOCKING | Define an intentional-drop entry with User approval at the gate that releases the policy |
+| 1 | 2 | A sample of 20 files is impossible below 20 files, and the adversarial categories do not fit every language | BLOCKING | State the size as min(20, n); make the categories language-parametrised |
+| 1 | 2 | The group-cycle check assumes the target compiler enforces the partition; a target whose modules may be cyclic does not | BLOCKING | Say that the Architect chooses the group level and what to do when the target allows cycles |
+| 1 | 2 | Support or shim modules (standard library replacements, I/O helpers) have no row type in inventory or manifest | BLOCKING | Add a row type |
+| 1 | Rule 5 | The compiler block in fix loops conflicts with a rebuild per fix; the version control block conflicts with a commit per phase | BLOCKING | Name the build owner as the exception and say when a commit counts as inside a loop |
+| 1 | Rule 5 | No record is defined when the probe shows nothing is refused and no waiver is intended | BLOCKING | Define the record and the next step |
+| 1 | 5 | A clean first build skips the steps that recount open markers, so the trailer counts stay hand-set | BLOCKING | Require the recount at the end of phase 4 or 5 even on a clean build |
+| 1 | 6 | The inherited suite is mixed (part portable, part bound to internals); the Contract knows only the two pure cases | BLOCKING | Handle the mixed case; state that the done condition rests on the judge plus the portable part |
+| 1 | 6 | The reference language version is not fixed | EDITORIAL | Record it in the facts |
+| 1 | 6, 7 | A hidden divergence found in the old code has no class | EDITORIAL | Add the class |
+| 1 | 7 | When Gate 7 must be set is unclear | EDITORIAL | State it |
+| 1 | 4 to 7 | Per-unit roles cannot be separated by one agent | EDITORIAL | Single-agent mode (seen before) |
+| 1 | 2, 3 | Inventory not re-run after amendments; `from pkg import name` edge to the package init | EDITORIAL | Say so in both places |
+| 1 | 1 | Scenario format unspecified | EDITORIAL | Name a minimal format |
+| 1 | 4 | Rulebook has no guidance on view values, failure channel, borrow-splitting; recurring character-class markers point at the rulebook | EDITORIAL | Add examples; name a generated-table approach |
+| 1 | Evidence | No insertion convention; a row cannot hold its own commit; per-gate commit order heavy; Gate 3/4 numbering in phase 2/3 prose confusing; cost units undefined; `no test runs` versus a baseline import | EDITORIAL | Clarify each |
+| 2 | Init | Nothing says who makes the project a version-control repository when it is not one; Intent approval is not part of the User's initial confirmations | EDITORIAL | State both |
+| 2 | Init, Admin | The template has no place for the Admin row content (tools, build transport, how rule 5 is enforced, added classes) | EDITORIAL | Add a template section |
+| 2 | Gate 3, rule 5 | Unclear whether a block that refuses only by command name (bypassed by an absolute path) is a block; near blocking, because the rule forbids routing around a block (reported twice) | EDITORIAL | Define the minimum accepted block and require the known bypass in the proof row |
+| 2 | Rule 5 | The second proof repeats the first and cannot find anything new; the lift of the compiler block in phase 5 and its return are not proven | EDITORIAL | Prove the lift and that the block returns |
+| 2 | 1 | Intentional drops are released at Gate 1, before the judge exists; later finds have no gate | EDITORIAL | Allow a list amendment at Gate 2 with the same User confirmation |
+| 2 | 1 | Scenario `args` and `stdin` format unspecified; a divergence excuses the whole scenario, no granularity (stdout, stderr, exit) | EDITORIAL | Name a format and divergence columns |
+| 2 | 2 | The 20-file sample wording (`min(20, n)`, disjoint) reads as a violation below 40 files; the clause that resolves it is present (reported as possibly blocking by the run actor) | EDITORIAL | Say `min(20, floor(n/2))` |
+| 2 | 2 | Group level: no hint whether top-level files form a group; order of naming draft, map, manifest and rest of the rulebook stated in two places that differ | EDITORIAL | One sentence on grouping; state the order once |
+| 2 | 2 | `--out` is a directory, the text says the skill writes a file; hand edit of generated empty-marker rows is unverifiable | EDITORIAL | Name the option exactly; allow a pattern option or a logged edit |
+| 2 | 2 | Merge key drops rows when one line holds two constructs; the sweep has no feedback from audit finds; `symbol` format and target path column missing | EDITORIAL | Add category to the key; re-run the sweep with new patterns; fix the format |
+| 2 | 2, 3 | Architect cannot request judge scenarios found while reading the source; no path to the Tester | EDITORIAL | Name the request path |
+| 2 | 2 to 4 | One agent cannot be independent (reviewers, translator B, volume of rows) | EDITORIAL | Single-agent substitutes; allow a reviewed rule table plus override rows for mechanical categories |
+| 2 | 3 | Score-based file choice misses rule classes with few rows; `amended twice` has no unit; inventory rows carry no rule id, so an amendment's reach cannot be measured | EDITORIAL | Add one targeted file per rule class; define the unit; carry the rule id |
+| 2 | 3, 4 | No separation of rulebook silences from wrong rules; no template section for shared signatures across files (the only compile error came from there); batch order of scaffold files and the pilot unspecified | EDITORIAL | Add reporting list, `Shared surface` section and batching rule |
+| 2 | 4, 5 | Burndown estimate and error queue cost more than the work when the numbers are small | EDITORIAL | Allow omission below a threshold |
+| 2 | 6 | Granularity for replacing tests bound to internals unspecified; old runtime version not required to match between phases 1 and 6; an expected-divergence entry that became identical has no rule | EDITORIAL | State each |
+| 2 | 7 | A marker that points at a rulebook silence has no closing place; fixtures a file tool cannot write have no allowed path; no rule for gate 7 timing in single-agent mode | EDITORIAL | State each |
+| 2 | Gates | Phase-end handover and gate request are two or three log rows; the per-gate commit sequence is longer than a small gate's work; parallel tool calls can break one commit per step | EDITORIAL | One row for both; allow a shared commit; state ordering |
+| 2 | 0 | Phase 0 forbids tests but needs counts of tests; receipt of a static count undefined | EDITORIAL | Allow a static count and name its receipt |
+| 2 | Closure | The statistics skill is not mentioned for the Migration Contract closure | EDITORIAL | Say whether it is used |
 
 ### Checkpoints
 

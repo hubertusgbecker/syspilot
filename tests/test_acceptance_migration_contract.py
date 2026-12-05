@@ -246,6 +246,15 @@ class MigrationContractRuleFiveProofTest(unittest.TestCase):
                 self.assertIn("`not verified`", rule)
                 self.assertRegex(lowered, r"silent omission is an error")
 
+    def test_block_must_refuse_by_effect_and_second_proof_shows_lift_and_return(self):
+        for folder in (EXAMPLE, OWN):
+            with self.subTest(folder=folder.name):
+                rule = " ".join(self.rule_five(folder).split())
+                self.assertIn("only if it refuses the class by its effect", rule)
+                self.assertIn("refuses only by command name is no block", rule)
+                self.assertIn("names the bypass tried", rule)
+                self.assertIn("compiler block lifts for the build owner in phase 5 and returns after it", rule)
+
     def test_gate_3_phase_6_and_admin_rows_name_the_proof(self):
         for folder in (EXAMPLE, OWN):
             with self.subTest(folder=folder.name):
