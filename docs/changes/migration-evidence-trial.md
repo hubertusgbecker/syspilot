@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Tester<br>
+**Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -35,6 +35,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 01:15 | Project Manager | Architect | User decided: fix all 11 run-5 gaps, put the skill file formats into the Contract, then one confirmation run 6 by a fresh subagent with only `migration.md` (see Decisions And Evidence). Open: triage of run 5, including the reason the format finding came back five times, as a row in Trial findings; then Developer fixes. |
 | 2026-12-05 | 06:11 | Architect | Developer | Run 5 triaged, formats decided for the Contract, spec and VC 7 updated, recurrence row added. Open: Developer fixes all 11 gaps in both copies, then run 6. |
 | 2026-12-05 | 06:14 | Developer | Tester | All 11 run-5 findings are fixed in both copies (identical), with the file formats in phase 2 and no reuse of phase 3 output; tests and strict build pass. Open: confirmation run 6 by a fresh subagent with only `migration.md`. |
+| 2026-12-05 | 06:40 | Tester | Project Manager | Confirmation run 6 (fresh agent, only `migration.md`) reached the end, judge 28 of 28, but 4 BLOCKING and 8 editorial gaps (Trial findings, run 6). By the User's decision the Project Manager asks the User again before anything else happens. |
 
 ## Intent And Outcome
 
@@ -194,7 +195,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Scenario | Traces to | Result | Evidence |
 |---|---|---|---|
 | Evidence Manifest lists language, mode, environment and generated-artifact licences | Observable outcome 1 | passed | `.venv/bin/python -m unittest tests.test_acceptance_migration_contract`: 44 tests OK (`SYSP_VC_MIGRATION_CONTRACT_6`) |
-| Trial migration run through all phases and gates, repeated until no gap | Observable outcome 2 | run 1: 22 gaps, fixed; run 2 by a fresh agent with only `migration.md`: all phases and gates reached, parity 18 of 18, 28 gaps, fixed; run 3 by a fresh agent: all phases and gates reached, judge 14 of 14, 14 gaps, fixed; run 4 by a fresh agent: all phases and gates reached, judge 17 of 17, 15 gaps, fixed; run 5 by a fresh agent: all phases and gates reached, judge 18 of 18, 11 gaps found. Fifth run still shows gaps: the limit is reached and the User decides how to proceed | Findings table below; baseline of the work tree recorded before run 1 |
+| Trial migration run through all phases and gates, repeated until no gap | Observable outcome 2 | run 1: 22 gaps, fixed; run 2 by a fresh agent with only `migration.md`: all phases and gates reached, parity 18 of 18, 28 gaps, fixed; run 3 by a fresh agent: all phases and gates reached, judge 14 of 14, 14 gaps, fixed; run 4 by a fresh agent: all phases and gates reached, judge 17 of 17, 15 gaps, fixed; run 5 by a fresh agent: all phases and gates reached, judge 18 of 18, 11 gaps found, fixed. Fifth run showed gaps: the limit is reached and the User decides how to proceed | Findings table below; baseline of the work tree recorded before run 1 |
 | No trial file in the working tree or the history | Observable outcome 3 | pending | |
 
 ### Trial findings
@@ -293,6 +294,18 @@ Each row is a gap found by a trial run and its fix. Write findings in general te
 | 5 | Handoff | Which commit carries the header change and the Project Manager's log line at a gate | Proposed: The gate decision commit carries both |
 | 5 | Init, 2, Template | Quality `proceed` at every gate or only at closure; review wording `specification` versus `source`; Source And Licence section absent from the template | Proposed: State which; align the wording; add a pointer to the template |
 | 5 | Rules | Sequential passes for fewer than five files (low) | Proposed: Note that sequential passes on disjoint halves are acceptable |
+| 6 | 1, 4, 5 | Owner and moment of binding the judge command: phase 4 has no compiler, phase 5 may be skipped; binding is not a defect amendment | BLOCKING: Proposed: The Tester binds at the start of phase 6 or at the first successful build; binding is no amendment |
+| 6 | 2 | `edges.tsv` cannot list files without edges, yet order and manifest need every path | BLOCKING: Proposed: State where the node list comes from |
+| 6 | 4, 5 | Phase 5 is both `skipped` and `reduced to the final survey build` when phase 4 ran an in-loop referee | BLOCKING: Proposed: Choose one |
+| 6 | 7 | Expected-divergence entries are approved by the User at a phase gate, but no gate follows phase 7 | BLOCKING: Proposed: Approve at User validation, or add a gate |
+| 6 | Init, 7 | Handoff after phase 7 goes to the Technical Writer, not the Project Manager for a gate | EDITORIAL: Proposed: Say so |
+| 6 | 2 | Column of a scaffold manifest row | EDITORIAL: Proposed: Name the column |
+| 6 | 2 | Several constructs on one line; false sweep hits | EDITORIAL: Proposed: Allow several rows per line; tighten the sweep |
+| 6 | 2 | Implicit package initialisation edge | EDITORIAL: Proposed: One sentence in the edge guidance |
+| 6 | 3 | Report location twice; amendments between handover and gate | EDITORIAL: Proposed: Name one path; allow the Architect to commit amendments |
+| 6 | Gate 4 | Referee already stated in the draft: edit and log entry needed? | EDITORIAL: Proposed: A confirmed draft value needs neither |
+| 6 | Facts | Licence of hand-written artifacts; who enters the batch size | EDITORIAL: Proposed: Add `own work` rule; the Architect enters it |
+| 6 | 7 | Obsolete class: can a scenario show it | EDITORIAL: Proposed: Say so |
 | 1 to 5 | 2 | The skill file formats were reported in every run, and run 5 required them in the Contract | Cause: in runs 1 to 3 I settled the finding as a prerequisite with the formats left in the skill, to keep one definition. That judged by drift risk and ignored that the trial reader has only the Contract, and the later fix text named the skill but not the formats. Fix: formats in the Contract (see Decisions And Evidence); VC 7 checks that Contract and skill agree. |
 
 ## Quality Review
