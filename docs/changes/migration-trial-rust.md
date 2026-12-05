@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Architect<br>
+**Current responsibility:** Tester<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -28,6 +28,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 13:19 | Architect | Tester | Both spec files named in Affected Artifacts; the path check can close. Open: Tester closes the no-trial-file row, then Quality. |
 | 2026-12-05 | 14:30 | Tester | Quality | Path check re-run after the Architect named both requirement files: it passes. Acceptance row complete; run 2 had no blocking gap, no run 3. Open: Quality review. |
 | 2026-12-05 | 15:00 | Quality | Architect | Review of d3221af done: four open issues (Open Quality Issues). Open: Architect decides issue 3; then Tester (1), Developer (2), Technical Writer (2), Admin (4) each fix their own item; then Quality. |
+| 2026-12-05 | 13:20 | Architect | Tester | Quality issue 3 fixed: requirement and VC 8 now state the by-effect block with a named bypass and the compiler lift and return. Open: issues 1, 2 and 4 with their owners, then Quality. |
 
 ## Intent And Outcome
 
