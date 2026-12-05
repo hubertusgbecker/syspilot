@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Tester<br>
+**Current responsibility:** Architect<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -21,11 +21,12 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 18:48 | Architect | Project Manager | Decisions recorded, specification written (new `SYSP_REQ_MIGRATION_CHECK`, `status` and `mark` in the map requirement, duties, profile, I1 as a development requirement), Observable Outcome completed for the User's approval. I1 does not go into `migration.md`, as the User allowed; reason in the OPEN 6 row. |
 | 2026-12-05 | 18:52 | Project Manager | Developer | Spec and Observable Outcome approved by the User (re-approval after the intent change). Corrections made: I1 location is recorded as the Architect's decision with his reason, not as a User statement; the rule 5 proof-row sentence is written out. Open for you: implement `check`, `status` and `mark`, the new skill, both copies of `migration.md` and the tests as specified; then Tester. |
 | 2026-12-05 | 19:10 | Developer | Tester | Implemented: skill `syspilot.migration-check` (`check`), `status` and `mark` in `syspilot.migration-map`, both copies of `migration.md` (identical), tests. Open: Tester rows. Evidence in Implementation And Unit Verification. |
+| 2026-12-05 | 22:54 | Project Manager | Architect | Review of PR #8 triaged with the User; intent widened and approved again (request mode `check --request-gate N`, probe counting rule, I1 runs outside the limit of five, at most two). Open for you: specify the request mode and the probe counting rule (Gate 6 rows by time, waiver bound to its gate, redesign without Gate 3, no build step) and put the rule to the User before it is built; the I1 limit text; the open Impact query; review points 3 to 6 and 8 as they touch the specification. Then Developer and Tester reassess their rows. |
 
 ## Intent And Outcome
 
-**Status:** draft<br>
-**Approval evidence:** pending re-approval of the widened text (review of PR #8 at 30ba123, decisions of the User in chat on 2026-12-05, see Extension below). Earlier: the User approved the completed Observable Outcome in chat on 2026-12-05, with two corrections recorded in Decisions And Evidence and in this text. Earlier: the User stated the request in chat on 2026-12-05: two check tools for the Migration Contract, plus four improvements the User asked to bring into this Change, named I1 to I4 below: a confirmation run after large fix waves, a way to check the rule 5 blocks, a run with the real actor chain, a small-migration profile.
+**Status:** approved<br>
+**Approval evidence:** The User approved the widened text in chat on 2026-12-05 (review of PR #8 at 30ba123, decisions of the User in chat on 2026-12-05, see Extension below). Earlier: the User approved the completed Observable Outcome in chat on 2026-12-05, with two corrections recorded in Decisions And Evidence and in this text. Earlier: the User stated the request in chat on 2026-12-05: two check tools for the Migration Contract, plus four improvements the User asked to bring into this Change, named I1 to I4 below: a confirmation run after large fix waves, a way to check the rule 5 blocks, a run with the real actor chain, a small-migration profile.
 
 ### Goal
 
@@ -81,7 +82,7 @@ Not in scope: anything the User did not ask for in this Change, for example a di
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
-| Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | draft |
+| Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate; released by the User in chat on 2026-12-05 | approved |
 | Version control | yes | Project Manager | Branch `feature/migration-checks` from `origin/development`; squash-integrated into `development` at closure | active |
 | Infrastructure impact | yes | Admin | Workflow, CI and packaging artifacts that run or package the skills are confirmed by their owner or `not applicable` with a reason; the workspace outside the repository for the confirmation run and the actor-chain run is arranged | pending |
