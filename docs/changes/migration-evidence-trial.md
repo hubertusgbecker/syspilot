@@ -1,6 +1,6 @@
 # Change Contract: migration-evidence-trial
 
-**Status:** approved<br>
+**Status:** closed<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
@@ -86,15 +86,15 @@ The User wants to migrate real code with Syspilot. A Contract that was only read
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate. Given by the User in chat on 2026-12-04, after PR #4 merged and the branch was rebased onto `origin/development` as one commit | approved |
-| Version control | yes | Project Manager | Branch `feature/migration-evidence-trial`, one commit on `origin/development` (b4a9d16); squash-integrated into `development` at closure | active |
+| Version control | yes | Project Manager | Branch `feature/migration-evidence-trial`, one commit on `origin/development` (b4a9d16); squash-integrated into `development` at closure | merged |
 | Infrastructure impact | not applicable: no workflow, CI or packaging artifact changes | Admin | none | not applicable |
 | Product specification and architecture decisions | yes | Architect | Evidence fields and trial fixes are consistent with `SYSP_REQ_MIGRATION_CONTRACT`; Affected Artifacts dispositioned | complete |
 | User-facing documentation | yes | Technical Writer | Documentation that names the manifest fields is current; strict build passes | complete |
 | Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with the new fields and each trial fix; commands and results recorded | complete |
 | Acceptance test design and results | yes | Tester | Acceptance tests cover the new fields; the trial runs outside the repository through all phases, repeated until a run shows no gap, at most five runs plus one confirmation run decided by the User after run 5; findings and fixes recorded here, no trial material in the repository; run 7 added by the User decision after run 6 | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results, and the final trial run; judgment `proceed`; no open quality issue | complete |
-| User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition and integration state recorded | pending |
+| User validation and approval | yes | User | Observable outcome accepted or changes requested | accepted |
+| Closure decision | yes | Project Manager | Final outcome, validation disposition and integration state recorded | complete |
 
 ## Architecture And Specification
 
@@ -375,24 +375,24 @@ Quality communicates its `proceed` judgment and supporting evidence directly to 
 ## User Validation And Approval
 
 **Recorded by:** Project Manager<br>
-**Status:** pending
+**Status:** accepted
 
 Quality's `proceed` judgment verifies that the change is ready for validation; it does not validate user value. The Project Manager presents the observable outcome after receiving Quality's direct judgment and evidence. The User communicates the validation decision directly to the Project Manager, who records it. If the User requests changes, the Project Manager transfers responsibility to an included artifact owner that can produce the required outcome.
 
-**Decision and evidence:** pending
+**Decision and evidence:** The User accepted the outcome in chat on 2026-12-05 after Quality's `proceed` (50bacc9) and my own checks (copies identical, 52 tests pass, five changed paths, no trial file). The User knows and keeps the open limit: no further run confirmed the fixes of run 7. The User noted that this Contract has no expected divergence to approve.
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`.
-- [ ] The feature branch is squash-integrated into `development`.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`.
+- [x] The feature branch is squash-integrated into `development`.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-05. The Evidence Manifest has language, mode, environment and generated-artifact licences; the Migration Contract went through seven trial runs and all gaps of run 7 are fixed, proven by two tests and Quality's review. Open limit: no run confirmed the run-7 fixes. Squash-integrated into `development` through PR #5.
