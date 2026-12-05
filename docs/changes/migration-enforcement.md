@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** Architect<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -17,6 +17,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 |--|--|--|--|--|
 | 2026-12-05 | 10:20 | Project Manager | Architect | Contract release approved by the User; operation mode user-guided. Open: propose the reach (text only or text plus code) with reasons, and give a recommendation for each of the four open points; the User decides afterwards and nothing is decided in advance. |
 | 2026-12-05 | 10:04 | Architect | Project Manager | Reach proposed with reasons and one proposal for each of the four points, in Decisions And Evidence. Open: the User decides; then Architect completes Observable Outcome and the spec. |
+| 2026-12-05 | 10:30 | Project Manager | Architect | User accepted all four proposals with three additions (see Decisions And Evidence). Open: complete Observable Outcome, set the artifact rows (reach is Contract text only), then hand over. |
 
 ## Intent And Outcome
 
@@ -92,6 +93,7 @@ Impact query: pending, built by the Architect from `SYSP_REQ_MIGRATION_CONTRACT`
 | Decision or check | Evidence |
 |---|---|
 | Reach, operations, timing and waiver (open decisions 1 to 4) | Open until the User decides. Proposal below, one row per point. |
+| User decision (chat, 2026-12-05) | All four proposals accepted, with additions. (1) Contract text only; a probe command instead of a script; the probe runs only in a disposable copy or with a command that has no effect, so a missing block changes nothing. Quality reads the probe row against, so the Admin does not judge its own result alone. The Tester adds one acceptance check: `migration.md` requires the proof before Gate 3 and before the first phase 6 fix loop, and both copies stay identical. (2) The three classes are the floor; the adopter may add and records it in the Admin row. (3) Two proofs, before the Gate 3 request and before the first phase 6 fix loop; the Contract states that each proof holds only at the time of the probe. (4) A waiver is explicit only: Deviation Log entry with a reason, confirmed by the User at the gate, manifest result `not verified`, never `passed`; silent omission counts as an error. The Architect completes Observable Outcome accordingly and hands over. |
 | Proposal 1, reach: Contract text only | A check script can only find the blocks of a known tool, which breaks the tool-neutral constraint. A neutral proof is a probe: the Admin tries one command of each blocked class and records that it is refused. That needs no code, and the existing acceptance tests already check Contract text. |
 | Proposal 2, operations: the classes rule 5 already names (compiler, long test runs, mutating version control) are the floor; the adopter may add to the list and records it | The classes are neutral to tool; the kit's list is the same classes under tool names. The adopter's list lives in the Admin row. |
 | Proposal 3, timing: blocks apply in phases 3 and 4 and in the phase 6 fix loops. The Admin proves them before the Gate 3 request and again before the first phase 6 fix loop, because phase 5 lifts the compiler block | The proof must precede the first use; the second proof is needed because the blocks change between phases. The proof is an Evidence Manifest row; the gate evidence names it; the gate stays the User's row. |
