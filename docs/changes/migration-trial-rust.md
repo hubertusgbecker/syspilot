@@ -1,0 +1,209 @@
+# Change Contract: migration-trial-rust
+
+**Status:** proposed<br>
+**Process owner:** Project Manager<br>
+**Current responsibility:** Project Manager<br>
+**Current blocker:** Contract release by the User<br>
+**Created:** 2026-12-05<br>
+- **Operation Mode**: user-guided
+
+## Handover log
+
+Owned by: Project Manager
+
+The handing-over actor appends one line as the last act before handing over, in the same commit that changes `Current responsibility`, taking `Date` as `YYYY-MM-DD` and `Time` as `HH:MM` in 24-hour local time from the system clock at that moment. The note states what the owner did and the facts that change the next owner's situation; evidence stays in the owner's section and remaining work in the open rows. The handover goes to the next actor that follows from the logical flow of the Change. The log explains transitions; the header stays authoritative.
+
+| Date | Time | From | To | Note |
+|--|--|--|--|--|
+
+## Intent And Outcome
+
+**Status:** approved<br>
+**Approval evidence:** The User stated the request in chat on 2026-12-05: a second, larger and more realistic trial of the Migration Contract, with the constraints, the run limit and the checkpoints listed below.
+
+### Goal
+
+The Migration Contract is tested a second time by a larger migration, from Python to Rust, of about 40 files. The first trial (three files, a different language pair) did not reach three parts of the Contract: the sample of 20 files for the reviewers, the gap inventory for ownership and lifetimes, and package cycles. This trial loads the Contract at exactly those places, and every error or weakness it shows in the procedure is fixed in the Contract.
+
+### Value
+
+The User wants to migrate real code with Syspilot. A real codebase has a class hierarchy, exceptions, cycles between packages and its own test suite. A Contract that passed a three-file trial can still fail there, and the failures are found cheaper in a trial than in a real migration.
+
+### Scope
+
+The trial subject is a command-line program written in Python, about 40 files: a template engine with a class hierarchy, exceptions, package cycles and its own test suite. It is called from outside as a command-line program, so the judge works through stdin, stdout and exit code. A separate actor in a fresh context, who does not know the Contract, writes the source.
+
+Checkpoints the trial must load, named by the User:
+
+- the 20-file sample of the reviewers (half random, half targeted);
+- group cycles;
+- the gap inventory with ownership and lifetimes;
+- the probe of the rule 5 blocks before Gate 3 and before phase 6;
+- phase 5 with a real compiler;
+- an inherited test suite at the end of phase 6.
+
+Rules, as in the first trial:
+
+- The trial, its code, its folder and its logs live outside the repository, are never committed, and are never named in any repository file or commit message.
+- The Contract records only the findings, in general terms: what was unclear or missing and the fix. Both copies of `migration.md` (`docs/Example Contracts/` and `docs/Syspilot Development Contracts/`) stay identical.
+- Every run is made by an actor in a fresh context that receives only `migration.md`, without the repository and without Change documents.
+- At most five runs. If run 5 still shows a blocking gap, work stops and the Project Manager asks the User.
+- A finding is blocking when it blocks a phase or contradicts the Contract. Purely editorial findings are noted and not retested.
+
+Not in scope: enforcement technique, a kit pin, model or provider configuration.
+
+Prerequisite: Rust is not installed on the User's machine. The Admin settles who installs it and records that in this Contract.
+
+### Observable Outcome
+
+- The Findings table lists every gap found by the runs with its fix, and a final run shows no blocking gap, or the limit of five runs was reached and the User decided how to proceed.
+- All six checkpoints were loaded by at least one run, and the Contract records for each whether the run showed a gap.
+- Both copies of `migration.md` are identical, and the tests pass.
+- The check for "no trial file" passes: before the first run the Tester records a baseline of the work tree; before closure the work tree and the branch history differ from it only by the files named in Affected Artifacts and this Contract.
+
+## Artifacts, Ownership And Process Gates
+
+**Applicability:** Each artifact owner decides and updates its own row.<br>
+**Scope change:** When the approved intent widens after a row reached a terminal status, `Intent and outcome` returns to `draft` until it is approved again, and each owner whose terminal row the wider intent may affect reassesses it: the owner sets the row back to `pending` or records in the row why its evidence still holds.<br>
+**Ownership:** The `Owner` column of this table is the only statement of artifact and gate ownership in the Contract; section headings name no artifact owner.<br>
+**Status:** pending
+
+| Artifact or gate | Included | Owner | Completion evidence | Status |
+|---|---|---|---|---|
+| Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
+| Contract release | yes | User | User authorization to start the Change; no other actor may set this gate | pending |
+| Version control | yes | Project Manager | Branch `feature/migration-trial-rust` from `origin/development`; squash-integrated into `development` at closure | active |
+| Infrastructure impact | yes | Admin | Who installs Rust, on which machine and at which version, is settled and recorded; the trial workspace outside the repository and the access of the fresh-context actors are arranged; other workflow, CI and packaging artifacts are confirmed by their owner or `not applicable` with a reason | pending |
+| Product specification and architecture decisions | yes | Architect | Trial design (source features, checkpoints, how a fresh-context actor writes the source and how runs are triaged) and impact on the Contract text recorded; Affected Artifacts dispositioned | pending |
+| User-facing documentation | to be decided | Technical Writer | Documentation that names the Contract's procedures is current if a fix changes it; strict build passes | pending |
+| Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with each fix; commands and results recorded | pending |
+| Acceptance test design and results | yes | Tester | Runs by fresh-context actors with only `migration.md`, each with its gaps and the checkpoints it loaded, recorded here in general terms; baseline and final check for "no trial file" recorded; acceptance tests updated where a fix changes checked text | pending |
+| Quality review | yes | Quality | Quality reviewed the recorded commands and results and the final run; judgment `proceed`; no open quality issue | pending |
+| User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
+| Closure decision | yes | Project Manager | Final outcome, validation disposition and integration state recorded | pending |
+
+## Architecture And Specification
+
+**Status:** pending
+
+### Affected Artifacts
+
+Impact query: pending, built by the Architect from `SYSP_REQ_MIGRATION_CONTRACT`; both directions; depth 2.
+
+| Artifact | Change | Rationale |
+|---|---|---|
+| `docs/Example Contracts/migration.md` and `docs/Syspilot Development Contracts/migration.md` | modified | Fixes the runs require |
+| `tests/test_acceptance_migration_contract.py` | modified where a fix changes checked text | Keeps the checks current |
+
+### Decisions And Evidence
+
+| Decision or check | Evidence |
+|---|---|
+| Trial material stays outside the repository and is not named in it | User request of 2026-12-05 |
+| Check for "no trial file in tree and history" | Before the first run the Tester records `git status --short --ignored` as a baseline. Before closure: the same command shows no new path against the baseline, and `git diff --name-only development...HEAD` lists only paths named in Affected Artifacts or this Contract. The trial runs in a folder outside the work tree. |
+| Limit of runs | At most five. After run 5 with a blocking gap, the Project Manager asks the User. |
+| Open, for the Admin: who installs Rust | Not decided. The Admin proposes; the User decides because it changes the User's machine. |
+
+## Infrastructure Impact
+
+**Status:** pending
+
+| Infrastructure artifact | Impact | Required action and evidence |
+|---|---|---|
+
+## User-Facing Documentation
+
+**Status:** pending
+
+### Documentation Plan And Ownership
+
+| Documentation surface | `doc` Need | Requirements included | Status |
+|---|---|---|---|
+
+### Consultations And Factual Reviews
+
+| Documentation surface | Consulted artifact owner | Review question | Evidence and disposition |
+|---|---|---|---|
+
+### Changed Documentation And Verification
+
+| Artifact | Change | Verification evidence |
+|---|---|---|
+
+## Implementation And Unit Verification
+
+**Status:** pending
+
+### Decisions And Evidence
+
+| Decision | Chosen approach | Relevant alternatives | Rationale and evidence |
+|---|---|---|---|
+
+### Changed Artifacts And Verification
+
+| Artifact | Change | Verification evidence |
+|---|---|---|
+
+## Acceptance Testing
+
+**Status:** pending
+
+| Scenario | Traces to | Result | Evidence |
+|---|---|---|---|
+| Runs through all phases and gates, at most five | Observable outcome 1 | pending | |
+| The six checkpoints are loaded | Observable outcome 2 | pending | |
+| Both copies identical, tests pass | Observable outcome 3 | pending | |
+| No trial file in the work tree or the history | Observable outcome 4 | pending | |
+
+### Trial findings
+
+Each row is a gap found by a run and its fix. Write findings in general terms only.
+
+| Run | Phase | Gap found in the Contract | Blocking | Fix |
+|---|---|---|---|---|
+
+## Quality Review
+
+**Status:** pending
+
+**Current judgment:** pending
+
+### Applied Review Methods
+
+| Method | Selected scope | Evidence | Findings | Limits |
+|---|---|---|---|---|
+
+Verification is fully automated. Quality reviews the commands and results that the Developer and the Tester recorded, and executes a check itself only when a recorded result cannot support its judgment, recording the reason in the table above. A Markdown process artifact whose content has no automated check is verified by Quality's review, and the table above records that review and its limits.
+
+Quality communicates its `proceed` judgment and supporting evidence directly to the Project Manager before the Project Manager presents the verified outcome for validation. Another actor's forwarded claim does not establish Quality's decision.
+
+### Open Quality Issues
+
+| Artifact | Current issue | Required outcome |
+|---|---|---|
+| none yet | | |
+
+## User Validation And Approval
+
+**Recorded by:** Project Manager<br>
+**Status:** pending
+
+Quality's `proceed` judgment verifies that the change is ready for validation; it does not validate user value. The Project Manager presents the observable outcome after receiving Quality's direct judgment and evidence. The User communicates the validation decision directly to the Project Manager, who records it. If the User requests changes, the Project Manager transfers responsibility to an included artifact owner that can produce the required outcome.
+
+**Decision and evidence:** pending
+
+## Closure
+
+**Status:** pending
+
+- [ ] Every included artifact or gate has terminal status and completion evidence.
+- [ ] Intent and outcome are `approved`.
+- [ ] Quality has recorded a `proceed` judgment.
+- [ ] Open Quality Issues contains `None`.
+- [ ] User validation is `accepted`.
+- [ ] The feature branch is squash-integrated into `development`.
+- [ ] Current blocker is `none`.
+- [ ] The observable outcome is demonstrated.
+- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+
+**Final outcome:** pending
