@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Architect<br>
+**Current responsibility:** Tester<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -25,6 +25,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 13:15 | Architect | Developer | Run 2 triaged: no blocking gap, all 19 rows accepted; eight settlements in Decisions And Evidence. Open: Developer fixes both copies in one pass; then Tester decides whether run 3 is needed with the Project Manager. |
 | 2026-12-05 | 13:40 | Developer | Tester | All 19 rows of run 2 are fixed in both copies (identical), with the eight settlements; tests and strict build pass. Open: Tester decides with the Project Manager whether run 3 is needed; my row stays `active`. |
 | 2026-12-05 | 14:00 | Tester | Architect | Run 2 had no blocking gap, so the first outcome is met and no run 3 is needed by the Contract rule. Copies identical, tests pass, new test for the statistics checklist item. One path in the branch diff is not named in Affected Artifacts: `req_contract_statistics.rst`. Open: name it there; then Quality. |
+| 2026-12-05 | 13:19 | Architect | Tester | Both spec files named in Affected Artifacts; the path check can close. Open: Tester closes the no-trial-file row, then Quality. |
 
 ## Intent And Outcome
 
@@ -104,6 +105,8 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 |---|---|---|
 | `docs/Example Contracts/migration.md` and `docs/Syspilot Development Contracts/migration.md` | modified | Fixes the runs require |
 | `tests/test_acceptance_migration_contract.py` | modified where a fix changes checked text | Keeps the checks current |
+| `docs/syspilot/requirements/req_migration_contract.rst` | modified | Rule 5 refinement (build owner, batch-end commit, failed probe) in `SYSP_REQ_MIGRATION_CONTRACT` |
+| `docs/syspilot/requirements/req_contract_statistics.rst` | modified | `SYSP_VC_CONTRACT_STATISTICS_CLOSURE_1` names the Migration example, because its closure has the statistics checkout item |
 
 ### Decisions And Evidence
 
