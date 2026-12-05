@@ -1,9 +1,9 @@
 # Change Contract: migration-trial-rust
 
-**Status:** proposed<br>
+**Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Project Manager<br>
-**Current blocker:** Contract release by the User<br>
+**Current responsibility:** Architect<br>
+**Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
 
@@ -15,6 +15,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 
 | Date | Time | From | To | Note |
 |--|--|--|--|--|
+| 2026-12-05 | 10:41 | Project Manager | Architect | Contract released by the User; the User installs Rust himself before the first run. Branch is on origin/development. |
 
 ## Intent And Outcome
 
@@ -71,7 +72,7 @@ Prerequisite: Rust is not installed on the User's machine. The Admin settles who
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
-| Contract release | yes | User | User authorization to start the Change; no other actor may set this gate | pending |
+| Contract release | yes | User | User authorization to start the Change; no other actor may set this gate; released by the User in chat on 2026-12-05 | approved |
 | Version control | yes | Project Manager | Branch `feature/migration-trial-rust` from `origin/development`; squash-integrated into `development` at closure | active |
 | Infrastructure impact | yes | Admin | Who installs Rust, on which machine and at which version, is settled and recorded; the trial workspace outside the repository and the access of the fresh-context actors are arranged; other workflow, CI and packaging artifacts are confirmed by their owner or `not applicable` with a reason | pending |
 | Product specification and architecture decisions | yes | Architect | Trial design (source features, checkpoints, how a fresh-context actor writes the source and how runs are triaged) and impact on the Contract text recorded; Affected Artifacts dispositioned | pending |
@@ -102,7 +103,7 @@ Impact query: pending, built by the Architect from `SYSP_REQ_MIGRATION_CONTRACT`
 | Trial material stays outside the repository and is not named in it | User request of 2026-12-05 |
 | Check for "no trial file in tree and history" | Before the first run the Tester records `git status --short --ignored` as a baseline. Before closure: the same command shows no new path against the baseline, and `git diff --name-only development...HEAD` lists only paths named in Affected Artifacts or this Contract. The trial runs in a folder outside the work tree. |
 | Limit of runs | At most five. After run 5 with a blocking gap, the Project Manager asks the User. |
-| Open, for the Admin: who installs Rust | Not decided. The Admin proposes; the User decides because it changes the User's machine. |
+| Open, for the Admin: who installs Rust | Decided by the User on 2026-12-05: the User installs Rust before the first run (`brew install rust`). The Admin records that this is settled. |
 
 ## Infrastructure Impact
 
