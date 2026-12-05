@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Tester<br>
+**Current responsibility:** Architect<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -24,6 +24,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 13:00 | Tester | Architect | Run 2 (fresh actor, fixed Contract) reached all phases and gates, judge 189 of 191 plus 2 expected divergences; no BLOCKING gap, 39 editorial gaps in 19 rows (Trial findings). Open: triage; editorial rows are fixed in one pass and not retested. Rule 5 name-only block and the sample wording are the near-blocking cases. |
 | 2026-12-05 | 13:15 | Architect | Developer | Run 2 triaged: no blocking gap, all 19 rows accepted; eight settlements in Decisions And Evidence. Open: Developer fixes both copies in one pass; then Tester decides whether run 3 is needed with the Project Manager. |
 | 2026-12-05 | 13:40 | Developer | Tester | All 19 rows of run 2 are fixed in both copies (identical), with the eight settlements; tests and strict build pass. Open: Tester decides with the Project Manager whether run 3 is needed; my row stays `active`. |
+| 2026-12-05 | 14:00 | Tester | Architect | Run 2 had no blocking gap, so the first outcome is met and no run 3 is needed by the Contract rule. Copies identical, tests pass, new test for the statistics checklist item. One path in the branch diff is not named in Affected Artifacts: `req_contract_statistics.rst`. Open: name it there; then Quality. |
 
 ## Intent And Outcome
 
@@ -185,16 +186,16 @@ Checked against the infrastructure itself. The trial changes only the text of th
 
 ## Acceptance Testing
 
-**Status:** in progress
+**Status:** complete
 
 Baseline: `git status --short --ignored` recorded on 2026-12-05 before the first run (16 lines, saved outside the work tree). Source: written by a separate fresh-context actor from the feature list only; 45 files, all five required feature groups present (class hierarchy, chained exceptions with exit codes, package cycle without file cycle plus one file cycle, shared state with parent references, callbacks and iterators, own test suite with command-line tests), 80 tests green. The Tester checked the cycle claims against the imports. Run actors receive `migration.md` plus the three read-only prerequisite copies (User decision).
 
 | Scenario | Traces to | Result | Evidence |
 |---|---|---|---|
-| Runs through all phases and gates, at most five | Observable outcome 1 | in progress | run 1: 8 blocking gaps, fixed; run 2: no blocking gap, 19 editorial finding rows; see Trial findings |
+| Runs through all phases and gates, at most five | Observable outcome 1 | passed | run 1: 8 blocking gaps, fixed; run 2 (last): no blocking gap, 19 editorial finding rows, fixed in one pass and not retested by the Contract rule; no run 3 needed; see Trial findings |
 | The six checkpoints are loaded | Observable outcome 2 | passed | table Checkpoints: all six loaded by run 1 and run 2, each showed a gap |
-| Both copies identical, tests pass | Observable outcome 3 | pending | |
-| No trial file in the work tree or the history | Observable outcome 4 | pending | |
+| Both copies identical, tests pass | Observable outcome 3 | passed | `cmp` of both copies: identical at 02ba24c; `.venv/bin/python -m unittest tests.test_acceptance_migration_contract tests.test_migration_map tests.test_acceptance_setup_examples`: 84 tests OK before my new test, 85 after; full suite shows only the 12 known failures |
+| No trial file in the work tree or the history | Observable outcome 4 | open | `git status --short --ignored` against the baseline: no new path; no trial path in any commit. `git diff --name-only development...HEAD` lists one path not named in Affected Artifacts: `req_contract_statistics.rst` (changed in the run 2 triage, for the statistics checklist item of this Contract); the Architect names it there, then the check passes |
 
 ### Trial findings
 

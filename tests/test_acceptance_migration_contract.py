@@ -270,6 +270,17 @@ class MigrationContractRuleFiveProofTest(unittest.TestCase):
                     self.assertNotIn(tool, rule.lower())
 
 
+class MigrationContractStatisticsItemTest(unittest.TestCase):
+    """SYSP_REQ_CONTRACT_STATISTICS_CLOSURE: the Migration Contract closes with the statistics checklist item."""
+
+    def test_closure_checklist_names_the_statistics_skill_in_both_copies(self):
+        for folder in (EXAMPLE, OWN):
+            with self.subTest(folder=folder.name):
+                text = canonical_template(read(folder / "migration.md"))
+                self.assertRegex(text, r"- \[ \] .*`syspilot\.contract-statistics` skill")
+                self.assertNotRegex(text, r"\|[^|\n]*statistics[^|\n]*\|")
+
+
 class MigrationContractProceduresTest(unittest.TestCase):
     """Phase Procedures, from the User's second validation: one procedure per phase row."""
 
