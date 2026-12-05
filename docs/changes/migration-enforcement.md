@@ -1,6 +1,6 @@
 # Change Contract: migration-enforcement
 
-**Status:** approved<br>
+**Status:** closed<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
@@ -83,15 +83,15 @@ The rows marked `to be decided` depend on the reach the User chooses (open decis
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate. Given by the User in chat on 2026-12-05 | approved |
-| Version control | yes | Project Manager | Branch `feature/migration-enforcement`; squash-integrated into `development` at closure | active |
+| Version control | yes | Project Manager | Branch `feature/migration-enforcement`; squash-integrated into `development` at closure | merged |
 | Infrastructure impact | yes | Admin | Workflow, CI and packaging artifacts are confirmed by their owner, or `not applicable` with a reason | not applicable |
 | Product specification and architecture decisions | yes | Architect | Reach proposed with reasons and decided with the User; the four open decisions settled and recorded; Affected Artifacts dispositioned | complete |
 | User-facing documentation | not applicable: no guide or `doc` Need names rule 5 or its enforcement | Technical Writer | Documentation that names rule 5 or its enforcement is current; strict build passes | not applicable |
 | Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with the settled text; code and unit tests only if the reach includes code; commands and results recorded | complete |
 | Acceptance test design and results | yes | Tester | Acceptance test checks `SYSP_VC_MIGRATION_CONTRACT_8`: both copies require the proof before Gate 3 and before the first phase 6 fix loop, and are identical; no trial material in the repository | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment `proceed`; no open quality issue | complete |
-| User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition and integration state recorded | pending |
+| User validation and approval | yes | User | Observable outcome accepted or changes requested | accepted |
+| Closure decision | yes | Project Manager | Final outcome, validation disposition and integration state recorded | complete |
 
 ## Architecture And Specification
 
@@ -205,24 +205,24 @@ Quality communicates its `proceed` judgment and supporting evidence directly to 
 ## User Validation And Approval
 
 **Recorded by:** Project Manager<br>
-**Status:** pending
+**Status:** accepted
 
 Quality's `proceed` judgment verifies that the change is ready for validation; it does not validate user value. The Project Manager presents the observable outcome after receiving Quality's direct judgment and evidence. The User communicates the validation decision directly to the Project Manager, who records it. If the User requests changes, the Project Manager transfers responsibility to an included artifact owner that can produce the required outcome.
 
-**Decision and evidence:** pending
+**Decision and evidence:** The User accepted the outcome in chat on 2026-12-05 after Quality's `proceed` (0b5d666) and my own checks (copies identical, 55 tests pass, five changed paths, no tool named). The User knows and keeps the open limit: no trial run covered this change, only tests and Quality's review. The Gate 6 note in the specification text stays out of this Change.
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`.
-- [ ] The feature branch is squash-integrated into `development`.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`.
+- [x] The feature branch is squash-integrated into `development`.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-05. `migration.md` requires two proofs of the standing rule 5 blocks (before Gate 3 and before the first phase 6 fix loop), by a safe probe of the Admin read by Quality, with a stated validity limit and an explicit waiver path. Open limit: no trial run covered it. Squash-integrated into `development` through PR #6.
