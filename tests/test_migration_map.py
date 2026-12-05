@@ -108,5 +108,50 @@ class MigrationMapTests(unittest.TestCase):
         self.assert_fails_without_output(result, out, "cannot read")
 
 
+    def manifest(self, *rows):
+        return self.write("manifest.tsv", "source\ttarget\n" + "".join(f"{s}\t{t}\n" for s, t in rows))
+
+    def test_status_counts_files_on_disk_and_lists_missing_in_order(self):
+        manifest = self.manifest(("a.py", "a.go"), ("b.py", "b.go"), ("c.py", "none"), ("scaffold", "go.mod"))
+        (self.root / "a.go").write_text("x")
+        result = self.run_cli("status", "--manifest", str(manifest), "--root", str(self.root))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "done 2\nmissing 2\nmissing\tb.go\nmissing\tgo.mod\n")
+
+    def test_status_fails_on_missing_manifest(self):
+        result = self.run_cli("status", "--manifest", str(self.root / "none.tsv"), "--root", str(self.root))
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("cannot read", result.stderr)
+
+    def test_mark_sets_none_and_appends_rows_keeping_the_rest(self):
+        manifest = self.manifest(("a.py", "a.go"), ("b.py", "b.go"))
+        result = self.run_cli("mark", "--manifest", str(manifest), "--none", "a.py", "--scaffold", "go.mod", "--support", "io.go")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            manifest.read_text(),
+            "source\ttarget\na.py\tnone\nb.py\tb.go\nscaffold\tgo.mod\nsupport\tio.go\n",
+        )
+
+    def test_mark_errors_leave_the_manifest_unchanged(self):
+        manifest = self.manifest(("a.py", "a.go"), ("scaffold", "go.mod"))
+        before = manifest.read_text()
+        cases = [
+            ("--none", "x.py"),
+            ("--none", "scaffold"),
+            ("--scaffold", "go.mod"),
+            ("--scaffold", "new.go", "--support", " "),
+            ("--none", "a.py", "--support", "io.go", "io.go"),
+        ]
+        for case in cases:
+            with self.subTest(case=case):
+                result = self.run_cli("mark", "--manifest", str(manifest), *case)
+                self.assertEqual(result.returncode, 1)
+                self.assertTrue(result.stderr)
+                self.assertEqual(manifest.read_text(), before)
+        result = self.run_cli("mark", "--manifest", str(manifest))
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(manifest.read_text(), before)
+
+
 if __name__ == "__main__":
     unittest.main()

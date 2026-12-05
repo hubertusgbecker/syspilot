@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Migration order and work manifest from an edge list (standard library only)."""
+"""Migration order, work manifest and status from an edge list (standard library only)."""
 
 import argparse
 import heapq
 import sys
 from pathlib import Path
+
+
+SPECIAL_SOURCES = ("scaffold", "support")
 
 
 class InputError(Exception):
@@ -195,6 +198,54 @@ def run_manifest(args):
     print(f"wrote {out}: {len(rows)} units")
 
 
+def read_manifest(path):
+    lines = read_lines(path, "manifest")
+    if not lines or lines[0].split("\t") != ["source", "target"]:
+        raise InputError(f"manifest {path}: missing header source<TAB>target")
+    rows = []
+    for number, line in enumerate(lines[1:], 2):
+        if not line.strip():
+            continue
+        columns = line.split("\t")
+        if len(columns) != 2 or not columns[0] or not columns[1]:
+            raise InputError(f"manifest {path}, line {number}: expected two tab-separated columns")
+        rows.append(columns)
+    return rows
+
+
+def run_status(args):
+    rows = read_manifest(args.manifest)
+    root = Path(args.root)
+    missing = [target for _, target in rows if target != "none" and not (root / target).is_file()]
+    print(f"done {len(rows) - len(missing)}")
+    print(f"missing {len(missing)}")
+    for target in missing:
+        print(f"missing\t{target}")
+
+
+def run_mark(args):
+    if not (args.none or args.scaffold or args.support):
+        raise InputError("mark needs at least one of --none, --scaffold, --support")
+    rows = read_manifest(args.manifest)
+    units = {source: row for row in rows for source in [row[0]] if source not in SPECIAL_SOURCES}
+    for source in args.none:
+        if source not in units:
+            raise InputError(f"--none: {source!r} is not a unit row of the manifest")
+    appended = [("scaffold", t) for t in args.scaffold] + [("support", t) for t in args.support]
+    existing = {tuple(row) for row in rows}
+    for row in appended:
+        if not row[1].strip():
+            raise InputError(f"--{row[0]}: empty path")
+        if tuple(row) in existing:
+            raise InputError(f"--{row[0]}: row for {row[1]!r} already exists")
+        existing.add(tuple(row))
+    for source in args.none:
+        units[source][1] = "none"
+    rows += [list(row) for row in appended]
+    Path(args.manifest).write_text("source\ttarget\n" + "".join(f"{s}\t{t}\n" for s, t in rows), encoding="utf-8")
+    print(f"wrote {args.manifest}: {len(args.none)} none, {len(appended)} appended")
+
+
 def build_parser():
     top = argparse.ArgumentParser(description=__doc__)
     commands = top.add_subparsers(dest="command", required=True)
@@ -209,6 +260,16 @@ def build_parser():
     manifest.add_argument("--out", required=True)
     manifest.add_argument("--sub", action="append", default=[], metavar="OLD=NEW")
     manifest.set_defaults(run=run_manifest)
+    status = commands.add_parser("status", help="count manifest targets that exist on disk")
+    status.add_argument("--manifest", required=True)
+    status.add_argument("--root", required=True)
+    status.set_defaults(run=run_status)
+    mark = commands.add_parser("mark", help="write none, scaffold and support rows of the manifest")
+    mark.add_argument("--manifest", required=True)
+    mark.add_argument("--none", nargs="+", default=[], metavar="SOURCE")
+    mark.add_argument("--scaffold", nargs="+", default=[], metavar="TARGET")
+    mark.add_argument("--support", nargs="+", default=[], metavar="TARGET")
+    mark.set_defaults(run=run_mark)
     return top
 
 

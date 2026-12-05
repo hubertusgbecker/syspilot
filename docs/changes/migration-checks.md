@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Developer<br>
+**Current responsibility:** Tester<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -20,6 +20,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 17:22 | Architect | Project Manager | Proposals for OPEN 1 to 4 and 6 are in Decisions And Evidence, each with a recommendation and reason; the Apache header question is decided (not needed). The User decides; I write the specification after that. |
 | 2026-12-05 | 18:48 | Architect | Project Manager | Decisions recorded, specification written (new `SYSP_REQ_MIGRATION_CHECK`, `status` and `mark` in the map requirement, duties, profile, I1 as a development requirement), Observable Outcome completed for the User's approval. I1 does not go into `migration.md`, as the User allowed; reason in the OPEN 6 row. |
 | 2026-12-05 | 18:52 | Project Manager | Developer | Spec and Observable Outcome approved by the User (re-approval after the intent change). Corrections made: I1 location is recorded as the Architect's decision with his reason, not as a User statement; the rule 5 proof-row sentence is written out. Open for you: implement `check`, `status` and `mark`, the new skill, both copies of `migration.md` and the tests as specified; then Tester. |
+| 2026-12-05 | 19:10 | Developer | Tester | Implemented: skill `syspilot.migration-check` (`check`), `status` and `mark` in `syspilot.migration-map`, both copies of `migration.md` (identical), tests. Open: Tester rows. Evidence in Implementation And Unit Verification. |
 
 ## Intent And Outcome
 
@@ -83,7 +84,7 @@ Not in scope: anything the User did not ask for in this Change, for example a di
 | Infrastructure impact | yes | Admin | Workflow, CI and packaging artifacts that run or package the skills are confirmed by their owner or `not applicable` with a reason; the workspace outside the repository for the confirmation run and the actor-chain run is arranged | pending |
 | Product specification and architecture decisions | yes | Architect | The four open points decided with the User; the four improvements and the two tools specified; Affected Artifacts dispositioned | complete |
 | User-facing documentation | to be decided | Technical Writer | A guide or `doc` Need that names the skills or the Contract procedures is current; strict build passes | pending |
-| Implementation and unit verification | yes | Developer | Tools, skill changes and both copies of `migration.md` (identical) written; unit tests with commands and results recorded | pending |
+| Implementation and unit verification | yes | Developer | Tools, skill changes and both copies of `migration.md` (identical) written; unit tests with commands and results recorded | complete |
 | Acceptance test design and results | yes | Tester | Requirement tests for both tools and for the Contract text; the confirmation run and the actor-chain run with their gaps in general terms; baseline and final check for "no trial file" | pending |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment `proceed`; no open quality issue | pending |
 | User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
@@ -156,19 +157,24 @@ Impact query: to be run by the Architect with `get_need_links.py SYSP_REQ_MIGRAT
 
 ## Implementation And Unit Verification
 
-**Status:** pending
+**Status:** complete
 
 ### Decisions And Evidence
 
 | Decision | Chosen approach | Relevant alternatives | Rationale and evidence |
 |---|---|---|---|
-| pending | pending | pending | pending |
+| `check` output line | `LINE: CODE: text`; for a gate or phase problem the line of that row, for a bad last evidence result the line of that evidence row; the spec left the line open | Reporting the section line was rejected: the reader would not find the row |
+| Table reading | Rows of the three sections are found by heading text; the first table row after a heading is the header; rows whose first cell starts with `{` (template placeholders) are skipped | Parsing the whole file was rejected: the spec limits `check` to the three sections |
+| Probe count | Probe rows are counted over all Phase Evidence rows, one for Gate 3 and two for Gate 6, as specified | Counting per phase was rejected: the spec says rows, not phase |
+| Small-migration profile text | One section `Small-Migration Profile`; the single clauses of rule 4, phase 3, 4 and 5 refer to it; the clauses that only say fewer files than a sample needs stay as they are because they are no threshold | Removing them was rejected: they keep a small codebase workable without the profile |
 
 ### Changed Artifacts And Verification
 
 | Artifact | Change | Verification evidence |
 |---|---|---|
-| pending | pending | pending |
+| Skill `syspilot.migration-check` (`SKILL.md`, `scripts/migration_check.py`) | New: `check --contract FILE`, five checks, exit 0, 1, 2 | `tests/test_migration_check.py`: 9 tests, valid instance, each check broken alone, exit 2, file unchanged |
+| Skill `syspilot.migration-map` (`SKILL.md`, `scripts/migration_map.py`) | New `status` and `mark` | `tests/test_migration_map.py`: 10 tests in total, 4 new |
+| Both copies of `migration.md` | Duties of the three commands, limit of `check`, `probe:` start of the proof row, both skills in the prerequisite, section Small-Migration Profile, migration fact row, Gate 1 row | `cmp` identical; 167 tests of the migration modules OK; strict docs build clean; full suite has the same 10 failures and 2 errors with and without this change (contract statistics and ontology example tests) |
 
 ## Acceptance Testing
 

@@ -2,8 +2,9 @@
 name: syspilot.migration-map
 description: >
   Migration order and work manifest from an edge list: dependencies first,
-  cycles as batches, group cycles reported apart. Standard library only.
-  USE FOR: phase 2 (map and rules) of a Migration Contract.
+  cycles as batches, group cycles reported apart; status of the manifest from
+  disk and the none, scaffold and support rows. Standard library only.
+  USE FOR: phases 2 and 4 of a Migration Contract.
 requirements: [SYSP_REQ_MIGRATION_MAP]
 ---
 
@@ -33,6 +34,22 @@ python .github/skills/syspilot.migration-map/scripts/migration_map.py manifest -
 
 It writes `source` and `target` rows in the order of `order.txt`. Each `--sub OLD=NEW` is a plain string replacement, applied in the given order; together they encode the rulebook's naming rules. It refuses to write when a target equals its source.
 
+## Mark
+
+```
+python .github/skills/syspilot.migration-map/scripts/migration_map.py mark --manifest migration/manifest.tsv [--none SOURCE ...] [--scaffold TARGET ...] [--support TARGET ...]
+```
+
+`--none` sets the target of each listed unit row to `none` (a row that already has `none` stays). `--scaffold` and `--support` append one row each after the last row, with `scaffold` or `support` in the `source` column and the path in `target`. It needs at least one option and applies all of them or none. The reason for each `none` row still goes into the Deviation Log by hand.
+
+## Status
+
+```
+python .github/skills/syspilot.migration-map/scripts/migration_map.py status --manifest migration/manifest.tsv --root DIR
+```
+
+It prints `done N`, `missing M` and one line `missing<TAB>TARGET` per missing target in manifest order. A row with target `none` is done; any other row is done when its target is a file under `DIR`. Scaffold and support rows count like unit rows. Exit status 0 for any report, also when files are missing.
+
 ## Failures
 
-A missing input, a row without two columns, a missing header, a node missing from `--groups`, an unlisted edge node with `--nodes`, or a `--sub` without `=` or with an empty left side: exit status 1, a message on standard error, and no output file.
+A missing input, a row without two columns, a missing header, a node missing from `--groups`, an unlisted edge node with `--nodes`, or a `--sub` without `=` or with an empty left side, and for `mark` a `--none` source that is no unit row, an appended row that already exists, an empty path or a call with no option: exit status 1, a message on standard error, and no output file (`mark` leaves the manifest unchanged).
