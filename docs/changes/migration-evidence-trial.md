@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Tester<br>
+**Current responsibility:** Quality<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -43,6 +43,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 08:00 | Project Manager | Architect | User approved the changed Intent and outcome after run 7. Open: triage of run 7 (the Findings row on the test-setup boundary), Developer fixes in both copies, Tester tests for `--groups` and `--sub`, Quality review. No run 8. Each owner reassesses terminal rows against the new wording. |
 | 2026-12-05 | 07:02 | Architect | Developer | Run 7 triaged: all 15 accepted; groups format, sub rules and the checkout prerequisite settled; test-setup row added; spec and VC 7 updated. Open: Developer fixes both copies; then Tester tests and Quality. |
 | 2026-12-05 | 07:10 | Developer | Tester | All 15 run-7 findings are fixed in both copies (identical); tests and strict build pass. Open: your tests for `--groups` and `--sub`, then Quality. Where the triage left a format open (divergence file, `old`/`new` settings, `accepted by` row text, scaffold position), I wrote a minimal wording; the Architect and Quality should check it. |
+| 2026-12-05 | 07:50 | Tester | Quality | Verified both copies identical; added `--groups` and `--sub` tests (52 pass); the full suite shows only the 12 known failures; no trial file in tree or history. Run 7 was not clean and the limit was reached; the User decides on that. Note: the Contract says `groups.tsv` has a header `path`/`group`, but the skill and SKILL.md read it without one; a header row passes only because it is read as a node. Please check. |
 
 ## Intent And Outcome
 
@@ -209,13 +210,13 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 
 ## Acceptance Testing
 
-**Status:** pending
+**Status:** complete
 
 | Scenario | Traces to | Result | Evidence |
 |---|---|---|---|
-| Evidence Manifest lists language, mode, environment and generated-artifact licences | Observable outcome 1 | passed | `.venv/bin/python -m unittest tests.test_acceptance_migration_contract`: 44 tests OK (`SYSP_VC_MIGRATION_CONTRACT_6`) |
-| Trial migration run through all phases and gates, repeated until no gap | Observable outcome 2 | run 1: 22 gaps, fixed; run 2 by a fresh agent with only `migration.md`: all phases and gates reached, parity 18 of 18, 28 gaps, fixed; run 3 by a fresh agent: all phases and gates reached, judge 14 of 14, 14 gaps, fixed; run 4 by a fresh agent: all phases and gates reached, judge 17 of 17, 15 gaps, fixed; run 5 by a fresh agent: all phases and gates reached, judge 18 of 18, 11 gaps found, fixed. confirmation run 6 (User decision) by a fresh agent: all phases and gates reached, judge 28 of 28, 4 blocking and 8 editorial gaps; run 7 (last) by a fresh agent: all phases and gates reached, judge 34 of 34, 3 blocking and 12 editorial gaps; no run 8, the Project Manager reports to the User | Findings table below; baseline of the work tree recorded before run 1 |
-| No trial file in the working tree or the history | Observable outcome 3 | pending | |
+| Evidence Manifest lists language, mode, environment and generated-artifact licences | Observable outcome 1 | passed | `.venv/bin/python -m unittest tests.test_acceptance_migration_contract tests.test_migration_map`: 52 tests with the migration map tests OK (`SYSP_VC_MIGRATION_CONTRACT_6`, `--groups` and `--sub` checks added after run 7) |
+| Trial migration run through all phases and gates, repeated until no gap | Observable outcome 2 | limit reached, not clean: run 1: 22 gaps, fixed; run 2 by a fresh agent with only `migration.md`: all phases and gates reached, parity 18 of 18, 28 gaps, fixed; run 3 by a fresh agent: all phases and gates reached, judge 14 of 14, 14 gaps, fixed; run 4 by a fresh agent: all phases and gates reached, judge 17 of 17, 15 gaps, fixed; run 5 by a fresh agent: all phases and gates reached, judge 18 of 18, 11 gaps found, fixed. confirmation run 6 (User decision) by a fresh agent: all phases and gates reached, judge 28 of 28, 4 blocking and 8 editorial gaps; run 7 (last) by a fresh agent: all phases and gates reached, judge 34 of 34, 3 blocking and 12 editorial gaps; no run 8, the Project Manager reports to the User | Findings table below; baseline of the work tree recorded before run 1 |
+| No trial file in the working tree or the history | Observable outcome 3 | passed | `git status --short --ignored` against the baseline: no new path; `git diff --name-only development...HEAD` lists only the two copies of `migration.md`, this Contract, `req_migration_contract.rst` and the test file; no trial path in any commit |
 
 ### Trial findings
 
