@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Architect<br>
+**Current responsibility:** Developer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -22,6 +22,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 11:50 | Architect | Developer | Run 1 triaged: all accepted, eight blocking settled in Decisions And Evidence; spec updated for the rule 5 refinement. Open: Developer fixes both copies, then run 2. |
 | 2026-12-05 | 12:10 | Developer | Tester | All 16 groups of run 1 are fixed in both copies (identical), incl. the rule 5 refinement and the eight settlements; tests and strict build pass. Open: run 2 by a fresh actor; my row stays `active` until the last run. |
 | 2026-12-05 | 13:00 | Tester | Architect | Run 2 (fresh actor, fixed Contract) reached all phases and gates, judge 189 of 191 plus 2 expected divergences; no BLOCKING gap, 39 editorial gaps in 19 rows (Trial findings). Open: triage; editorial rows are fixed in one pass and not retested. Rule 5 name-only block and the sample wording are the near-blocking cases. |
+| 2026-12-05 | 13:15 | Architect | Developer | Run 2 triaged: no blocking gap, all 19 rows accepted; eight settlements in Decisions And Evidence. Open: Developer fixes both copies in one pass; then Tester decides whether run 3 is needed with the Project Manager. |
 
 ## Intent And Outcome
 
@@ -122,6 +123,14 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Run 1 "probe shows nothing is refused": the manifest result is `failed`, the phase does not start, and the Admin installs the block and probes again, or the User chooses a waiver | A missing block must stop the phase, not pass silently. |
 | Run 1 "clean first build skips the recount": the open-marker recount is required at the end of phase 5 even on a clean build | The trailer counts must not stay hand-set. |
 | Run 1 "mixed inherited suite": the part portable as written must pass in the target; the part bound to internals is replaced by judge scenarios and listed with the reason; done rests on the judge plus the portable part | The Contract knew only the two pure cases. |
+| Triage of run 2 (19 rows, 39 editorial gaps): no blocking gap; all accepted and fixed in one pass, not retested | Agreed with the Tester: no row blocks a phase or contradicts the Contract. Two rows came near: the name-only block and the sample wording, both fixed below. |
+| Run 2 "name-only block": a block counts only if it refuses the class by its effect; the proof row names the bypass tried (an absolute path or an alias) and its refusal | The rule forbids routing around a block, so a block that a path walks around is no block. |
+| Run 2 "second proof repeats the first": the second proof also shows that the compiler block lifts for the build owner in phase 5 and returns after it | Only that shows something the first proof did not; extends the enforcement decision, to be confirmed by the User at validation with the run 1 refinement. |
+| Run 2 "intentional drops released before the judge exists": the list may be amended at Gate 2 with the same User confirmation | Later finds need a gate; Gate 2 is the first after the judge exists. |
+| Run 2 "sample wording below 40 files": the size is min(20, floor(n/2)) | Half random and half targeted, disjoint, needs n/2 per half at most. |
+| Run 2 "one agent cannot be independent; volume of mechanical rows": the single-agent substitute applies; a reviewed rule table plus override rows may replace per-row classification for mechanical categories | Keeps the independence invariant at a cost a small run can pay. |
+| Run 2 "burndown and error queue cost more than the work": both may be omitted below 20 units or 20 error rows | Same scale as the first-20-rows check. |
+| Run 2 "statistics skill at closure": the Migration Contract closure has the same checkout item as the Change Contract; the VC of the statistics closure names the Migration example | The Contract statistics skill records usage for any Contract; the requirement already covers examples that carry a checklist. |
 | Open, for the Admin: who installs Rust | Decided by the User on 2026-12-05: the User installs Rust before the first run (`brew install rust`). The Admin records that this is settled. |
 
 ## Infrastructure Impact
