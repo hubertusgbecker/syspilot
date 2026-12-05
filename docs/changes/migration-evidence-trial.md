@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** Architect<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -32,6 +32,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 00:26 | Architect | Developer | Run 4 triaged: 15 accepted; five settled in Decisions And Evidence. Open: Developer applies fixes to both copies and checks that earlier fixes landed. |
 | 2026-12-05 | 00:28 | Developer | Tester | Run-4 findings are fixed in both copies (identical); earlier fixes (skill fallback sentence added, Gate 4 referee edit and judge amendment already present) checked; tests and strict build pass. Open: run 5 by a new fresh agent with only `migration.md`. |
 | 2026-12-05 | 01:00 | Tester | Project Manager | Run 5 of 5 (fresh agent, only `migration.md`) reached the end, judge 18 of 18, but 11 gaps remain under Trial findings. The limit of five is reached: please ask the User how to proceed. Gaps per run: 22, 28, 14, 15, 11. |
+| 2026-12-05 | 01:15 | Project Manager | Architect | User decided: fix all 11 run-5 gaps, put the skill file formats into the Contract, then one confirmation run 6 by a fresh subagent with only `migration.md` (see Decisions And Evidence). Open: triage of run 5, including the reason the format finding came back five times, as a row in Trial findings; then Developer fixes. |
 
 ## Intent And Outcome
 
@@ -75,7 +76,7 @@ The User wants to migrate real code with Syspilot. A Contract that was only read
 | Product specification and architecture decisions | yes | Architect | Evidence fields and trial fixes are consistent with `SYSP_REQ_MIGRATION_CONTRACT`; Affected Artifacts dispositioned | complete |
 | User-facing documentation | yes | Technical Writer | Documentation that names the manifest fields is current; strict build passes | complete |
 | Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with the new fields and each trial fix; commands and results recorded | active |
-| Acceptance test design and results | yes | Tester | Acceptance tests cover the new fields; the trial runs outside the repository through all phases, repeated until a run shows no gap, at most five runs; findings and fixes recorded here, no trial material in the repository | pending |
+| Acceptance test design and results | yes | Tester | Acceptance tests cover the new fields; the trial runs outside the repository through all phases, repeated until a run shows no gap, at most five runs plus one confirmation run decided by the User after run 5; findings and fixes recorded here, no trial material in the repository | pending |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results, and the final trial run; judgment `proceed`; no open quality issue | pending |
 | User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
 | Closure decision | yes | Project Manager | Final outcome, validation disposition and integration state recorded | pending |
@@ -101,7 +102,8 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 |---|---|
 | Trial material stays outside the repository and is not named in it | User request of 2026-12-04 |
 | Check for "no trial file in tree and history" | Before the first run the Tester records `git status --short --ignored` as a baseline. After the last run, and again before closure: the same command shows no new path against the baseline, and `git diff --name-only development...HEAD` lists only paths named in Affected Artifacts or this Contract. The trial runs in a folder outside the work tree. The check names no trial path, so it needs none. |
-| Limit of trial runs | At most five. After a fifth run with a gap, the Project Manager asks the User. |
+| Limit of trial runs | At most five. After a fifth run with a gap, the Project Manager asks the User. Run 5 showed 11 gaps (22, 28, 14, 15, 11). |
+| User decision after run 5 (chat, 2026-12-05) | The limit grows by exactly one run: a confirmation run 6. First fix all 11 run-5 gaps in both copies of `migration.md`; the three skill file formats and `--sub` move into the Contract itself. The Findings table records why that format finding came back five times. Run 6 is made by a subagent in a fresh context that receives only `migration.md`. It passes when it shows no gap that blocks a phase or contradicts the Contract; purely editorial findings are noted and not retested. If it shows a blocking gap, the Project Manager asks the User again before anything else happens. This also settles the open row below: a Contract-only actor makes the run. |
 | Decided by the User in chat on 2026-12-04: the last run is executed by a fresh agent that receives only `migration.md`, no repository and no Change documents. An unclean run is fixed and repeated with a new fresh agent; the trial ends only with such a clean run, within five runs. | Without it the run may only confirm what its authors already know. |
 | Manifest fields are recorded once per migration, not per phase row | Language, mode, environment and licences do not change between phases; the per-phase row keeps its five fields. Licence is one row per generated artifact, because artifacts may differ. |
 | Reading of "migration mode": structure preserving or redesign, as decided in phase 0 | It is the only mode the Contract defines for a migration; the Operation Mode of the Contract is a different field. To be confirmed by the Project Manager or the User. |
