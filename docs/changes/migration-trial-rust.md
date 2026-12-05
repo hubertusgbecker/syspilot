@@ -160,7 +160,9 @@ Checked against the infrastructure itself. The trial changes only the text of th
 
 ## Acceptance Testing
 
-**Status:** pending
+**Status:** in progress
+
+Baseline: `git status --short --ignored` recorded on 2026-12-05 before the first run (16 lines, saved outside the work tree). Source: written by a separate fresh-context actor from the feature list only; 45 files, all five required feature groups present (class hierarchy, chained exceptions with exit codes, package cycle without file cycle plus one file cycle, shared state with parent references, callbacks and iterators, own test suite with command-line tests), 80 tests green. The Tester checked the cycle claims against the imports. No run starts before the User decides what a run actor receives besides `migration.md`.
 
 | Scenario | Traces to | Result | Evidence |
 |---|---|---|---|
