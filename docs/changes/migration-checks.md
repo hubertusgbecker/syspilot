@@ -1,0 +1,228 @@
+# Change Contract: migration-checks
+
+**Status:** approved<br>
+**Process owner:** Project Manager<br>
+**Current responsibility:** Architect<br>
+**Current blocker:** none<br>
+**Created:** 2026-12-05<br>
+- **Operation Mode**: user-guided
+
+## Handover log
+
+Owned by: Project Manager
+
+The handing-over actor appends one line as the last act before handing over, in the same commit that changes `Current responsibility`, taking `Date` as `YYYY-MM-DD` and `Time` as `HH:MM` in 24-hour local time from the system clock at that moment. The note states what the owner did and the facts that change the next owner's situation; evidence stays in the owner's section and remaining work in the open rows. The handover goes to the next actor that follows from the logical flow of the Change. The log explains transitions; the header stays authoritative.
+
+| Date | Time | From | To | Note |
+|--|--|--|--|--|
+| 2026-12-05 | 17:20 | Project Manager | Architect | Contract released by the User. Settled: I2 stays Contract text plus probe command; runs get only `migration.md` and three files, at most five runs. Open for you: OPEN 1 to 4 and 6 (you propose, the User decides). |
+
+## Intent And Outcome
+
+**Status:** approved<br>
+**Approval evidence:** The User stated the request in chat on 2026-12-05: two check tools for the Migration Contract, plus four improvements the User asked to bring into this Change, named I1 to I4 below: a confirmation run after large fix waves, a way to check the rule 5 blocks, a run with the real actor chain, a small-migration profile.
+
+### Goal
+
+The Migration Contract gets two small check tools and four process improvements (I1 to I4).
+
+Tools (standard library only, deterministic, language and tool neutral, like the skill `syspilot.migration-map`):
+
+- **A. Validator.** Reads a committed Migration Contract instance (Markdown) and reports violations. It only reads and never sets a gate. Examples of what it finds: a gate set before its phase is done, a gate set by someone other than the User, an invalid status value, `not verified` counted as passed, a missing mandatory field in the Evidence Manifest, expected divergences without User confirmation.
+- **B. Status command.** Counts from `manifest.tsv` which units already have their target file on disk and lists the missing ones. It also writes the manifest lines for `target none` and `scaffold` itself, so they are no longer added by hand after the skill call.
+
+Improvements to the Contract (the User asked for these in chat on 2026-12-05, after the Project Manager listed possible improvements):
+
+- **I1.** A confirmation run by a fresh actor is required after a large fix wave or after a change to rule 5.
+- **I2.** Rule 5 becomes checkable, not only described, inside the earlier decision: Contract text plus a probe command, no enforcement technique (see Decisions And Evidence).
+- **I3.** The real actor chain (separate reviewer and translator B) is tested in a run with the Syspilot actors.
+- **I4.** A profile for small migrations is defined once, in one place, instead of single omission clauses.
+
+### Value
+
+The gates are the core of the Migration Contract, but today only a human reviewer checks them. Rule 2 ("done is a file on disk") and the burndown in phases 4 and 5 are manual work, and the manifest lines for `target none` and `scaffold` cannot be checked. Two trials showed that fix waves create new gaps, that rule 5 was waived or only name-guarded, that the single-agent shortcut hid the actor chain, and that ceremony cost more than the work on small migrations.
+
+### Scope
+
+Product behavior that may change: the Migration Contract text (both copies), the skill `syspilot.migration-map` or a new skill (open), their tests, and the requirement and its verification criteria for the Migration Contract.
+
+Rules:
+
+- The validator replaces no gate and no User entry. It only finds errors.
+- No code is copied from the Code Migration Kit. Only the idea of `queue_runner` (status from disk) is taken over. An Apache header is needed only if kit code is taken over; the Architect decides and gives the reason.
+- No enforcement technique (no adapter, no sandbox, no control store). That stays left out. I2 stays inside this rule.
+- Both copies of `migration.md` (`docs/Example Contracts/` and `docs/Syspilot Development Contracts/`) stay identical. The text changes only where it names the new commands or states one of I1 to I4.
+- No trial and no trial file in the repository. The confirmation run and the actor-chain run live outside the repository, are never committed and are never named in any repository file or commit message; the Contract records findings in general terms only.
+
+Not in scope: anything the User did not ask for in this Change, for example a different language pair, a judge runner, an inventory checker, a sample selector, automated cross-reference tests of the Contract text.
+
+### Observable Outcome
+
+- The validator, run on a valid instance, reports no violation and exits 0; run on an instance with each of the five checks broken, it reports one line per violation and exits non-zero. Tests show both.
+- The status command, run on a `manifest.tsv`, prints the count of units with and without their target file and lists the missing ones; it writes the `target none` and `scaffold` lines. Tests show this.
+- The Contract names the commands (as a duty before gate requests or as a recommended help, as decided) and states the four improvements I1 to I4.
+- A confirmation run and a run with the actor chain were made, and the Contract records their findings in general terms and the fixes.
+- Both copies of `migration.md` are identical, the tests pass, and no trial file is in the tree or the history.
+
+## Artifacts, Ownership And Process Gates
+
+**Applicability:** Each artifact owner decides and updates its own row.<br>
+**Scope change:** When the approved intent widens after a row reached a terminal status, `Intent and outcome` returns to `draft` until it is approved again, and each owner whose terminal row the wider intent may affect reassesses it: the owner sets the row back to `pending` or records in the row why its evidence still holds.<br>
+**Ownership:** The `Owner` column of this table is the only statement of artifact and gate ownership in the Contract; section headings name no artifact owner.<br>
+**Status:** pending
+
+| Artifact or gate | Included | Owner | Completion evidence | Status |
+|---|---|---|---|---|
+| Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
+| Contract release | yes | User | User authorization to start the Change; no other actor may set this gate; released by the User in chat on 2026-12-05 | approved |
+| Version control | yes | Project Manager | Branch `feature/migration-checks` from `origin/development`; squash-integrated into `development` at closure | active |
+| Infrastructure impact | yes | Admin | Workflow, CI and packaging artifacts that run or package the skills are confirmed by their owner or `not applicable` with a reason; the workspace outside the repository for the confirmation run and the actor-chain run is arranged | pending |
+| Product specification and architecture decisions | yes | Architect | The four open points decided with the User; the four improvements and the two tools specified; Affected Artifacts dispositioned | pending |
+| User-facing documentation | to be decided | Technical Writer | A guide or `doc` Need that names the skills or the Contract procedures is current; strict build passes | pending |
+| Implementation and unit verification | yes | Developer | Tools, skill changes and both copies of `migration.md` (identical) written; unit tests with commands and results recorded | pending |
+| Acceptance test design and results | yes | Tester | Requirement tests for both tools and for the Contract text; the confirmation run and the actor-chain run with their gaps in general terms; baseline and final check for "no trial file" | pending |
+| Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment `proceed`; no open quality issue | pending |
+| User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
+| Closure decision | yes | Project Manager | Final outcome, validation disposition and integration state recorded | pending |
+
+## Architecture And Specification
+
+**Status:** pending
+
+### Affected Artifacts
+
+Impact query: to be run by the Architect with `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --depth 2` (the Migration Contract requirement as in the earlier Changes).
+
+| Artifact | Change | Rationale |
+|---|---|---|
+| `docs/Example Contracts/migration.md` and `docs/Syspilot Development Contracts/migration.md` | to be decided | Names the commands and states the four improvements |
+| `.github/skills/syspilot.migration-map/` or a new skill | to be decided | Location of the two tools (open point 1) |
+| `docs/syspilot/requirements/req_migration_contract.rst` | to be decided | Requirement and verification criteria for the tools and the improvements |
+| `tests/` | to be decided | Tests of the tools and of the Contract text |
+
+### Decisions And Evidence
+
+| Decision or check | Evidence |
+|---|---|
+| Trial material stays outside the repository and is not named in it | User request of 2026-12-05 |
+| OPEN 1, decided by the User with the Architect: place of the validator, a new skill (for example `syspilot.migration-check`) or a command in `syspilot.migration-map` | The Architect proposes with a recommendation and reason |
+| OPEN 2, decided by the User with the Architect: the minimum checks of the validator (proposal: the five named in the Goal) and the output (one line per violation, exit code) | The Architect proposes |
+| OPEN 3, decided by the User with the Architect: syntax of the manifest lines for `target none` and `scaffold` and the format of the status output | The Architect proposes |
+| OPEN 4, decided by the User with the Architect: how the tools appear in the Contract, a duty before gate requests or a recommended help | The Architect proposes |
+| OPEN 5 (decided by the User, chat 2026-12-05): form of I2 | Rule 5 stays with the earlier decision: Contract text plus a probe command, no enforcement technique. The validator may check at most that the probe line is in the Evidence Manifest. |
+| OPEN 6, decided by the User; the Architect proposes the threshold: when a fix wave counts as "large" for I1 (for example a number of rows, or any change of rule 5) | The Architect proposes with reason |
+| Decided by the User (chat 2026-12-05): what the actor-chain run and the confirmation run receive | Only `migration.md` and the three read-only files (skill `syspilot.migration-map`, `NOTICE`, `LICENSES/Apache-2.0.txt`); no repository |
+| Decided by the User (chat 2026-12-05): limit of runs and blocking | At most five runs; a finding is blocking only when it blocks a phase or contradicts the Contract |
+| Check for "no trial file in tree and history" | The Tester records `git status --short --ignored` before the first run. Before closure: no new path against the baseline, and `git diff --name-only development...HEAD` lists only paths named in Affected Artifacts or this Contract |
+
+## Infrastructure Impact
+
+**Status:** pending
+
+| Infrastructure artifact | Impact | Required action and evidence |
+|---|---|---|
+| Workflow, CI and packaging that run or ship the skills | to be decided | Confirmed by its owner or `not applicable` with a reason |
+| Workspace outside the repository for the two runs | needed | Arranged by the Admin |
+
+## User-Facing Documentation
+
+**Status:** pending
+
+### Documentation Plan And Ownership
+
+| Documentation surface | `doc` Need | Requirements included | Status |
+|---|---|---|---|
+| to be decided by the Technical Writer | to be decided | to be decided | pending |
+
+### Consultations And Factual Reviews
+
+| Documentation surface | Consulted artifact owner | Review question | Evidence and disposition |
+|---|---|---|---|
+| to be decided | to be decided | Is this accurate and understandable for the intended user? | pending |
+
+### Changed Documentation And Verification
+
+| Artifact | Change | Verification evidence |
+|---|---|---|
+| to be decided | to be decided | pending |
+
+## Implementation And Unit Verification
+
+**Status:** pending
+
+### Decisions And Evidence
+
+| Decision | Chosen approach | Relevant alternatives | Rationale and evidence |
+|---|---|---|---|
+| pending | pending | pending | pending |
+
+### Changed Artifacts And Verification
+
+| Artifact | Change | Verification evidence |
+|---|---|---|
+| pending | pending | pending |
+
+## Acceptance Testing
+
+**Status:** pending
+
+| Scenario | Traces to | Result | Evidence |
+|---|---|---|---|
+| Validator on a valid and on a broken instance | Observable outcome 1 | pending | pending |
+| Status command and manifest lines | Observable outcome 2 | pending | pending |
+| Contract names the commands and the four improvements | Observable outcome 3 | pending | pending |
+| Confirmation run and actor-chain run | Observable outcome 4 | pending | pending |
+| Copies identical, tests pass, no trial file | Observable outcome 5 | pending | pending |
+
+### Findings
+
+| Run | Phase | Gap | Blocking | Fix |
+|---|---|---|---|---|
+| pending | pending | pending | pending | pending |
+
+## Quality Review
+
+**Status:** pending
+
+**Current judgment:** pending
+
+### Applied Review Methods
+
+| Method | Selected scope | Evidence | Findings | Limits |
+|---|---|---|---|---|
+| pending | pending | pending | pending | pending |
+
+Verification is fully automated. Quality reviews the commands and results that the Developer and the Tester recorded, and executes a check itself only when a recorded result cannot support its judgment, recording the reason in the table above. A Markdown process artifact whose content has no automated check is verified by Quality's review, and the table above records that review and its limits.
+
+Quality communicates its `proceed` judgment and supporting evidence directly to the Project Manager before the Project Manager presents the verified outcome for validation. Another actor's forwarded claim does not establish Quality's decision.
+
+### Open Quality Issues
+
+| Artifact | Current issue | Required outcome |
+|---|---|---|
+| None | None | None |
+
+## User Validation And Approval
+
+**Recorded by:** Project Manager<br>
+**Status:** pending
+
+Quality's `proceed` judgment verifies that the change is ready for validation; it does not validate user value. The Project Manager presents the observable outcome after receiving Quality's direct judgment and evidence. The User communicates the validation decision directly to the Project Manager, who records it. Another actor's forwarded claim does not establish the User's decision. If the User requests changes, the Project Manager transfers responsibility to an included artifact owner that can produce the required outcome.
+
+**Decision and evidence:** pending
+
+## Closure
+
+**Status:** pending
+
+- [ ] Every included artifact or gate has terminal status and completion evidence.
+- [ ] Intent and outcome are `approved`.
+- [ ] Quality has recorded a `proceed` judgment.
+- [ ] Open Quality Issues contains `None`.
+- [ ] User validation is `accepted`.
+- [ ] The feature branch is squash-integrated into `development`.
+- [ ] Current blocker is `none`.
+- [ ] The observable outcome is demonstrated.
+- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+
+**Final outcome:** pending
