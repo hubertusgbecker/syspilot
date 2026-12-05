@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Architect<br>
+**Current responsibility:** Developer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -41,6 +41,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 06:50 | Developer | Tester | All 12 run-6 findings are fixed in both copies (identical), with `nodes.txt` and the four User settlements; tests and strict build pass. Open: run 7, the last run, by a fresh subagent with only `migration.md`. |
 | 2026-12-05 | 07:20 | Tester | Project Manager | Run 7 (last) reached the end, judge 34 of 34, but shows 3 BLOCKING and 12 editorial gaps (Trial findings, run 7). By the User decision no run 8: stop and report to the User. |
 | 2026-12-05 | 08:00 | Project Manager | Architect | User approved the changed Intent and outcome after run 7. Open: triage of run 7 (the Findings row on the test-setup boundary), Developer fixes in both copies, Tester tests for `--groups` and `--sub`, Quality review. No run 8. Each owner reassesses terminal rows against the new wording. |
+| 2026-12-05 | 07:02 | Architect | Developer | Run 7 triaged: all 15 accepted; groups format, sub rules and the checkout prerequisite settled; test-setup row added; spec and VC 7 updated. Open: Developer fixes both copies; then Tester tests and Quality. |
 
 ## Intent And Outcome
 
@@ -155,6 +156,10 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Run 6 "several constructs on one line": one row per site is kept; several rows may share a line, and the sweep patterns are tightened | A site is one construct; the line is only where it sits. |
 | Run 6 "licence of hand-written artifacts": the rule `own work` applies, with the project's own licence | Without it the licence field has no value for artifacts not generated from the source. |
 | User decision after run 7 (chat, 2026-12-05) | No run 8. Fix all 15 gaps of run 7 in both copies of `migration.md`. Blocking: (1) Initialization names as prerequisite a Syspilot checkout with the skill `syspilot.migration-map`, `NOTICE` and `LICENSES`; the boundary of the test setup (only `migration.md`) is recorded in the findings. (2) The `--groups` file format is described in one sentence in the Contract. (3) `--sub` rules apply one after the other, order counts, rules must not overlap, with an example; no code change to the skill. The Tester writes one small test each for `--groups` and `--sub`; Quality reviews the text changes and the identity of both copies. Goal and Observable Outcome 2 change (the trial ran seven times and the fixes are shown by tests and review, not by a further run), so Intent and outcome returns to `draft` until the User approves the new wording. |
+| Triage of trial run 7 (15 findings): all accepted; the three blocking ones are settled by the User decision above, the editorial ones as proposed | Every gap is a point the run met when following the text. |
+| Run 7 "`--groups` format": one sentence in the Contract: a tab-separated file with the header `path` and `group`, one row per node, covering every node; it is optional and makes the skill also write `group-cycles.txt` | Wording follows `SYSP_REQ_MIGRATION_MAP`; VC 7 now covers it. |
+| Run 7 "`--sub` hits rewritten paths": the Contract states that rules apply one after the other in the given order, that a later rule sees the result of an earlier one, and that rules must not overlap, with one example | The skill's behavior is the tested one and stays; the Contract only states it so a hand computation matches. |
+| Run 7 "skill and licence text only named": Initialization names a Syspilot checkout with the skill, `NOTICE` and `LICENSES/Apache-2.0.txt` as a prerequisite | This is the case for a real adopter; the trial setup gave the agent no checkout. |
 | Model or provider configuration is not an evidence field | Model tiers are outside the Contract; User agreed to the PM recommendation on 2026-12-04 |
 
 ## User-Facing Documentation
@@ -333,6 +338,7 @@ Each row is a gap found by a trial run and its fix. Write findings in general te
 | 7 | 7 | Judge cannot express an expected divergence | EDITORIAL: Proposed: Add a minimal format |
 | 7 | all | Format of the accepting actor in the evidence row | EDITORIAL: Proposed: Define it |
 | 7 | 3 | Reviewer independence with one agent playing all actors | EDITORIAL: Proposed: Single-agent mode |
+| 7 | Init, 2 | Test-setup boundary: the run had only `migration.md`, so the skill, `NOTICE` and `LICENSES` it names were unreachable | Cause: the setup tested the Contract in isolation, while an adopter works from a Syspilot checkout; the earlier text did not say so. Fix: the checkout is a named prerequisite, and the formats stay in the Contract for a hand computation. A run with only `migration.md` shows gaps that a checkout would close; the findings record this limit. |
 | 1 to 5 | 2 | The skill file formats were reported in every run, and run 5 required them in the Contract | Cause: in runs 1 to 3 I settled the finding as a prerequisite with the formats left in the skill, to keep one definition. That judged by drift risk and ignored that the trial reader has only the Contract, and the later fix text named the skill but not the formats. Fix: formats in the Contract (see Decisions And Evidence); VC 7 checks that Contract and skill agree. |
 
 ## Quality Review

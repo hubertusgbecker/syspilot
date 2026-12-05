@@ -39,9 +39,11 @@ Migration Contract
      preserving or redesign, as decided in phase 0), the environment with the
      toolchain versions used, and the licence of every generated artifact;
    - define in phase 2 the formats of the edge list, the node list, the order and cycle files,
-     the work manifest and the ``--sub`` substitution, in the words of
-     ``SYSP_REQ_MIGRATION_MAP``, so that the order can be computed by hand when
-     the skill is absent;
+     the optional groups file, the work manifest and the ``--sub`` substitution
+     (rules apply one after the other, in order, and must not overlap), in the
+     words of ``SYSP_REQ_MIGRATION_MAP``, so that the order can be computed by
+     hand when the skill is absent; and name a Syspilot checkout with the skill,
+     ``NOTICE`` and ``LICENSES/Apache-2.0.txt`` as a prerequisite;
    - state that a Change Contract for work on parts that are not migrated has
      its own owner and gates and changes no phase or gate of the migration;
    - name the Code Migration Kit as source and carry the Apache-2.0 notice for
@@ -197,6 +199,6 @@ Migration Contract
    :status: approved
    :verifies: SYSP_REQ_MIGRATION_CONTRACT
 
-   The formats of ``edges.tsv``, ``nodes.txt``, ``order.txt``, ``cycles.txt``, ``manifest.tsv``
-   and ``--sub`` in both copies of the Contract match the formats that
+   The formats of ``edges.tsv``, ``nodes.txt``, ``order.txt``, ``cycles.txt``, ``manifest.tsv``,
+   the groups file and the ``--sub`` rules in both copies of the Contract match the formats that
    ``SYSP_REQ_MIGRATION_MAP`` and the skill guidance state.
