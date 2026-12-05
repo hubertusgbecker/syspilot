@@ -79,7 +79,7 @@ The rows marked `to be decided` depend on the reach the User chooses (open decis
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate. Given by the User in chat on 2026-12-05 | approved |
 | Version control | yes | Project Manager | Branch `feature/migration-enforcement`; squash-integrated into `development` at closure | active |
-| Infrastructure impact | to be decided | Admin | Workflow, CI and packaging artifacts are confirmed by their owner, or `not applicable` with a reason | not applicable |
+| Infrastructure impact | yes | Admin | Workflow, CI and packaging artifacts are confirmed by their owner, or `not applicable` with a reason | not applicable |
 | Product specification and architecture decisions | yes | Architect | Reach proposed with reasons and decided with the User; the four open decisions settled and recorded; Affected Artifacts dispositioned | complete |
 | User-facing documentation | to be decided | Technical Writer | Documentation that names rule 5 or its enforcement is current; strict build passes | pending |
 | Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with the settled text; code and unit tests only if the reach includes code; commands and results recorded | complete |
