@@ -24,8 +24,8 @@ The handing-over actor appends one line as the last act before handing over, in 
 
 ## Intent And Outcome
 
-**Status:** approved<br>
-**Approval evidence:** The User approved the completed Observable Outcome in chat on 2026-12-05, with two corrections recorded in Decisions And Evidence and in this text. Earlier: the User stated the request in chat on 2026-12-05: two check tools for the Migration Contract, plus four improvements the User asked to bring into this Change, named I1 to I4 below: a confirmation run after large fix waves, a way to check the rule 5 blocks, a run with the real actor chain, a small-migration profile.
+**Status:** draft<br>
+**Approval evidence:** pending re-approval of the widened text (review of PR #8 at 30ba123, decisions of the User in chat on 2026-12-05, see Extension below). Earlier: the User approved the completed Observable Outcome in chat on 2026-12-05, with two corrections recorded in Decisions And Evidence and in this text. Earlier: the User stated the request in chat on 2026-12-05: two check tools for the Migration Contract, plus four improvements the User asked to bring into this Change, named I1 to I4 below: a confirmation run after large fix waves, a way to check the rule 5 blocks, a run with the real actor chain, a small-migration profile.
 
 ### Goal
 
@@ -33,12 +33,12 @@ The Migration Contract gets two small check tools and four process improvements 
 
 Tools (standard library only, deterministic, language and tool neutral, like the skill `syspilot.migration-map`):
 
-- **A. Validator.** Reads a committed Migration Contract instance (Markdown) and reports violations. It only reads and never sets a gate. Examples of what it finds: a gate set before its phase is done, a gate set by someone other than the User, an invalid status value, `not verified` counted as passed, a missing mandatory field in the Evidence Manifest, expected divergences without User confirmation.
+- **A. Validator.** (Extended on 2026-12-05: the command also has a request mode, `check --contract FILE --request-gate N`, which checks the preconditions of the still open gate N before the Project Manager asks the User for it, for example the rule 5 probe row for Gate 3 or Gate 6. It only reads and sets nothing. A mandatory negative test: Gate 3 is `pending`, phase 2 is complete, the probe row is missing, and the request is stopped.) Reads a committed Migration Contract instance (Markdown) and reports violations. It only reads and never sets a gate. Examples of what it finds: a gate set before its phase is done, a gate set by someone other than the User, an invalid status value, `not verified` counted as passed, a missing mandatory field in the Evidence Manifest, expected divergences without User confirmation.
 - **B. Status command.** Counts from `manifest.tsv` which units already have their target file on disk and lists the missing ones. It also writes the manifest lines for `target none` and `scaffold` itself, so they are no longer added by hand after the skill call.
 
 Improvements to the Contract (the User asked for these in chat on 2026-12-05, after the Project Manager listed possible improvements):
 
-- **I1.** A confirmation run by a fresh actor is required after a large fix wave or after a change to rule 5.
+- **I1.** A confirmation run by a fresh actor is required after a large fix wave or after a change to rule 5. A confirmation run required by I1 does not count against the limit of five runs; at most two such runs are added, and the evidence names the revision that was checked. The limit of five stays for all other runs.
 - **I2.** Rule 5 becomes checkable, not only described, inside the earlier decision: Contract text plus a probe command, no enforcement technique (see Decisions And Evidence).
 - **I3.** The real actor chain (separate reviewer and translator B) is tested in a run with the Syspilot actors.
 - **I4.** A profile for small migrations is defined once, in one place, instead of single omission clauses.
@@ -59,10 +59,13 @@ Rules:
 - Both copies of `migration.md` (`docs/Example Contracts/` and `docs/Syspilot Development Contracts/`) stay identical. The text changes only where it names the new commands or states one of I1 to I4.
 - No trial and no trial file in the repository. The confirmation run and the actor-chain run live outside the repository, are never committed and are never named in any repository file or commit message; the Contract records findings in general terms only.
 
+Extension (User decisions in chat on 2026-12-05 after a review of PR #8 at 30ba123): the request mode of `check`; the Architect specifies the counting rule for the rule 5 probe rows (point in time of each row at Gate 6, a waiver bound to its gate, a redesign without Gate 3, a target without a build step) and the User confirms it before it is built; the limit rule of I1 above. The review points on package list, negative tests, `status` limits, actor-chain evidence, the per-commit path check and the steps before merge go to their owners without a new approval.
+
 Not in scope: anything the User did not ask for in this Change, for example a different language pair, a judge runner, an inventory checker, a sample selector, automated cross-reference tests of the Contract text.
 
 ### Observable Outcome
 
+- The request mode `check --contract FILE --request-gate N` stops a request when a precondition of gate N is missing, and the negative test above shows it.
 - The validator, the command `check` of the new skill `syspilot.migration-check`, run on a valid instance, reports no violation and exits 0; run on an instance with each of its five checks broken, it reports one line per violation and exits 1. It only reads; the two points it does not read (who set a gate, the User's confirmation of expected divergences) are named as its limit. Tests show this.
 - The commands `status` and `mark` of the skill `syspilot.migration-map`, run on a `manifest.tsv`, print the count of units with and without their target file and list the missing ones, and write the `target none`, `scaffold` and `support` rows. Tests show this.
 - The Contract makes the three commands a duty (`mark` in phase 2, `status` as the phase 4 queue, `check` by the Project Manager before every gate request), names both skills as prerequisite, and carries one small-migration profile (I4) and one rule for the proof row of rule 5 (I2): the procedure field of that row starts with the word `probe:`, so that the command `check` can find the row. The confirmation rule (I1) is a requirement on the Contract's own development, not text of the example, and is checked at Quality's review.
