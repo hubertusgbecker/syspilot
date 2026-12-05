@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Quality<br>
+**Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -47,6 +47,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 07:45 | Quality | Developer | Review of 2f0888d done: three open issues (see Open Quality Issues): groups.tsv header, stale row statuses, test name. Open: fix, then Tester for its row and the test, then Quality. |
 | 2026-12-05 | 07:40 | Developer | Tester | Issue 1 fixed (no header in `groups.tsv`, both copies identical); my Implementation row and status are `complete`. Open: your issues 2 and 3, then Quality; the Architect decision row still names a header. |
 | 2026-12-05 | 08:00 | Tester | Quality | Issues 2 and 3 done: my Acceptance row is `complete`; the `--groups` test now checks the headerless format only and is renamed. Copies identical, 52 tests pass. |
+| 2026-12-05 | 08:20 | Quality | Project Manager | Re-review of b70ed10 done: `proceed`, no open quality issue. Open: User validation, closure. |
 
 ## Intent And Outcome
 
@@ -91,7 +92,7 @@ The User wants to migrate real code with Syspilot. A Contract that was only read
 | User-facing documentation | yes | Technical Writer | Documentation that names the manifest fields is current; strict build passes | complete |
 | Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with the new fields and each trial fix; commands and results recorded | complete |
 | Acceptance test design and results | yes | Tester | Acceptance tests cover the new fields; the trial runs outside the repository through all phases, repeated until a run shows no gap, at most five runs plus one confirmation run decided by the User after run 5; findings and fixes recorded here, no trial material in the repository; run 7 added by the User decision after run 6 | complete |
-| Quality review | yes | Quality | Quality reviewed the recorded commands and results, and the final trial run; judgment `proceed`; no open quality issue | in progress |
+| Quality review | yes | Quality | Quality reviewed the recorded commands and results, and the final trial run; judgment `proceed`; no open quality issue | complete |
 | User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
 | Closure decision | yes | Project Manager | Final outcome, validation disposition and integration state recorded | pending |
 
@@ -350,16 +351,16 @@ Each row is a gap found by a trial run and its fix. Write findings in general te
 
 ## Quality Review
 
-**Status:** in progress
+**Status:** complete
 
-**Current judgment:** Not yet `proceed`: three open issues below. Both copies are identical, 52 tests re-run by Quality pass, and no trial path is in the branch diff.
+**Current judgment:** `proceed`. Re-review of b70ed10: the three issues are fixed; both copies are identical, 52 tests pass, no trial path is in the branch diff.
 
 ### Applied Review Methods
 
 | Method | Selected scope | Evidence | Findings | Limits |
 |---|---|---|---|---|
-| Recorded evidence | Tester and Developer results | 52 tests of `tests.test_acceptance_migration_contract` and `tests.test_migration_map` re-run by Quality: OK; copies compared with `cmp`: identical; `git diff --stat origin/development...HEAD`: only the two copies, this Contract, `req_migration_contract.rst` and the test file | Contract and skill disagree on the header of `groups.tsv` (issue 1); row statuses stale (issue 2) | Trial runs happen outside the repository and cannot be re-run by Quality; strict build and full-suite counts taken from the records |
-| Fixes of run 7 against the spec (`SYSP_VC_MIGRATION_CONTRACT_7`) | `edges.tsv`, `nodes.txt`, `order.txt`, `cycles.txt`, `manifest.tsv`, `groups.tsv`, `--sub` formats in the Contract against `SYSP_REQ_MIGRATION_MAP` and the skill | All formats agree except `groups.tsv`: the Contract says header `path`/`group`, spec and skill say none (a header row passes only because it is read as a node and a group entry `path`/`group`) | Issue 1 | The other twelve text fixes of run 7 were read for consistency with the phase table, not confirmed by a further run (open limit stated in the Contract) |
+| Recorded evidence | Tester and Developer results | 52 tests of `tests.test_acceptance_migration_contract` and `tests.test_migration_map` re-run by Quality: OK; copies compared with `cmp`: identical; `git diff --stat origin/development...HEAD`: only the two copies, this Contract, `req_migration_contract.rst` and the test file | Issues 1 to 3 found and fixed in 2cdf2bc and b70ed10; re-run: 52 tests OK, copies identical; `syspilot.mece` (SYSP_REQ_MIGRATION_CONTRACT, all-type) and `syspilot.trace` (both, depth 2): no findings, no unresolved targets; limits: semantic review only | Trial runs happen outside the repository and cannot be re-run by Quality; strict build and full-suite counts taken from the records |
+| Fixes of run 7 against the spec (`SYSP_VC_MIGRATION_CONTRACT_7`) | `edges.tsv`, `nodes.txt`, `order.txt`, `cycles.txt`, `manifest.tsv`, `groups.tsv`, `--sub` formats in the Contract against `SYSP_REQ_MIGRATION_MAP` and the skill | All formats agree except `groups.tsv`: the Contract says header `path`/`group`, spec and skill say none (a header row passes only because it is read as a node and a group entry `path`/`group`) | none after 2cdf2bc (header dropped from the Contract, now agrees) | The other twelve text fixes of run 7 were read for consistency with the phase table, not confirmed by a further run (open limit stated in the Contract) |
 
 Verification is fully automated. Quality reviews the commands and results that the Developer and the Tester recorded, and executes a check itself only when a recorded result cannot support its judgment, recording the reason in the table above. A Markdown process artifact whose content has no automated check is verified by Quality's review, and the table above records that review and its limits.
 
@@ -369,9 +370,7 @@ Quality communicates its `proceed` judgment and supporting evidence directly to 
 
 | Artifact | Current issue | Required outcome |
 |---|---|---|
-| `migration.md` (both copies), Phase 2 formats, `groups.tsv` | The Contract says `groups.tsv` has a header `path` and `group`; `SYSP_REQ_MIGRATION_MAP`, `SKILL.md` and the script read it without a header. I ran a file with a header: it is accepted only because the header row becomes a node and a group, so `SYSP_VC_MIGRATION_CONTRACT_7` (formats agree) is not met (Actor Authoring Discipline: one authoritative source) | Contract text and spec/skill state the same format; the Architect decides which side changes, the shortest being to drop the header from the Contract; both copies stay identical |
-| Artifact table rows | Implementation row is `active` and its status line still reads "fixes of runs 1 to 3 done; later runs may add more", the Acceptance row is `pending` although its section says `complete`, and the rows of Architect and Technical Writer carry no reassessment after the Intent returned to draft and was approved again (scope change rule) | Developer and Tester set their rows to their true terminal status with evidence; Architect and Technical Writer record in their rows why their evidence still holds, or reopen them |
-| `tests/test_acceptance_migration_contract.py`, `test_groups_file_in_the_documented_format_gives_the_same_group_cycles` | The name says "documented format" but the test checks a file with and without a header, so it claims a tolerance that no spec states | After issue 1 is settled, the test checks the documented format only, or its name says what it tests |
+| None | None | None |
 
 ## User Validation And Approval
 
