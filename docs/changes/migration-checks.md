@@ -1,9 +1,9 @@
 # Change Contract: migration-checks
 
-**Status:** proposed<br>
+**Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Project Manager<br>
-**Current blocker:** Contract release by the User<br>
+**Current responsibility:** Architect<br>
+**Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
 
@@ -15,27 +15,28 @@ The handing-over actor appends one line as the last act before handing over, in 
 
 | Date | Time | From | To | Note |
 |--|--|--|--|--|
+| 2026-12-05 | 17:20 | Project Manager | Architect | Contract released by the User. Settled: I2 stays Contract text plus probe command; runs get only `migration.md` and three files, at most five runs. Open for you: OPEN 1 to 4 and 6 (you propose, the User decides). |
 
 ## Intent And Outcome
 
 **Status:** approved<br>
-**Approval evidence:** The User stated the request in chat on 2026-12-05: two check tools for the Migration Contract, plus four improvements named after an analysis of the earlier Migration Contract Changes (confirmation run after large fix waves, a way to check the rule 5 blocks, a run with the real actor chain, a small-migration profile).
+**Approval evidence:** The User stated the request in chat on 2026-12-05: two check tools for the Migration Contract, plus four improvements the User asked to bring into this Change, named I1 to I4 below: a confirmation run after large fix waves, a way to check the rule 5 blocks, a run with the real actor chain, a small-migration profile.
 
 ### Goal
 
-The Migration Contract gets two small check tools and four process improvements.
+The Migration Contract gets two small check tools and four process improvements (I1 to I4).
 
 Tools (standard library only, deterministic, language and tool neutral, like the skill `syspilot.migration-map`):
 
 - **A. Validator.** Reads a committed Migration Contract instance (Markdown) and reports violations. It only reads and never sets a gate. Examples of what it finds: a gate set before its phase is done, a gate set by someone other than the User, an invalid status value, `not verified` counted as passed, a missing mandatory field in the Evidence Manifest, expected divergences without User confirmation.
 - **B. Status command.** Counts from `manifest.tsv` which units already have their target file on disk and lists the missing ones. It also writes the manifest lines for `target none` and `scaffold` itself, so they are no longer added by hand after the skill call.
 
-Improvements to the Contract (from the analysis, points 1, 2, 3 and 6):
+Improvements to the Contract (the User asked for these in chat on 2026-12-05, after the Project Manager listed possible improvements):
 
-1. A confirmation run by a fresh actor is required after a large fix wave or after a change to rule 5.
-2. Rule 5 becomes checkable, not only described. The form is open (see Decisions And Evidence).
-3. The real actor chain (separate reviewer and translator B) is tested in a run with the Syspilot actors.
-4. A profile for small migrations is defined once, in one place, instead of single omission clauses.
+- **I1.** A confirmation run by a fresh actor is required after a large fix wave or after a change to rule 5.
+- **I2.** Rule 5 becomes checkable, not only described, inside the earlier decision: Contract text plus a probe command, no enforcement technique (see Decisions And Evidence).
+- **I3.** The real actor chain (separate reviewer and translator B) is tested in a run with the Syspilot actors.
+- **I4.** A profile for small migrations is defined once, in one place, instead of single omission clauses.
 
 ### Value
 
@@ -49,17 +50,17 @@ Rules:
 
 - The validator replaces no gate and no User entry. It only finds errors.
 - No code is copied from the Code Migration Kit. Only the idea of `queue_runner` (status from disk) is taken over. An Apache header is needed only if kit code is taken over; the Architect decides and gives the reason.
-- No enforcement technique (no adapter, no sandbox, no control store). That stays left out. Improvement 2 must stay inside this rule, or the Architect raises the conflict with the User.
-- Both copies of `migration.md` (`docs/Example Contracts/` and `docs/Syspilot Development Contracts/`) stay identical. The text changes only where it names the new commands or states one of the four improvements.
-- No trial and no trial file in the repository. A confirmation run and the actor-chain run live outside the repository, are never committed and are never named in any repository file or commit message; the Contract records findings in general terms only.
+- No enforcement technique (no adapter, no sandbox, no control store). That stays left out. I2 stays inside this rule.
+- Both copies of `migration.md` (`docs/Example Contracts/` and `docs/Syspilot Development Contracts/`) stay identical. The text changes only where it names the new commands or states one of I1 to I4.
+- No trial and no trial file in the repository. The confirmation run and the actor-chain run live outside the repository, are never committed and are never named in any repository file or commit message; the Contract records findings in general terms only.
 
-Not in scope: a different language pair, a judge runner, an inventory checker, a sample selector, automated cross-reference tests of the Contract text (analysis points 4, 5, 7 to 13).
+Not in scope: anything the User did not ask for in this Change, for example a different language pair, a judge runner, an inventory checker, a sample selector, automated cross-reference tests of the Contract text.
 
 ### Observable Outcome
 
 - The validator, run on a valid instance, reports no violation and exits 0; run on an instance with each of the five checks broken, it reports one line per violation and exits non-zero. Tests show both.
 - The status command, run on a `manifest.tsv`, prints the count of units with and without their target file and lists the missing ones; it writes the `target none` and `scaffold` lines. Tests show this.
-- The Contract names the commands (as a duty before gate requests or as a recommended help, as decided) and states the four improvements.
+- The Contract names the commands (as a duty before gate requests or as a recommended help, as decided) and states the four improvements I1 to I4.
 - A confirmation run and a run with the actor chain were made, and the Contract records their findings in general terms and the fixes.
 - Both copies of `migration.md` are identical, the tests pass, and no trial file is in the tree or the history.
 
@@ -73,7 +74,7 @@ Not in scope: a different language pair, a judge runner, an inventory checker, a
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
-| Contract release | yes | User | User authorization to start the Change; no other actor may set this gate | pending |
+| Contract release | yes | User | User authorization to start the Change; no other actor may set this gate; released by the User in chat on 2026-12-05 | approved |
 | Version control | yes | Project Manager | Branch `feature/migration-checks` from `origin/development`; squash-integrated into `development` at closure | active |
 | Infrastructure impact | yes | Admin | Workflow, CI and packaging artifacts that run or package the skills are confirmed by their owner or `not applicable` with a reason; the workspace outside the repository for the confirmation run and the actor-chain run is arranged | pending |
 | Product specification and architecture decisions | yes | Architect | The four open points decided with the User; the four improvements and the two tools specified; Affected Artifacts dispositioned | pending |
@@ -108,10 +109,10 @@ Impact query: to be run by the Architect with `get_need_links.py SYSP_REQ_MIGRAT
 | OPEN 2, decided by the User with the Architect: the minimum checks of the validator (proposal: the five named in the Goal) and the output (one line per violation, exit code) | The Architect proposes |
 | OPEN 3, decided by the User with the Architect: syntax of the manifest lines for `target none` and `scaffold` and the format of the status output | The Architect proposes |
 | OPEN 4, decided by the User with the Architect: how the tools appear in the Contract, a duty before gate requests or a recommended help | The Architect proposes |
-| OPEN 5, decided by the User with the Architect: the form of improvement 2 (rule 5 checkable). The earlier decision was Contract text and a probe command, and the request here excludes enforcement technique; a neutral probe command list per class, with the known bypass, or a check by the validator that the probe rows exist, may fit. If it needs more, the Architect names the conflict | The Architect proposes |
-| OPEN 6, decided by the User with the Architect: the threshold of a "large fix wave" for improvement 1 (for example a number of rows, or any change of rule 5) | The Architect proposes |
-| OPEN 7, decided by the User with the Architect: what the confirmation run and the actor-chain run receive, and whether the actor-chain run gets the repository (the earlier runs got only `migration.md` and three read-only files) | The Architect proposes; the earlier decision does not cover the actor-chain run |
-| OPEN 8, decided by the User with the Architect: limit of runs for the two runs and who decides a blocking finding | The Architect proposes; earlier trials used at most five and the Tester triaged |
+| OPEN 5 (decided by the User, chat 2026-12-05): form of I2 | Rule 5 stays with the earlier decision: Contract text plus a probe command, no enforcement technique. The validator may check at most that the probe line is in the Evidence Manifest. |
+| OPEN 6, decided by the User; the Architect proposes the threshold: when a fix wave counts as "large" for I1 (for example a number of rows, or any change of rule 5) | The Architect proposes with reason |
+| Decided by the User (chat 2026-12-05): what the actor-chain run and the confirmation run receive | Only `migration.md` and the three read-only files (skill `syspilot.migration-map`, `NOTICE`, `LICENSES/Apache-2.0.txt`); no repository |
+| Decided by the User (chat 2026-12-05): limit of runs and blocking | At most five runs; a finding is blocking only when it blocks a phase or contradicts the Contract |
 | Check for "no trial file in tree and history" | The Tester records `git status --short --ignored` before the first run. Before closure: no new path against the baseline, and `git diff --name-only development...HEAD` lists only paths named in Affected Artifacts or this Contract |
 
 ## Infrastructure Impact
