@@ -246,6 +246,15 @@ class MigrationContractRuleFiveProofTest(unittest.TestCase):
                 self.assertIn("`not verified`", rule)
                 self.assertRegex(lowered, r"silent omission is an error")
 
+    def test_block_must_refuse_by_effect_and_second_proof_shows_lift_and_return(self):
+        for folder in (EXAMPLE, OWN):
+            with self.subTest(folder=folder.name):
+                rule = " ".join(self.rule_five(folder).split())
+                self.assertIn("only if it refuses the class by its effect", rule)
+                self.assertIn("refuses only by command name is no block", rule)
+                self.assertIn("names the bypass tried", rule)
+                self.assertIn("compiler block lifts for the build owner in phase 5 and returns after it", rule)
+
     def test_gate_3_phase_6_and_admin_rows_name_the_proof(self):
         for folder in (EXAMPLE, OWN):
             with self.subTest(folder=folder.name):
@@ -268,6 +277,17 @@ class MigrationContractRuleFiveProofTest(unittest.TestCase):
                 self.assertIn("does not replace it", rule)
                 for tool in ("settings.json", "copilot", "claude", "vs code", "vscode", "sandbox", "hooks"):
                     self.assertNotIn(tool, rule.lower())
+
+
+class MigrationContractStatisticsItemTest(unittest.TestCase):
+    """SYSP_REQ_CONTRACT_STATISTICS_CLOSURE: the Migration Contract closes with the statistics checklist item."""
+
+    def test_closure_checklist_names_the_statistics_skill_in_both_copies(self):
+        for folder in (EXAMPLE, OWN):
+            with self.subTest(folder=folder.name):
+                text = canonical_template(read(folder / "migration.md"))
+                self.assertRegex(text, r"- \[ \] .*`syspilot\.contract-statistics` skill")
+                self.assertNotRegex(text, r"\|[^|\n]*statistics[^|\n]*\|")
 
 
 class MigrationContractProceduresTest(unittest.TestCase):

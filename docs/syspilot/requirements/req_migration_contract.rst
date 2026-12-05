@@ -51,10 +51,18 @@ Migration Contract
      command of each blocked class (compiler, long test run, mutating version
      control, plus any class the adopter adds) and records the refusal as an
      evidence manifest row before the Gate 3 request and before the first
-     phase 6 fix loop; Quality reads the row against the probe; each proof holds
+     phase 6 fix loop; a block counts only if it refuses the class by its
+     effect, so the row names a bypass tried (an absolute path or an alias) and
+     its refusal; the second proof also shows that the compiler block lifts for
+     the build owner in phase 5 and returns after it; Quality reads the row
+     against the probe; each proof holds
      only at the time of the probe; the gate stays a User row; a waiver is a
      Deviation Log entry with a reason, confirmed by the User at the gate, with
      the manifest result ``not verified``, and a silent omission is an error;
+     a probe in which a command is not refused and no waiver is intended
+     records the result ``failed`` and the phase does not start; the build
+     owner's rebuild and a commit at the end of a batch are not inside a
+     blocked loop;
    - name the Code Migration Kit as source and carry the Apache-2.0 notice for
      the material taken over; and
    - leave out the kit's tool settings file, build daemon, queue runner, cost
@@ -220,4 +228,6 @@ Migration Contract
    Both copies of the Contract require the probe proof before the Gate 3
    request and before the first phase 6 fix loop, name the Admin as prover and
    Quality as reader of the row, state that a proof holds only at probe time,
+   state that a block counts only if it refuses by effect with a bypass named
+   in the row, state that the second proof shows the compiler lift and return,
    state the waiver form, and are identical.
