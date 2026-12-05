@@ -89,7 +89,7 @@ Prerequisite: Rust is not installed on the User's machine. The Admin settles who
 | Product specification and architecture decisions | yes | Architect | Trial design (source features, checkpoints, how a fresh-context actor writes the source and how runs are triaged) and impact on the Contract text recorded; Affected Artifacts dispositioned | complete |
 | User-facing documentation | to be decided | Technical Writer | Documentation that names the Contract's procedures is current if a fix changes it; strict build passes | pending |
 | Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with each fix; commands and results recorded | active |
-| Acceptance test design and results | yes | Tester | Runs by fresh-context actors with only `migration.md`, each with its gaps and the checkpoints it loaded, recorded here in general terms; baseline and final check for "no trial file" recorded; acceptance tests updated where a fix changes checked text | pending |
+| Acceptance test design and results | yes | Tester | Runs by fresh-context actors with only `migration.md`, each with its gaps and the checkpoints it loaded, recorded here in general terms; baseline and final check for "no trial file" recorded; acceptance tests updated where a fix changes checked text | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results and the final run; judgment `proceed`; no open quality issue | pending |
 | User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
 | Closure decision | yes | Project Manager | Final outcome, validation disposition and integration state recorded | pending |
