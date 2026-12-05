@@ -46,12 +46,21 @@ Migration Contract
      ``NOTICE`` and ``LICENSES/Apache-2.0.txt`` as a prerequisite;
    - state that a Change Contract for work on parts that are not migrated has
      its own owner and gates and changes no phase or gate of the migration;
+   - require proof that the blocks of standing rule 5 work: the Admin tries,
+     with a harmless probe (a disposable copy or a command without effect), one
+     command of each blocked class (compiler, long test run, mutating version
+     control, plus any class the adopter adds) and records the refusal as an
+     evidence manifest row before the Gate 3 request and before the first
+     phase 6 fix loop; Quality reads the row against the probe; each proof holds
+     only at the time of the probe; the gate stays a User row; a waiver is a
+     Deviation Log entry with a reason, confirmed by the User at the gate, with
+     the manifest result ``not verified``, and a silent omission is an error;
    - name the Code Migration Kit as source and carry the Apache-2.0 notice for
      the material taken over; and
    - leave out the kit's tool settings file, build daemon, queue runner, cost
      log, language mappers, example run and fixtures, and the User's draft
-     control store, adapter and sandbox policy, which may be specified in a
-     later Change.
+     control store, adapter and sandbox policy; the proof of the blocks is
+     text only and names no tool or settings file.
 
 .. vc:: Migration Contract is listed and installable
    :id: SYSP_VC_MIGRATION_CONTRACT_1
@@ -202,3 +211,13 @@ Migration Contract
    The formats of ``edges.tsv``, ``nodes.txt``, ``order.txt``, ``cycles.txt``, ``manifest.tsv``,
    the groups file and the ``--sub`` rules in both copies of the Contract match the formats that
    ``SYSP_REQ_MIGRATION_MAP`` and the skill guidance state.
+
+.. vc:: Migration Contract requires proof of the rule 5 blocks
+   :id: SYSP_VC_MIGRATION_CONTRACT_8
+   :status: approved
+   :verifies: SYSP_REQ_MIGRATION_CONTRACT
+
+   Both copies of the Contract require the probe proof before the Gate 3
+   request and before the first phase 6 fix loop, name the Admin as prover and
+   Quality as reader of the row, state that a proof holds only at probe time,
+   state the waiver form, and are identical.

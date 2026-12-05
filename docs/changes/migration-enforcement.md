@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Architect<br>
+**Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -18,6 +18,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 10:20 | Project Manager | Architect | Contract release approved by the User; operation mode user-guided. Open: propose the reach (text only or text plus code) with reasons, and give a recommendation for each of the four open points; the User decides afterwards and nothing is decided in advance. |
 | 2026-12-05 | 10:04 | Architect | Project Manager | Reach proposed with reasons and one proposal for each of the four points, in Decisions And Evidence. Open: the User decides; then Architect completes Observable Outcome and the spec. |
 | 2026-12-05 | 10:30 | Project Manager | Architect | User accepted all four proposals with three additions (see Decisions And Evidence). Open: complete Observable Outcome, set the artifact rows (reach is Contract text only), then hand over. |
+| 2026-12-05 | 10:10 | Architect | Project Manager | Observable Outcome completed, spec and VC 8 added, architecture row complete. Open: the User approves the changed Intent and outcome (draft per the scope-change rule); the reach is text only, so owners of the rows marked to be decided can decide them. |
 
 ## Intent And Outcome
 
@@ -51,7 +52,14 @@ Open decisions. They are not settled here. The Architect proposes a reach first,
 
 ### Observable Outcome
 
-To be completed by the Architect after the User decides the four open points. At least: a reader of `migration.md` can tell from the Contract alone when the blocks must be proven, who proves them and where the proof is recorded, and what a waiver needs.
+A reader of `migration.md` can tell from the Contract alone:
+
+- when the blocks of standing rule 5 must be proven: before the Gate 3 request and before the first phase 6 fix loop;
+- who proves them (the Admin, by a probe in a disposable copy or with a command without effect, one command per blocked class) and who reads the result (Quality), and where the proof is recorded (an Evidence Manifest row named by the gate evidence);
+- that each proof holds only at the time of the probe, and that the gate stays the User's row;
+- what a waiver needs: a Deviation Log entry with a reason, confirmed by the User at the gate, with the result `not verified`; a silent omission is an error.
+
+Both copies of `migration.md` stay identical, and the text names no tool or settings file.
 
 ## Artifacts, Ownership And Process Gates
 
@@ -68,7 +76,7 @@ The rows marked `to be decided` depend on the reach the User chooses (open decis
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate. Given by the User in chat on 2026-12-05 | approved |
 | Version control | yes | Project Manager | Branch `feature/migration-enforcement`; squash-integrated into `development` at closure | active |
 | Infrastructure impact | to be decided | Admin | Workflow, CI and packaging artifacts are confirmed by their owner, or `not applicable` with a reason | pending |
-| Product specification and architecture decisions | yes | Architect | Reach proposed with reasons and decided with the User; the four open decisions settled and recorded; Affected Artifacts dispositioned | pending |
+| Product specification and architecture decisions | yes | Architect | Reach proposed with reasons and decided with the User; the four open decisions settled and recorded; Affected Artifacts dispositioned | complete |
 | User-facing documentation | to be decided | Technical Writer | Documentation that names rule 5 or its enforcement is current; strict build passes | pending |
 | Implementation and unit verification | to be decided | Developer | Both copies of `migration.md` identical with the settled text; code and unit tests only if the reach includes code; commands and results recorded | pending |
 | Acceptance test design and results | to be decided | Tester | Acceptance tests cover the new Contract text; no trial material in the repository | pending |
@@ -78,15 +86,17 @@ The rows marked `to be decided` depend on the reach the User chooses (open decis
 
 ## Architecture And Specification
 
-**Status:** pending
+**Status:** complete
 
 ### Affected Artifacts
 
-Impact query: pending, built by the Architect from `SYSP_REQ_MIGRATION_CONTRACT`; both directions; depth 2.
+Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --depth 2` (run in the Change `migration-evidence-trial`, same requirement, unchanged links). It reaches the Contract family and documentation Needs; only the requirement text, its VCs and the documents that name rule 5 change.
 
 | Artifact | Change | Rationale |
 |---|---|---|
 | `docs/Example Contracts/migration.md` and `docs/Syspilot Development Contracts/migration.md` | modified | Standing rule 5, the Admin row, the gate rows, the Deviation Log |
+| `docs/syspilot/requirements/req_migration_contract.rst` | modified | `SYSP_REQ_MIGRATION_CONTRACT` requires the proof; new `SYSP_VC_MIGRATION_CONTRACT_8` |
+| `tests/test_acceptance_migration_contract.py` | modified | One acceptance check of the proof text and the identity of both copies (Tester) |
 
 ### Decisions And Evidence
 
