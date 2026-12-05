@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Quality<br>
+**Current responsibility:** Architect<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -27,6 +27,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 14:00 | Tester | Architect | Run 2 had no blocking gap, so the first outcome is met and no run 3 is needed by the Contract rule. Copies identical, tests pass, new test for the statistics checklist item. One path in the branch diff is not named in Affected Artifacts: `req_contract_statistics.rst`. Open: name it there; then Quality. |
 | 2026-12-05 | 13:19 | Architect | Tester | Both spec files named in Affected Artifacts; the path check can close. Open: Tester closes the no-trial-file row, then Quality. |
 | 2026-12-05 | 14:30 | Tester | Quality | Path check re-run after the Architect named both requirement files: it passes. Acceptance row complete; run 2 had no blocking gap, no run 3. Open: Quality review. |
+| 2026-12-05 | 15:00 | Quality | Architect | Review of d3221af done: four open issues (Open Quality Issues). Open: Architect decides issue 3; then Tester (1), Developer (2), Technical Writer (2), Admin (4) each fix their own item; then Quality. |
 
 ## Intent And Outcome
 
@@ -90,7 +91,7 @@ Prerequisite: Rust is not installed on the User's machine. The Admin settles who
 | User-facing documentation | to be decided | Technical Writer | Documentation that names the Contract's procedures is current if a fix changes it; strict build passes | pending |
 | Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with each fix; commands and results recorded | active |
 | Acceptance test design and results | yes | Tester | Runs by fresh-context actors with only `migration.md`, each with its gaps and the checkpoints it loaded, recorded here in general terms; baseline and final check for "no trial file" recorded; acceptance tests updated where a fix changes checked text | complete |
-| Quality review | yes | Quality | Quality reviewed the recorded commands and results and the final run; judgment `proceed`; no open quality issue | pending |
+| Quality review | yes | Quality | Quality reviewed the recorded commands and results and the final run; judgment `proceed`; no open quality issue | active |
 | User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
 | Closure decision | yes | Project Manager | Final outcome, validation disposition and integration state recorded | pending |
 
@@ -264,14 +265,16 @@ Each row is a gap found by a run and its fix. Findings are in general terms only
 
 ## Quality Review
 
-**Status:** pending
+**Status:** active
 
-**Current judgment:** pending
+**Current judgment:** Not yet `proceed`: four open issues. Copies identical, 85 tests pass, strict docs build clean, branch diff holds only the six named paths, no trial material.
 
 ### Applied Review Methods
 
 | Method | Selected scope | Evidence | Findings | Limits |
 |---|---|---|---|---|
+| Recorded evidence | Tester and Developer results | Re-run by Quality: the three test modules (`tests.test_acceptance_migration_contract tests.test_migration_map tests.test_acceptance_setup_examples`) OK; `cmp` of both copies identical; strict docs build clean; `git log --name-only origin/development..HEAD`: the two copies, this Contract, two requirement files, the test file, all named in Affected Artifacts | none | Tests check phrases, not behavior; the trial runs are outside the repository and cannot be re-run by Quality |
+| Contract text, Findings tables and artifact rows read against the Observable Outcome; `syspilot.mece` and `syspilot.trace` on `SYSP_REQ_MIGRATION_CONTRACT` | Rule 5 text, Findings, Checkpoints, artifact table | Both skills: no findings, no unresolved targets. Reading found issues 1 to 4 | Issues 1 to 4 | Semantic review only; run 2 findings were fixed in one pass and by the Contract rule not retested |
 
 Verification is fully automated. Quality reviews the commands and results that the Developer and the Tester recorded, and executes a check itself only when a recorded result cannot support its judgment, recording the reason in the table above. A Markdown process artifact whose content has no automated check is verified by Quality's review, and the table above records that review and its limits.
 
@@ -281,7 +284,10 @@ Quality communicates its `proceed` judgment and supporting evidence directly to 
 
 | Artifact | Current issue | Required outcome |
 |---|---|---|
-| none yet | | |
+| Acceptance Testing, `Trial findings` | A second, empty `Trial findings` template table stays above the filled one; the run 1 rows have four cells under a five-column header (the phase sits under `Blocking`, `BLOCKING:` is inside the finding) | One `Trial findings` table; every row has the same five columns | 
+| Artifact table rows and section statuses | Implementation row is `active` and its section `pending`; User-facing documentation row is `to be decided` and its section `pending` with empty tables; Quality row is mine | Developer sets the Implementation row and section to `complete` (run 2 was the last); Technical Writer decides the documentation row (the earlier Changes show `not applicable` with the grep evidence) |
+| `docs/syspilot/requirements/req_migration_contract.rst`, `SYSP_VC_MIGRATION_CONTRACT_8` | The Contract now requires that a block refuses by effect, with the bypass named in the proof row, and that the second proof shows the compiler lift and return. The requirement states neither; the Decisions row says the User confirms them at validation, and Affected Artifacts says the Architect updates the spec when a fix changes what the Contract promises (Coding guideline rule 1: traceability) | Architect adds both to the requirement (and VC 8 if it checks them) or records why the spec stays as it is |
+| Infrastructure Impact, row `Access of fresh-context actors` | Says "if the User agrees to the recommendation", but the User decided (Decisions And Evidence) | Admin states the decided access as settled |
 
 ## User Validation And Approval
 
