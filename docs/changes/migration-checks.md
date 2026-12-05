@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** Architect<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -16,6 +16,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | Date | Time | From | To | Note |
 |--|--|--|--|--|
 | 2026-12-05 | 17:20 | Project Manager | Architect | Contract released by the User. Settled: I2 stays Contract text plus probe command; runs get only `migration.md` and three files, at most five runs. Open for you: OPEN 1 to 4 and 6 (you propose, the User decides). |
+| 2026-12-05 | 18:43 | Project Manager | Architect | User decided OPEN 1 to 4 and 6 in chat: `check` in a new skill `syspilot.migration-check`; `status` and `mark` in `syspilot.migration-map`; five checks as proposed, the two unchecked points stay with Quality and the history and are named as the validator's limit; all three commands a duty (check before every gate request by the Project Manager, a failing check stops the request); large wave = 10 or more findings per run, or any change to a standing rule, gate row or format block; the User reviews the threshold after the first uses; the Architect checks that the small-migration profile limits the cost for very small migrations. Open for you: record the decisions in your rows, write the specification, complete the Observable Outcome with the Project Manager, who presents it for approval. |
 | 2026-12-05 | 17:22 | Architect | Project Manager | Proposals for OPEN 1 to 4 and 6 are in Decisions And Evidence, each with a recommendation and reason; the Apache header question is decided (not needed). The User decides; I write the specification after that. |
 
 ## Intent And Outcome
