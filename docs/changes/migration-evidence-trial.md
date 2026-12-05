@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Tester<br>
+**Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -39,6 +39,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 06:40 | Project Manager | Architect | User decided after run 6: fix all 12 gaps with the settlements in Decisions And Evidence, then run 7 as the last run. Open: triage of run 6, Developer fixes in both copies, run 7. |
 | 2026-12-05 | 06:42 | Architect | Developer | Run 6 triaged: all 12 accepted, four settled by the User, nodes.txt added to the formats. Open: Developer fixes both copies, then run 7. |
 | 2026-12-05 | 06:50 | Developer | Tester | All 12 run-6 findings are fixed in both copies (identical), with `nodes.txt` and the four User settlements; tests and strict build pass. Open: run 7, the last run, by a fresh subagent with only `migration.md`. |
+| 2026-12-05 | 07:20 | Tester | Project Manager | Run 7 (last) reached the end, judge 34 of 34, but shows 3 BLOCKING and 12 editorial gaps (Trial findings, run 7). By the User decision no run 8: stop and report to the User. |
 
 ## Intent And Outcome
 
@@ -204,7 +205,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 | Scenario | Traces to | Result | Evidence |
 |---|---|---|---|
 | Evidence Manifest lists language, mode, environment and generated-artifact licences | Observable outcome 1 | passed | `.venv/bin/python -m unittest tests.test_acceptance_migration_contract`: 44 tests OK (`SYSP_VC_MIGRATION_CONTRACT_6`) |
-| Trial migration run through all phases and gates, repeated until no gap | Observable outcome 2 | run 1: 22 gaps, fixed; run 2 by a fresh agent with only `migration.md`: all phases and gates reached, parity 18 of 18, 28 gaps, fixed; run 3 by a fresh agent: all phases and gates reached, judge 14 of 14, 14 gaps, fixed; run 4 by a fresh agent: all phases and gates reached, judge 17 of 17, 15 gaps, fixed; run 5 by a fresh agent: all phases and gates reached, judge 18 of 18, 11 gaps found, fixed. confirmation run 6 (User decision) by a fresh agent: all phases and gates reached, judge 28 of 28, 4 blocking and 8 editorial gaps; the Project Manager asks the User | Findings table below; baseline of the work tree recorded before run 1 |
+| Trial migration run through all phases and gates, repeated until no gap | Observable outcome 2 | run 1: 22 gaps, fixed; run 2 by a fresh agent with only `migration.md`: all phases and gates reached, parity 18 of 18, 28 gaps, fixed; run 3 by a fresh agent: all phases and gates reached, judge 14 of 14, 14 gaps, fixed; run 4 by a fresh agent: all phases and gates reached, judge 17 of 17, 15 gaps, fixed; run 5 by a fresh agent: all phases and gates reached, judge 18 of 18, 11 gaps found, fixed. confirmation run 6 (User decision) by a fresh agent: all phases and gates reached, judge 28 of 28, 4 blocking and 8 editorial gaps; run 7 (last) by a fresh agent: all phases and gates reached, judge 34 of 34, 3 blocking and 12 editorial gaps; no run 8, the Project Manager reports to the User | Findings table below; baseline of the work tree recorded before run 1 |
 | No trial file in the working tree or the history | Observable outcome 3 | pending | |
 
 ### Trial findings
@@ -315,6 +316,21 @@ Each row is a gap found by a trial run and its fix. Write findings in general te
 | 6 | Gate 4 | Referee already stated in the draft: edit and log entry needed? | EDITORIAL: Proposed: A confirmed draft value needs neither |
 | 6 | Facts | Licence of hand-written artifacts; who enters the batch size | EDITORIAL: Proposed: Add `own work` rule; the Architect enters it |
 | 6 | 7 | Obsolete class: can a scenario show it | EDITORIAL: Proposed: Say so |
+| 7 | 2 | Skill and licence text are only `copy from the Syspilot repository`; a run without the repository cannot create them | BLOCKING: Proposed: Ship them with the Contract or name a source; or state the formats |
+| 7 | 2 | The `--groups` file format is not specified | BLOCKING: Proposed: Define it in the Contract |
+| 7 | 2 | `--sub` plain replacement hits already rewritten paths | BLOCKING: Proposed: Specify matching order or whole-path anchors |
+| 7 | 2 | Scaffold row position; empty `__init__` rule | EDITORIAL: Proposed: State both |
+| 7 | Gates | Gate evidence commit order is hard to follow | EDITORIAL: Proposed: Numbered per-gate commit recipe |
+| 7 | Gates | Handover when owner of N+1 equals owner of N | EDITORIAL: Proposed: State the rule |
+| 7 | 3 | Amendment between handover and Gate 4: who has responsibility | EDITORIAL: Proposed: Name the temporary-authority rule |
+| 7 | 3 | Re-round and isolation on tiny codebases | EDITORIAL: Proposed: Skip clause for small codebases |
+| 7 | 0, 5 | `No test runs` versus one build for interpreted sources; Admin transport row | EDITORIAL: Proposed: Clarify both |
+| 7 | 2 | `allocation-guard` evidence without a shared sentinel | EDITORIAL: Proposed: Give an example |
+| 7 | 4 | Reviewer minimums do not fit a 4-file codebase | EDITORIAL: Proposed: Scale with size |
+| 7 | 1, 6 | Judge `new` command format and binding time | EDITORIAL: Proposed: Specify both |
+| 7 | 7 | Judge cannot express an expected divergence | EDITORIAL: Proposed: Add a minimal format |
+| 7 | all | Format of the accepting actor in the evidence row | EDITORIAL: Proposed: Define it |
+| 7 | 3 | Reviewer independence with one agent playing all actors | EDITORIAL: Proposed: Single-agent mode |
 | 1 to 5 | 2 | The skill file formats were reported in every run, and run 5 required them in the Contract | Cause: in runs 1 to 3 I settled the finding as a prerequisite with the formats left in the skill, to keep one definition. That judged by drift risk and ignored that the trial reader has only the Contract, and the later fix text named the skill but not the formats. Fix: formats in the Contract (see Decisions And Evidence); VC 7 checks that Contract and skill agree. |
 
 ## Quality Review
