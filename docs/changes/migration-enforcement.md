@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Admin<br>
+**Current responsibility:** Tester<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -21,6 +21,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 10:10 | Architect | Project Manager | Observable Outcome completed, spec and VC 8 added, architecture row complete. Open: the User approves the changed Intent and outcome (draft per the scope-change rule); the reach is text only, so owners of the rows marked to be decided can decide them. |
 | 2026-12-05 | 10:45 | Project Manager | Developer | User approved the completed Observable Outcome with two additions (floor of three classes; Tester row included, checks VC 8). Open: Developer writes the text in both copies of `migration.md` and sets its unit row; Admin sets its infrastructure row; documentation row is the Technical Writer's decision. |
 | 2026-12-05 | 10:20 | Developer | Admin | Rule 5 proof written into both copies of `migration.md` (identical): classes, timing, proof by probe, validity, waiver; Gate 3 row, phase 6 step 2 and the Admin row name the proofs. No code. Open: Admin sets its infrastructure row; then Tester, Technical Writer, Quality. |
+| 2026-12-05 | 10:15 | Admin | Tester | Infrastructure row set to not applicable with reasons; CI, release scripts, Setup and packaging need no change and both `migration.md` copies are identical. Open: Tester checks `SYSP_VC_MIGRATION_CONTRACT_8`. |
 
 ## Intent And Outcome
 
@@ -78,7 +79,7 @@ The rows marked `to be decided` depend on the reach the User chooses (open decis
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate. Given by the User in chat on 2026-12-05 | approved |
 | Version control | yes | Project Manager | Branch `feature/migration-enforcement`; squash-integrated into `development` at closure | active |
-| Infrastructure impact | to be decided | Admin | Workflow, CI and packaging artifacts are confirmed by their owner, or `not applicable` with a reason | pending |
+| Infrastructure impact | to be decided | Admin | Workflow, CI and packaging artifacts are confirmed by their owner, or `not applicable` with a reason | not applicable |
 | Product specification and architecture decisions | yes | Architect | Reach proposed with reasons and decided with the User; the four open decisions settled and recorded; Affected Artifacts dispositioned | complete |
 | User-facing documentation | to be decided | Technical Writer | Documentation that names rule 5 or its enforcement is current; strict build passes | pending |
 | Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with the settled text; code and unit tests only if the reach includes code; commands and results recorded | complete |
@@ -115,10 +116,16 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 
 ## Infrastructure Impact
 
-**Status:** pending
+**Status:** not applicable
+
+Checked against the infrastructure, not only the Needs. The Change edits process text in the two copies of `migration.md` and adds no code, so no tool or workflow reads it.
 
 | Infrastructure artifact | Impact | Required action and evidence |
 |---|---|---|
+| `.github/workflows/release.yml`, `scripts/check_release_*.py` | None | They name no Contract file and no rule text (unchanged since the migration-contract Change). |
+| `docs/Syspilot Contracts/setup.md` | None | The selection row for `migration.md` exists; Setup copies the file as it is, so the new text installs without an edit. |
+| Packaging, skills | None | No skill or script is touched; the Apache-2.0 notice in the file is outside the lines this Change edits (`git show --stat dd04a95`: only both `migration.md` copies and this Contract). |
+| Seeded-copy identity | Holds | `diff` of `docs/Example Contracts/migration.md` and `docs/Syspilot Development Contracts/migration.md` shows no difference, so Setup's identity check still passes. |
 
 ## User-Facing Documentation
 
