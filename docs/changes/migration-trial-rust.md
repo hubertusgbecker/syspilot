@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Architect<br>
+**Current responsibility:** Admin<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -16,6 +16,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | Date | Time | From | To | Note |
 |--|--|--|--|--|
 | 2026-12-05 | 10:41 | Project Manager | Architect | Contract released by the User; the User installs Rust himself before the first run. Branch is on origin/development. |
+| 2026-12-05 | 10:42 | Architect | Admin | Trial design recorded: source features, checkpoints, runs and triage. Open: Admin records Rust and the trial workspace; the User decides what a run actor receives besides migration.md (row in Decisions And Evidence). |
 
 ## Intent And Outcome
 
@@ -85,11 +86,11 @@ Prerequisite: Rust is not installed on the User's machine. The Admin settles who
 
 ## Architecture And Specification
 
-**Status:** pending
+**Status:** complete
 
 ### Affected Artifacts
 
-Impact query: pending, built by the Architect from `SYSP_REQ_MIGRATION_CONTRACT`; both directions; depth 2.
+Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --depth 2` (same requirement as in the earlier trial Change, links unchanged). Only the Contract text and the checks on it change. `SYSP_REQ_MIGRATION_CONTRACT` and its VCs change only if a fix alters what the Contract promises; the Architect then updates them in the same Change.
 
 | Artifact | Change | Rationale |
 |---|---|---|
@@ -103,6 +104,10 @@ Impact query: pending, built by the Architect from `SYSP_REQ_MIGRATION_CONTRACT`
 | Trial material stays outside the repository and is not named in it | User request of 2026-12-05 |
 | Check for "no trial file in tree and history" | Before the first run the Tester records `git status --short --ignored` as a baseline. Before closure: the same command shows no new path against the baseline, and `git diff --name-only development...HEAD` lists only paths named in Affected Artifacts or this Contract. The trial runs in a folder outside the work tree. |
 | Limit of runs | At most five. After run 5 with a blocking gap, the Project Manager asks the User. |
+| Trial design: source | A command-line program of about 40 files, written by an actor in a fresh context that sees only the feature list below, never the Contract, in the trial folder outside the repository. Features: a class hierarchy of at least three levels with an abstract base; custom exceptions with chaining and non-zero exit codes; at least two packages that import each other, with no file cycle between them, and one file cycle; shared mutable state, parent and child references, callbacks that hold references and iterators over borrowed data (the ownership and lifetime classes of the gap inventory); and its own test suite, part of it calling the program as a command-line program. The writer states in its report which file holds which feature, so the Tester can check the checkpoints. |
+| Trial design: checkpoints | Each of the six User checkpoints is bound to a source feature that forces it: the 20-file sample needs at least 40 files, half of the sample random and half targeted at cycle and lifetime files; group cycles need the package cycle without a file cycle; the inventory needs the ownership and lifetime features; the probe needs the Admin's disposable copy; phase 5 needs a real compiler; the inherited suite needs the source tests that call the program. The Tester records per run which checkpoints it loaded and whether a gap showed, in the Findings table. |
+| Trial design: runs and triage | At most five runs, each by an actor in a fresh context. After each run the Tester records findings with the Blocking column; the Architect triages: a blocking finding is fixed, an editorial one is fixed in the same pass but not retested. A finding that returns is fixed in the Contract text itself, not by a pointer, because the earlier trial showed that a pointer leaves a reader with only the Contract without the answer. |
+| OPEN, decided by the User: what the run actor receives besides `migration.md` | The Contract names a Syspilot checkout (the skill `syspilot.migration-map`, `NOTICE`, `LICENSES/Apache-2.0.txt`) as a prerequisite, and the scope says only `migration.md`. A 40-file graph by hand is heavy and the skill is needed for group cycles. Recommendation: the trial folder also holds read-only copies of exactly those named prerequisites, no Change documents. Without it phase 2 runs by hand computation, which the Contract allows. |
 | Open, for the Admin: who installs Rust | Decided by the User on 2026-12-05: the User installs Rust before the first run (`brew install rust`). The Admin records that this is settled. |
 
 ## Infrastructure Impact
