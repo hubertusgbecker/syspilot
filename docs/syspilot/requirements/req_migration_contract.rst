@@ -38,7 +38,7 @@ Migration Contract
      source language, the target language, the migration mode (structure
      preserving or redesign, as decided in phase 0), the environment with the
      toolchain versions used, and the licence of every generated artifact;
-   - define in phase 2 the formats of the edge list, the order and cycle files,
+   - define in phase 2 the formats of the edge list, the node list, the order and cycle files,
      the work manifest and the ``--sub`` substitution, in the words of
      ``SYSP_REQ_MIGRATION_MAP``, so that the order can be computed by hand when
      the skill is absent;
@@ -197,6 +197,6 @@ Migration Contract
    :status: approved
    :verifies: SYSP_REQ_MIGRATION_CONTRACT
 
-   The formats of ``edges.tsv``, ``order.txt``, ``cycles.txt``, ``manifest.tsv``
+   The formats of ``edges.tsv``, ``nodes.txt``, ``order.txt``, ``cycles.txt``, ``manifest.tsv``
    and ``--sub`` in both copies of the Contract match the formats that
    ``SYSP_REQ_MIGRATION_MAP`` and the skill guidance state.
