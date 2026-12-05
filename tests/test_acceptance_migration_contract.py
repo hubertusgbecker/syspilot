@@ -201,6 +201,26 @@ class MigrationContractContentTest(unittest.TestCase):
             self.assertNotIn(term, self.text)
 
 
+class MigrationContractManifestFactsTest(unittest.TestCase):
+    """SYSP_VC_MIGRATION_CONTRACT_6"""
+
+    def test_manifest_names_the_facts_in_both_copies(self):
+        for folder in (EXAMPLE, OWN):
+            with self.subTest(folder=folder.name):
+                text = read(folder / "migration.md")
+                section = text.split("## Evidence Manifest", 1)[1].split("\n## ", 1)[0].lower()
+                for fact in ("source language", "target language", "migration mode", "environment", "toolchain", "licence"):
+                    self.assertIn(fact, section)
+
+    def test_template_has_an_entry_place_for_each_fact(self):
+        template = canonical_template(read(EXAMPLE / "migration.md"))
+        facts = template.split("## Migration Facts", 1)[1].split("\n## ", 1)[0]
+        for cell in ("Source language", "Target language", "Migration mode", "Environment item", "Generated artifact"):
+            self.assertIn(f"| {cell}", facts)
+        self.assertIn("| Licence |", facts)
+        self.assertIn("| Version |", facts)
+
+
 class MigrationContractProceduresTest(unittest.TestCase):
     """Phase Procedures, from the User's second validation: one procedure per phase row."""
 
@@ -287,6 +307,13 @@ class MigrationMapCliTest(unittest.TestCase):
         self.order("from\tto\na\tb\nb\ta\n", "--groups", groups)
         self.assertEqual(read(self.dir / "out" / "group-cycles.txt").splitlines(), ["# strongly connected components > 1 group: 0"])
 
+    def test_groups_file_without_header_gives_the_group_cycles(self):
+        edges = "from\tto\na1\tb1\nb2\ta2\n"
+        self.order(edges, "--groups", self.write("groups.tsv", "a1\tA\na2\tA\nb1\tB\nb2\tB\n"))
+        self.assertEqual(
+            read(self.dir / "out" / "group-cycles.txt"), "# strongly connected components > 1 group: 1\nA\tB\n"
+        )
+
     def test_node_missing_from_groups_fails(self):
         groups = self.write("groups.tsv", "a\tG\n")
         result = self.order("from\tto\na\tb\n", "--groups", groups)
@@ -325,6 +352,12 @@ class MigrationMapCliTest(unittest.TestCase):
             read(self.dir / "manifest.tsv").splitlines(),
             ["source\ttarget", "src/a.py\tout/a.rs", "src/b.py\tout/b.rs"],
         )
+
+    def test_contract_sub_example_and_overlapping_rules(self):
+        self.manifest("src/a.py\n", "src/=lib/", ".py=.go")
+        self.assertEqual(read(self.dir / "manifest.tsv").splitlines()[1], "src/a.py\tlib/a.go")
+        self.manifest("src/a.py\n", ".py=.go", "src/=lib/", "lib/=src/")
+        self.assertEqual(read(self.dir / "manifest.tsv").splitlines()[1], "src/a.py\tsrc/a.go")
 
     def test_manifest_refuses_unchanged_target(self):
         result = self.manifest("a.py\nb.txt\n", ".py=.rs")
