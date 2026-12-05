@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Developer<br>
+**Current responsibility:** Tester<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -20,6 +20,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 10:42 | Admin | Tester | Rust is installed on the User's machine (1.100.1) and a trial folder outside the work tree exists. Open: the User's decision on what a run actor receives besides `migration.md`; no run starts before it. |
 | 2026-12-05 | 12:00 | Tester | Architect | Run 1 done: all phases and gates reached, judge 279 of 282; 8 BLOCKING and 8 editorial finding groups, all six checkpoints loaded and each showed a gap (Acceptance Testing). Open: triage, Developer fixes in both copies, run 2. |
 | 2026-12-05 | 11:50 | Architect | Developer | Run 1 triaged: all accepted, eight blocking settled in Decisions And Evidence; spec updated for the rule 5 refinement. Open: Developer fixes both copies, then run 2. |
+| 2026-12-05 | 12:10 | Developer | Tester | All 16 groups of run 1 are fixed in both copies (identical), incl. the rule 5 refinement and the eight settlements; tests and strict build pass. Open: run 2 by a fresh actor; my row stays `active` until the last run. |
 
 ## Intent And Outcome
 
@@ -81,7 +82,7 @@ Prerequisite: Rust is not installed on the User's machine. The Admin settles who
 | Infrastructure impact | yes | Admin | Who installs Rust, on which machine and at which version, is settled and recorded; the trial workspace outside the repository and the access of the fresh-context actors are arranged; other workflow, CI and packaging artifacts are confirmed by their owner or `not applicable` with a reason | complete |
 | Product specification and architecture decisions | yes | Architect | Trial design (source features, checkpoints, how a fresh-context actor writes the source and how runs are triaged) and impact on the Contract text recorded; Affected Artifacts dispositioned | complete |
 | User-facing documentation | to be decided | Technical Writer | Documentation that names the Contract's procedures is current if a fix changes it; strict build passes | pending |
-| Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with each fix; commands and results recorded | pending |
+| Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with each fix; commands and results recorded | active |
 | Acceptance test design and results | yes | Tester | Runs by fresh-context actors with only `migration.md`, each with its gaps and the checkpoints it loaded, recorded here in general terms; baseline and final check for "no trial file" recorded; acceptance tests updated where a fix changes checked text | pending |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results and the final run; judgment `proceed`; no open quality issue | pending |
 | User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
@@ -167,6 +168,7 @@ Checked against the infrastructure itself. The trial changes only the text of th
 ### Changed Artifacts And Verification
 
 | Artifact | Change | Verification evidence |
+| Both copies of `migration.md` (run 1 fixes) | 8 blocking and 8 editorial groups as triaged: intentional drops (`divergences.tsv`, Gate 1), min(20, n) sample with language categories, group level chosen with cyclic-module case, `support` rows, rule 5 refinement (build owner rebuild, batch-end commit), failed probe record, recount on a clean build, mixed inherited suite, reference version, `hidden` class, Gate 7 request, single-agent pointer, scenario format, `from pkg import name` edge, inventory re-run, rulebook examples, insertion convention, cost unit, gate numbering. | 152 tests OK, strict docs build clean, copies identical |
 |---|---|---|
 
 ## Acceptance Testing
