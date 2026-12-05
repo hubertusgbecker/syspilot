@@ -42,8 +42,27 @@ Migration Contract
      the optional groups file, the work manifest and the ``--sub`` substitution
      (rules apply one after the other, in order, and must not overlap), in the
      words of ``SYSP_REQ_MIGRATION_MAP``, so that the order can be computed by
-     hand when the skill is absent; and name a Syspilot checkout with the skill,
-     ``NOTICE`` and ``LICENSES/Apache-2.0.txt`` as a prerequisite;
+     hand when the skill is absent; and name a Syspilot checkout with the skills
+     ``syspilot.migration-map`` and ``syspilot.migration-check``, ``NOTICE`` and
+     ``LICENSES/Apache-2.0.txt`` as a prerequisite;
+   - make the three commands a duty: ``mark`` writes the manifest rows for
+     ``target none``, ``scaffold`` and ``support`` in phase 2, ``status`` is the
+     queue of phase 4 and its count goes in the Gate 5 request, and the Project
+     Manager runs ``check`` before every gate request, puts its result in the
+     request, and a failing check stops the request; when the skills are
+     absent, the recorded hand computation stays the fallback; and state that
+     ``check`` does not read who set a gate and does not read the User's
+     confirmation of expected divergences, which stay with Quality and the
+     commit history, and that it replaces no gate;
+   - start the procedure of the proof of the rule 5 blocks in the evidence row
+     with ``probe:``, so that ``check`` can find it;
+   - define once, in one section, a profile for small migrations, fewer than
+     20 source units by the phase 0 count, chosen by the User at Gate 1 and
+     recorded as a migration fact, ended at Gate 3 when the manifest holds 20
+     units or more; the profile collects the existing omissions for small size
+     and relaxes no gate, no standing rule, no proof of the blocks, no judge
+     validation and none of the three commands, because each command costs less
+     than the hand work it replaces;
    - state that a Change Contract for work on parts that are not migrated has
      its own owner and gates and changes no phase or gate of the migration;
    - require proof that the blocks of standing rule 5 work: the Admin tries,
@@ -69,6 +88,14 @@ Migration Contract
      log, language mappers, example run and fixtures, and the User's draft
      control store, adapter and sandbox policy; the proof of the blocks is
      text only and names no tool or settings file.
+
+   For work on the example itself, Syspilot's own development, the example
+   text is not the place: when the findings of one trial run at the text are
+   fixed and they number 10 or more, or the fix changes a standing rule, a gate
+   row or a format block, a fresh actor (fresh session, no shared history)
+   makes a confirmation run at the changed text before the Change closes, and
+   the Change Contract records it in general terms. The User reviews the
+   threshold after the first uses.
 
 .. vc:: Migration Contract is listed and installable
    :id: SYSP_VC_MIGRATION_CONTRACT_1
@@ -132,7 +159,7 @@ Migration Contract
    The skill ``syspilot.migration-map`` shall compute, deterministically and
    with the standard library only, the migration order and the work manifest
    from an edge list. It shall not extract edges from source code, because
-   that depends on the language. Its script has two subcommands.
+   that depends on the language. Its script has four subcommands.
 
    ``order --edges FILE --out DIR [--nodes FILE] [--groups FILE]``
 
@@ -162,10 +189,31 @@ Migration Contract
      in the given order.
    - It refuses to write when a target equals its source.
 
-   Both subcommands shall exit non-zero, write a diagnostic to standard error
+   ``status --manifest FILE --root DIR``
+
+   - It reads the work manifest and prints to standard output ``done N``,
+     ``missing M`` and then one line ``missing`` and the target, separated by
+     a tab, for each missing target, in manifest order. A row whose target is
+     ``none`` counts as done; any other row counts as done when its target is
+     a file under ``DIR``. Scaffold and support rows are counted like unit rows.
+   - It exits 0 for any report, also when files are missing.
+
+   ``mark --manifest FILE [--none SOURCE ...] [--scaffold TARGET ...] [--support TARGET ...]``
+
+   - ``--none`` sets the target of each listed unit row to ``none``; a row that
+     already has ``none`` is left as it is.
+   - ``--scaffold`` and ``--support`` append one row each after the last row,
+     with ``scaffold`` or ``support`` in the ``source`` column and the path in
+     the ``target`` column.
+   - It needs at least one option, applies all of them or none, and keeps the
+     header and the order of all other rows.
+
+   All subcommands shall exit non-zero, write a diagnostic to standard error
    and create no output file for a missing input, a row without two columns, a
    missing header, a node missing from ``--groups``, an unlisted edge node
-   with ``--nodes``, or a ``--sub`` without ``=`` or with an empty left side.
+   with ``--nodes``, or a ``--sub`` without ``=`` or with an empty left side, and, for ``mark``, a
+   ``--none`` source that is no unit row, an appended row that already exists, an
+   empty path, and a call with no option; for ``mark`` nothing is written then.
    The skill guidance shall state that edge extraction stays with each
    migration, checked by two separate reviewers, and shall match the tested
    behavior.
@@ -231,3 +279,114 @@ Migration Contract
    state that a block counts only if it refuses by effect with a bypass named
    in the row, state that the second proof shows the compiler lift and return,
    state the waiver form, and are identical.
+
+.. vc:: Migration Contract makes the three commands a duty and names the limit of check
+   :id: SYSP_VC_MIGRATION_CONTRACT_9
+   :status: approved
+   :verifies: SYSP_REQ_MIGRATION_CONTRACT
+
+   Both copies of the Contract, which are identical, state ``mark`` in phase 2,
+   ``status`` as the queue of phase 4 and its count in the Gate 5 request, and
+   ``check`` as the duty of the Project Manager before every gate request with
+   its result in the request; state the hand computation as fallback; state the
+   two points that ``check`` does not read; require ``probe:`` at the start of
+   the procedure of the rule 5 proof row; and name both skills in the
+   prerequisite.
+
+.. vc:: Migration Contract defines one small-migration profile
+   :id: SYSP_VC_MIGRATION_CONTRACT_10
+   :status: approved
+   :verifies: SYSP_REQ_MIGRATION_CONTRACT
+
+   Both copies hold one section for the profile with its threshold, who
+   chooses it and when, the migration fact that records it, when it ends, the
+   list of relaxations, and the list of what it does not relax. The single
+   clauses elsewhere that name a small size refer to the section and do not
+   state their own threshold. A migration fact row records the profile.
+
+.. vc:: Confirmation run after a large fix wave is required for the Contract's own development
+   :id: SYSP_VC_MIGRATION_CONTRACT_11
+   :status: approved
+   :verifies: SYSP_REQ_MIGRATION_CONTRACT
+
+   For every Change that edits the Migration Contract text after a trial run,
+   the Change Contract's findings table shows, for each run, the number of
+   findings fixed and whether a standing rule, a gate row or a format block
+   changed; where the threshold is met, a confirmation run by a fresh actor is
+   recorded before closure. Quality reads this at its review. The example text
+   itself does not state the rule.
+
+.. vc:: Status counts from disk and mark writes the special manifest rows
+   :id: SYSP_VC_MIGRATION_MAP_6
+   :status: approved
+   :verifies: SYSP_REQ_MIGRATION_MAP
+
+   ``status`` on a manifest with files present, files missing and ``none``
+   targets prints the counts and the missing targets in manifest order and
+   exits 0. ``mark`` sets ``none``, appends ``scaffold`` and ``support`` rows
+   and leaves all other rows unchanged; each listed ``mark`` error case exits
+   non-zero with a diagnostic and leaves the manifest unchanged.
+
+.. req:: Migration Check Skill
+   :id: SYSP_REQ_MIGRATION_CHECK
+   :status: approved
+   :implements: SYSP_US_MIGRATION_CONTRACT
+   :specializes: SYSP_REQ_MIGRATION_CONTRACT
+   :realized_by: .github/skills/syspilot.migration-check/scripts/migration_check.py
+
+   The skill ``syspilot.migration-check`` shall read a committed Migration
+   Contract instance (Markdown) and report violations of five checks,
+   deterministically and with the standard library only. It shall only read:
+   it edits no file, sets no gate and replaces no gate or User entry. Its
+   command is ``check --contract FILE``. It reads the table of the section
+   ``Artifacts, Ownership And Process Gates`` by the first cell of a row
+   (``Gate N`` and ``Phase N``), the tables of the sections ``Phase Evidence``
+   and ``Deviation Log``, and nothing else.
+
+   - **Gate order.** A gate row is ``approved`` only when the row of the phase
+     before it is ``complete`` or ``not applicable``, every earlier gate is
+     ``approved`` or ``not applicable``, and, for Gate 0, ``Contract release``
+     is ``approved``. A phase row is ``complete`` only when its own gate is
+     ``approved``.
+   - **Status values.** The status of a gate row is ``pending``, ``approved``
+     or ``not applicable``; of a phase row ``pending``, ``complete`` or ``not
+     applicable``; a text after ``not applicable`` in parentheses is allowed.
+     The result of a Phase Evidence row is one of ``passed``, ``failed``,
+     ``unsupported`` and ``not verified``.
+   - **Evidence.** Every phase row that is ``complete`` has at least one Phase
+     Evidence row with all five fields filled. The last evidence row of the
+     phase decides: ``failed`` is a violation; ``unsupported`` or ``not
+     verified`` is a violation unless a Deviation Log row names the phase as
+     ``phase N``, because the phase would count as passed.
+   - **Probe.** An ``approved`` Gate 3 needs at least one, and an ``approved``
+     Gate 6 at least two, Phase Evidence rows whose procedure starts with
+     ``probe:``, or a Deviation Log row that contains ``rule 5 waiver``. The
+     check reads only that the row exists, not what it proves.
+   - **Deviation Log.** Every row has all four fields filled and a unique ID.
+
+   It prints one line per violation to standard output, ``LINE: CODE: text``,
+   with the line number in the file and the code ``GATE-ORDER``, ``STATUS``,
+   ``EVIDENCE``, ``PROBE`` or ``DEVIATION``; the order is by line. It exits 0
+   when it finds no violation, 1 when it finds any, and 2 with a message on
+   standard error when the file cannot be read or lacks one of the three
+   sections. The skill guidance shall state that the check does not read who
+   set a gate and does not read the User's confirmation of expected
+   divergences, and shall match the tested behavior.
+
+.. vc:: Check reports no violation on a valid instance and one line per broken check
+   :id: SYSP_VC_MIGRATION_CHECK_1
+   :status: approved
+   :verifies: SYSP_REQ_MIGRATION_CHECK
+
+   A valid instance exits 0 with no output; for each of the five checks, an
+   instance broken in that check alone exits 1 with the expected line, code and
+   line number. A file that cannot be read, and a file without one of the
+   three sections, exit 2.
+
+.. vc:: Check only reads
+   :id: SYSP_VC_MIGRATION_CHECK_2
+   :status: approved
+   :verifies: SYSP_REQ_MIGRATION_CHECK
+
+   After any run the checked file is byte-identical, and the skill guidance
+   names the two points that it does not read.
