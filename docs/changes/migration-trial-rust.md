@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Developer<br>
+**Current responsibility:** Technical Writer<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
@@ -30,6 +30,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 15:00 | Quality | Architect | Review of d3221af done: four open issues (Open Quality Issues). Open: Architect decides issue 3; then Tester (1), Developer (2), Technical Writer (2), Admin (4) each fix their own item; then Quality. |
 | 2026-12-05 | 13:20 | Architect | Tester | Quality issue 3 fixed: requirement and VC 8 now state the by-effect block with a named bypass and the compiler lift and return. Open: issues 1, 2 and 4 with their owners, then Quality. |
 | 2026-12-05 | 15:00 | Tester | Developer | Issue 1 fixed: one `Trial findings` table, five columns in every row. Added a test for the by-effect block and the lift and return in the second proof (VC 8 now states them); tests pass. Open: issue 2 (you, then Technical Writer) and issue 4 (Admin), then Quality. |
+| 2026-12-05 | 13:30 | Developer | Technical Writer | Quality issue 2 done: Implementation row and section are `complete` (run 2 was the last run; fixes in 02ba24c). Open: documentation row (Technical Writer), Admin issue 4, then Quality. |
 
 ## Intent And Outcome
 
@@ -91,7 +92,7 @@ Prerequisite: Rust is not installed on the User's machine. The Admin settles who
 | Infrastructure impact | yes | Admin | Who installs Rust, on which machine and at which version, is settled and recorded; the trial workspace outside the repository and the access of the fresh-context actors are arranged; other workflow, CI and packaging artifacts are confirmed by their owner or `not applicable` with a reason | complete |
 | Product specification and architecture decisions | yes | Architect | Trial design (source features, checkpoints, how a fresh-context actor writes the source and how runs are triaged) and impact on the Contract text recorded; Affected Artifacts dispositioned | complete |
 | User-facing documentation | to be decided | Technical Writer | Documentation that names the Contract's procedures is current if a fix changes it; strict build passes | pending |
-| Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with each fix; commands and results recorded | active |
+| Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with each fix; commands and results recorded | complete |
 | Acceptance test design and results | yes | Tester | Runs by fresh-context actors with only `migration.md`, each with its gaps and the checkpoints it loaded, recorded here in general terms; baseline and final check for "no trial file" recorded; acceptance tests updated where a fix changes checked text | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results and the final run; judgment `proceed`; no open quality issue | active |
 | User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
@@ -177,7 +178,7 @@ Checked against the infrastructure itself. The trial changes only the text of th
 
 ## Implementation And Unit Verification
 
-**Status:** pending
+**Status:** complete
 
 ### Decisions And Evidence
 
