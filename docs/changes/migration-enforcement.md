@@ -3,7 +3,7 @@
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
-**Current blocker:** none<br>
+**Current blocker:** User approval of the completed Observable Outcome<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
 
@@ -22,8 +22,8 @@ The handing-over actor appends one line as the last act before handing over, in 
 
 ## Intent And Outcome
 
-**Status:** approved<br>
-**Approval evidence:** The User stated the request in chat on 2026-12-05: a new Change that makes standing rule 5 of the Migration Contract effective, with the constraints and the four open decisions listed in Scope.
+**Status:** draft<br>
+**Approval evidence:** pending: the Observable Outcome was completed by the Architect after the User's decisions and needs the User's approval. Earlier evidence: The User stated the request in chat on 2026-12-05: a new Change that makes standing rule 5 of the Migration Contract effective, with the constraints and the four open decisions listed in Scope.
 
 ### Goal
 
@@ -72,7 +72,7 @@ The rows marked `to be decided` depend on the reach the User chooses (open decis
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
-| Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
+| Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | draft |
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate. Given by the User in chat on 2026-12-05 | approved |
 | Version control | yes | Project Manager | Branch `feature/migration-enforcement`; squash-integrated into `development` at closure | active |
 | Infrastructure impact | to be decided | Admin | Workflow, CI and packaging artifacts are confirmed by their owner, or `not applicable` with a reason | pending |
