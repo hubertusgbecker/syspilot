@@ -3,7 +3,7 @@
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
-**Current blocker:** User approval of the completed Observable Outcome<br>
+**Current blocker:** none<br>
 **Created:** 2026-12-05<br>
 - **Operation Mode**: user-guided
 
@@ -19,11 +19,12 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 10:04 | Architect | Project Manager | Reach proposed with reasons and one proposal for each of the four points, in Decisions And Evidence. Open: the User decides; then Architect completes Observable Outcome and the spec. |
 | 2026-12-05 | 10:30 | Project Manager | Architect | User accepted all four proposals with three additions (see Decisions And Evidence). Open: complete Observable Outcome, set the artifact rows (reach is Contract text only), then hand over. |
 | 2026-12-05 | 10:10 | Architect | Project Manager | Observable Outcome completed, spec and VC 8 added, architecture row complete. Open: the User approves the changed Intent and outcome (draft per the scope-change rule); the reach is text only, so owners of the rows marked to be decided can decide them. |
+| 2026-12-05 | 10:45 | Project Manager | Developer | User approved the completed Observable Outcome with two additions (floor of three classes; Tester row included, checks VC 8). Open: Developer writes the text in both copies of `migration.md` and sets its unit row; Admin sets its infrastructure row; documentation row is the Technical Writer's decision. |
 
 ## Intent And Outcome
 
-**Status:** draft<br>
-**Approval evidence:** pending: the Observable Outcome was completed by the Architect after the User's decisions and needs the User's approval. Earlier evidence: The User stated the request in chat on 2026-12-05: a new Change that makes standing rule 5 of the Migration Contract effective, with the constraints and the four open decisions listed in Scope.
+**Status:** approved<br>
+**Approval evidence:** The User approved the completed Observable Outcome in chat on 2026-12-05, with two additions (the three classes as floor; the Tester row stays included and checks `SYSP_VC_MIGRATION_CONTRACT_8`). Earlier evidence: The User stated the request in chat on 2026-12-05: a new Change that makes standing rule 5 of the Migration Contract effective, with the constraints and the four open decisions listed in Scope.
 
 ### Goal
 
@@ -55,6 +56,7 @@ Open decisions. They are not settled here. The Architect proposes a reach first,
 A reader of `migration.md` can tell from the Contract alone:
 
 - when the blocks of standing rule 5 must be proven: before the Gate 3 request and before the first phase 6 fix loop;
+- which classes are blocked: the three classes of rule 5 (compiler, long test runs, mutating version control) are the floor; the adopter may add more and records them in the Admin row;
 - who proves them (the Admin, by a probe in a disposable copy or with a command without effect, one command per blocked class) and who reads the result (Quality), and where the proof is recorded (an Evidence Manifest row named by the gate evidence);
 - that each proof holds only at the time of the probe, and that the gate stays the User's row;
 - what a waiver needs: a Deviation Log entry with a reason, confirmed by the User at the gate, with the result `not verified`; a silent omission is an error.
@@ -72,14 +74,14 @@ The rows marked `to be decided` depend on the reach the User chooses (open decis
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
-| Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | draft |
+| Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate. Given by the User in chat on 2026-12-05 | approved |
 | Version control | yes | Project Manager | Branch `feature/migration-enforcement`; squash-integrated into `development` at closure | active |
 | Infrastructure impact | to be decided | Admin | Workflow, CI and packaging artifacts are confirmed by their owner, or `not applicable` with a reason | pending |
 | Product specification and architecture decisions | yes | Architect | Reach proposed with reasons and decided with the User; the four open decisions settled and recorded; Affected Artifacts dispositioned | complete |
 | User-facing documentation | to be decided | Technical Writer | Documentation that names rule 5 or its enforcement is current; strict build passes | pending |
 | Implementation and unit verification | to be decided | Developer | Both copies of `migration.md` identical with the settled text; code and unit tests only if the reach includes code; commands and results recorded | pending |
-| Acceptance test design and results | to be decided | Tester | Acceptance tests cover the new Contract text; no trial material in the repository | pending |
+| Acceptance test design and results | yes | Tester | Acceptance test checks `SYSP_VC_MIGRATION_CONTRACT_8`: both copies require the proof before Gate 3 and before the first phase 6 fix loop, and are identical; no trial material in the repository | pending |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; judgment `proceed`; no open quality issue | pending |
 | User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
 | Closure decision | yes | Project Manager | Final outcome, validation disposition and integration state recorded | pending |
@@ -104,6 +106,7 @@ Impact query: `get_need_links.py SYSP_REQ_MIGRATION_CONTRACT --direction both --
 |---|---|
 | Reach, operations, timing and waiver (open decisions 1 to 4) | Open until the User decides. Proposal below, one row per point. |
 | User decision (chat, 2026-12-05) | All four proposals accepted, with additions. (1) Contract text only; a probe command instead of a script; the probe runs only in a disposable copy or with a command that has no effect, so a missing block changes nothing. Quality reads the probe row against, so the Admin does not judge its own result alone. The Tester adds one acceptance check: `migration.md` requires the proof before Gate 3 and before the first phase 6 fix loop, and both copies stay identical. (2) The three classes are the floor; the adopter may add and records it in the Admin row. (3) Two proofs, before the Gate 3 request and before the first phase 6 fix loop; the Contract states that each proof holds only at the time of the probe. (4) A waiver is explicit only: Deviation Log entry with a reason, confirmed by the User at the gate, manifest result `not verified`, never `passed`; silent omission counts as an error. The Architect completes Observable Outcome accordingly and hands over. |
+| User note (chat, 2026-12-05, intent approval) | The User asked that the Admin row and the unit-verification row become `not applicable` (text-only reach). Each row belongs to its owner (artifact table), so the Admin and the Developer set their own rows; the Developer routes the Contract through the Admin for this before the Tester. |
 | Proposal 1, reach: Contract text only | A check script can only find the blocks of a known tool, which breaks the tool-neutral constraint. A neutral proof is a probe: the Admin tries one command of each blocked class and records that it is refused. That needs no code, and the existing acceptance tests already check Contract text. |
 | Proposal 2, operations: the classes rule 5 already names (compiler, long test runs, mutating version control) are the floor; the adopter may add to the list and records it | The classes are neutral to tool; the kit's list is the same classes under tool names. The adopter's list lives in the Admin row. |
 | Proposal 3, timing: blocks apply in phases 3 and 4 and in the phase 6 fix loops. The Admin proves them before the Gate 3 request and again before the first phase 6 fix loop, because phase 5 lifts the compiler block | The proof must precede the first use; the second proof is needed because the blocks change between phases. The proof is an Evidence Manifest row; the gate evidence names it; the gate stays the User's row. |
