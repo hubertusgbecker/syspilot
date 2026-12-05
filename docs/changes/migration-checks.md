@@ -81,7 +81,7 @@ Not in scope: anything the User did not ask for in this Change, for example a di
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
-| Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
+| Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | draft |
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate; released by the User in chat on 2026-12-05 | approved |
 | Version control | yes | Project Manager | Branch `feature/migration-checks` from `origin/development`; squash-integrated into `development` at closure | active |
 | Infrastructure impact | yes | Admin | Workflow, CI and packaging artifacts that run or package the skills are confirmed by their owner or `not applicable` with a reason; the workspace outside the repository for the confirmation run and the actor-chain run is arranged | pending |
