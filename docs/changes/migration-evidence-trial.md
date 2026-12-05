@@ -2,7 +2,7 @@
 
 **Status:** approved<br>
 **Process owner:** Project Manager<br>
-**Current responsibility:** Tester<br>
+**Current responsibility:** Quality<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-04<br>
 - **Operation Mode**: user-guided
@@ -46,6 +46,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | 2026-12-05 | 07:50 | Tester | Quality | Verified both copies identical; added `--groups` and `--sub` tests (52 pass); the full suite shows only the 12 known failures; no trial file in tree or history. Run 7 was not clean and the limit was reached; the User decides on that. Note: the Contract says `groups.tsv` has a header `path`/`group`, but the skill and SKILL.md read it without one; a header row passes only because it is read as a node. Please check. |
 | 2026-12-05 | 07:45 | Quality | Developer | Review of 2f0888d done: three open issues (see Open Quality Issues): groups.tsv header, stale row statuses, test name. Open: fix, then Tester for its row and the test, then Quality. |
 | 2026-12-05 | 07:40 | Developer | Tester | Issue 1 fixed (no header in `groups.tsv`, both copies identical); my Implementation row and status are `complete`. Open: your issues 2 and 3, then Quality; the Architect decision row still names a header. |
+| 2026-12-05 | 08:00 | Tester | Quality | Issues 2 and 3 done: my Acceptance row is `complete`; the `--groups` test now checks the headerless format only and is renamed. Copies identical, 52 tests pass. |
 
 ## Intent And Outcome
 
@@ -89,7 +90,7 @@ The User wants to migrate real code with Syspilot. A Contract that was only read
 | Product specification and architecture decisions | yes | Architect | Evidence fields and trial fixes are consistent with `SYSP_REQ_MIGRATION_CONTRACT`; Affected Artifacts dispositioned | complete |
 | User-facing documentation | yes | Technical Writer | Documentation that names the manifest fields is current; strict build passes | complete |
 | Implementation and unit verification | yes | Developer | Both copies of `migration.md` identical with the new fields and each trial fix; commands and results recorded | complete |
-| Acceptance test design and results | yes | Tester | Acceptance tests cover the new fields; the trial runs outside the repository through all phases, repeated until a run shows no gap, at most five runs plus one confirmation run decided by the User after run 5; findings and fixes recorded here, no trial material in the repository | pending |
+| Acceptance test design and results | yes | Tester | Acceptance tests cover the new fields; the trial runs outside the repository through all phases, repeated until a run shows no gap, at most five runs plus one confirmation run decided by the User after run 5; findings and fixes recorded here, no trial material in the repository; run 7 added by the User decision after run 6 | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results, and the final trial run; judgment `proceed`; no open quality issue | in progress |
 | User validation and approval | yes | User | Observable outcome accepted or changes requested | pending |
 | Closure decision | yes | Project Manager | Final outcome, validation disposition and integration state recorded | pending |

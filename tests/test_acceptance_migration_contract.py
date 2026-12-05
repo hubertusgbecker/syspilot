@@ -307,13 +307,12 @@ class MigrationMapCliTest(unittest.TestCase):
         self.order("from\tto\na\tb\nb\ta\n", "--groups", groups)
         self.assertEqual(read(self.dir / "out" / "group-cycles.txt").splitlines(), ["# strongly connected components > 1 group: 0"])
 
-    def test_groups_file_in_the_documented_format_gives_the_same_group_cycles(self):
+    def test_groups_file_without_header_gives_the_group_cycles(self):
         edges = "from\tto\na1\tb1\nb2\ta2\n"
-        self.order(edges, "--groups", self.write("plain.tsv", "a1\tA\na2\tA\nb1\tB\nb2\tB\n"), out="plain")
-        self.order(edges, "--groups", self.write("head.tsv", "path\tgroup\na1\tA\na2\tA\nb1\tB\nb2\tB\n"), out="head")
-        expected = "# strongly connected components > 1 group: 1\nA\tB\n"
-        self.assertEqual(read(self.dir / "head" / "group-cycles.txt"), expected)
-        self.assertEqual(read(self.dir / "plain" / "group-cycles.txt"), expected)
+        self.order(edges, "--groups", self.write("groups.tsv", "a1\tA\na2\tA\nb1\tB\nb2\tB\n"))
+        self.assertEqual(
+            read(self.dir / "out" / "group-cycles.txt"), "# strongly connected components > 1 group: 1\nA\tB\n"
+        )
 
     def test_node_missing_from_groups_fails(self):
         groups = self.write("groups.tsv", "a\tG\n")
