@@ -35,9 +35,9 @@ The eight phases, in order, are: feasibility, judge, map and rules, stress test,
 
 | Phase | Purpose | What it produces | What ends it |
 |---|---|---|---|
-| 0 Feasibility | Decide whether and how to migrate | A report that cites files and counts: a census of the source, the migration mode (structure preserving or redesign), how many existing tests survive through the public surface, bands for cost and duration (an order of magnitude, never an exact number), the intentional drops, and one verdict: migrate, do not migrate, or build the judge first | The report is committed; the User answers at Gate 1 and, when the source is small enough, also whether the small-migration profile applies |
+| 0 Feasibility | Decide whether and how to migrate | A report that cites files and counts: a census of the source, the migration mode (structure preserving or redesign), how many existing tests survive through the public surface, bands for cost and duration (an order of magnitude, never an exact number), the model plan, the intentional drops, and one verdict: migrate, do not migrate, or build the judge first | The report is committed; the User answers at Gate 1 and, when the source is small enough, also whether the small-migration profile applies |
 | 1 Judge | Give "are we done" a mechanical answer | One harness that runs the original program and the port through the same external interface (the two command lines are settings, recorded in the evidence); the portable part of the existing tests; a scenario list; a file `divergences.tsv` with the expected divergences | The harness is validated against the original code and against deliberately defective variants, and its result is accepted; validation runs ignore the divergence list |
-| 2 Map and rules | Fix the order and the policy before translating | Edge list and node list, written per language; the order and cycle files and the work manifest from the skill; the `mark` rows; the translation rulebook; the gap inventory | Two skeptical reviews of the edge extraction with disjoint samples are done; no `UNKNOWN` inventory row is unseen by the User; counts and the conflict list are shown |
+| 2 Map and rules | Fix the order and the policy before translating | Edge list and node list, written per language; the order and cycle files and the work manifest from the skill; the `mark` rows; the translation rulebook; the gap inventory | Two skeptical reviews of the edge extraction with disjoint samples are done; the audit of rulebook and inventory is done; no `UNKNOWN` inventory row is unseen by the User; counts and the conflict list are shown |
 | 3 Stress test | Prove the rulebook before the bulk work | Two independent translations of one sample (one follows the rulebook, one does not know it exists), their differences, an amendment queue and a second round | The amendment queue is applied. The phase is not applicable for a redesign and may be not applicable in the small-migration profile |
 | 4 Translation | Produce every target file | One file for each manifest unit, translated in manifest order, unresolved cases marked; reviews; an amendment queue | The queue reported by `status` is empty |
 | 5 Compile | Get the target to build | One survey build, an error queue, fixes with review | A clean build. The phase is not applicable when the target has no build step; the reason is recorded |
@@ -68,7 +68,7 @@ Owner: Research.
 1. Take a census of the source: units, size, languages, external dependencies, build and test tooling. Cite files and counts, not impressions.
 2. Choose the mode with reasons. Structure preserving keeps the shape of the original and fits the stress test; redesign rebuilds the structure and makes phase 3 not applicable.
 3. Count how many existing tests survive. A test survives when it reaches the program through an external interface that both the original and the port can answer. Too few surviving tests means there is no exit condition, and the verdict is "build the judge first".
-4. Estimate cost and duration as bands. Give no exact number: an exact figure here is a guess presented as a fact.
+4. Estimate cost and duration as bands. Give no exact number: an exact figure here is a guess presented as a fact. Add a model plan: for each later phase, the model class to use and one line of reason. The cost of a wrong answer decides the class: the rulebook and its amendments need the strongest model, because one error is copied into every translated file; reviewers need a strong or a middle one; translators and fixers can use a middle or a small one when reviewers and the build stand behind them. The User decides the plan at Gate 1, and the Project Manager records it as a Decisions row. An agent that runs on a model the plan does not name, or on a default nobody chose, is a Deviation Log entry.
 5. List the intentional drops (behavior the port will not carry) before the judge exists. Run the original program on at least one input for each drop and record what it does; a drop that rests on a guess about the original is not listed. The User confirms them at Gate 1.
 6. State the verdict: migrate, do not migrate, or build the judge first. When the count qualifies for the small-migration profile, put that question to the User with the Gate 1 request.
 
@@ -90,7 +90,7 @@ Owner: Architect.
 1. Write the edge extraction for this language and its output as `edges.tsv` and, when files without edges matter, `nodes.txt` (formats in `Tools`). Compute the order, the cycles and, where useful, the group cycles with the skill, or by hand when the skill is absent and record the hand computation.
 2. Have two reviewers check the extraction. Each takes k = min(20, floor(n/2)) files of n. Adversarial picks come first, at most half of k: files where an extractor most likely misses an edge. Adversarial picks may come from any of the n files, and the two reviewers pick different files. The rest are random, drawn with a recorded seed from that reviewer's half of the files and never including an adversarial file of either reviewer. If fewer files remain than a reviewer needs, the reviewer reviews all that remain and the report states this. A unit is a manifest row with a source path, normally one file. Edge review has its own cap of three rounds.
 3. Create the work manifest with `manifest`, and write the naming rules as `--sub` rules. `mark` is a duty in this phase: it writes the rows with target `none` and the rows for scaffold and support files.
-4. Create the rulebook from the template and the gap inventory from its template. Every `UNKNOWN` row is shown to the User before Gate 3, or before Gate 4 when Gate 3 is `not applicable`.
+4. Create the rulebook from the template and the gap inventory from its template. Then audit the rulebook and the gap inventory together: a reviewer reads both and looks for a row that the rules would translate wrongly and for a rule that no row uses. Each conflict names the rule, the row and the concrete translation that goes wrong; a claim without such an example is dropped. Conflicts in the inventory are fixed by the Architect now; a conflict that needs a rulebook change goes to the amendment queue. Every `UNKNOWN` row is shown to the User before Gate 3, or before Gate 4 when Gate 3 is `not applicable`.
 5. Show counts and the conflict list: files per batch, cycles, unmapped nodes, naming conflicts.
 6. The Admin's first proof of the standing rule 5 blocks is recorded before the Gate 3 request (Gate 4 for a redesign).
 
@@ -100,7 +100,7 @@ Owner: Architect.
 
 1. Pick a sample that covers the hard constructs of the inventory.
 2. Have two translators work on it independently. The baseline translator does not know the rulebook exists: its scratch directory lies outside the working tree of the migration (inside an ignored folder beside the sources when the run folder is the whole project, recorded in the Deviation Log), it holds only copies of the source files and one instruction, and the baseline translator's prompt names no path of the Contract, the rulebook or the inventory.
-3. Compare the two results. Each difference is either a gap in the rulebook or a mistake of one translator; queue an amendment for each gap.
+3. Compare the two results after both are put through the same formatter, so that style does not count as a difference. A third reader, who sees everything, writes one row for each difference: the lines of both versions, the rulebook section it concerns or the gap where the rulebook says nothing, and a verdict with evidence: rulebook right, native right, both defensible, or both wrong. Each gap and each `both wrong` queues an amendment. A report in which every difference blames a rule is as suspect as a report with no difference at all: the rulebook is the one examined, not the judge, and `native wrong` must stay a possible verdict. Also run the same sample once through the production loop of phase 4 (translator, two reviewers, fixer, the same briefs) and give every reviewer one more question: did the translator follow the rulebook, citing the section for every departure. A result that is right because the translator ignored the rules is a failed pilot.
 4. Apply the amendments, then run a second round. It is no larger than the first and follows the amendments.
 5. Stop rule: when one rule has been amended twice since this phase started, stop and take that rule to the User. Extending an earlier amendment counts as one more amendment of the same rule. Phase 2 has its own cap of three review rounds.
 
@@ -129,7 +129,7 @@ Owner: Developer.
 Owner: Tester.
 
 1. Before the first fix loop, the Admin proves the standing rule 5 blocks again, and the proof is recorded as an Evidence Manifest row.
-2. Run the judge on both programs and sort the failures.
+2. Run the judge on both programs and sort the failures. When all tests, or nearly all, fail, suspect the judge before the port: check how outputs are compared (white space, encoding, number and null forms) and repair the judge under step 3 before any port file is touched.
 3. Fix in loops. Changing the judge in this phase needs a new validation run and a Deviation Log entry. A difference that only a rulebook change can remove goes to the Architect as an amendment request.
 4. A difference whose cause is a quirk of the original program is class `hidden`: it is entered in `divergences.tsv` with its reason and decided by the User.
 5. Run the original test suite again on the original code, so that no failure is inherited unseen.
@@ -139,8 +139,8 @@ Owner: Tester.
 
 Owner: Developer.
 
-1. List every marker left by translation (`TODO(port):` and `BUG(port)`).
-2. Classify each marker with one line of reasoning: fix now, document and close, or obsolete. A marker that is closed without a fix is rewritten in place so that `grep` for `TODO(port)` and `BUG(port)` no longer finds it: the line then starts with `NOTE(port):` and names its inventory row.
+1. List every marker left by translation (`TODO(port):`, `BUG(port)` and `PERF(port)`).
+2. Classify each marker with one line of reasoning: fix now, document and close, or obsolete. A marker that is closed without a fix is rewritten in place so that `grep` for `TODO(port)`, `BUG(port)` and `PERF(port)` no longer finds it: the line then starts with `NOTE(port):` and names its inventory row.
 3. Make expected-divergence entries only for markers of a defect found in the port (`BUG(port)`).
 4. Make every fix one reviewed change, a marker that only needs a comment included. When a marker exists because the rulebook said nothing on the case, the fix is an amendment request for the rulebook.
 5. After the User answers an open policy row, the Project Manager adds the answer as a Decisions row, the Architect amends the rulebook and the inventory, and the Developer closes the markers that name that row. When the phase ends, no `UNKNOWN` row stays open without a Decisions row or a Deviation Log entry.
@@ -191,7 +191,7 @@ The skills work on plain files, so the same formats can be written and checked b
 - `order --edges FILE --out DIR [--nodes FILE] [--groups FILE]` writes the order and cycle files.
 - `manifest --order FILE --out FILE --sub OLD=NEW [--sub ...]` writes the manifest from `order.txt`.
 - `mark --manifest FILE [--none SOURCE ...] [--scaffold TARGET ...] [--support TARGET ...]` sets a unit row's target to `none`, or appends a scaffold or support row; it applies all options or none.
-- `status --manifest FILE --root DIR` prints `done N`, `missing M` and one `missing` line for each missing target, in manifest order. A row with target `none` is done; any other row is done when its target is a regular file under the root.
+- `status --manifest FILE --root DIR` prints `done N`, `missing M` and one `missing` line for each missing target, in manifest order. A target that is an empty file is not done: `empty E` and one `empty` line for each such target follow, and stay out when there is none. A row with target `none` is done; any other row is done when its target is a regular file under the root that is not empty.
 - `check --contract FILE [--request-gate N]` reads an instance and reports violations of the gate order, the status values, the evidence, the probe rows and the Deviation Log.
 
 The skills live in `.github/skills/syspilot.migration-map/` and `.github/skills/syspilot.migration-check/`; their `SKILL.md` files hold the exact command lines.
@@ -199,7 +199,7 @@ The skills live in `.github/skills/syspilot.migration-map/` and `.github/skills/
 **The three commands are a duty.**
 
 - In phase 2 the Architect uses `mark` to write the rows for target `none`, `scaffold` and `support`.
-- In phase 4 `status` is the queue, and its counts go in the Gate 5 request. `status` alone never supports Gate 5: it reads that a file exists, not that it is finished. The request also shows `missing 0`, the phase 4 review evidence, and a Deviation Log reason for every `none` row.
+- In phase 4 `status` is the queue, and its counts go in the Gate 5 request. `status` alone never supports Gate 5: it reads that a file exists, not that it is finished. The request also shows `missing 0` and no `empty` line, the phase 4 review evidence, and a Deviation Log reason for every `none` row.
 - Before every gate request the Project Manager runs `check --contract PATH --request-gate N`, puts its result in the request, and a failing check stops the request.
 - When a skill is absent, the hand computation is the recorded fallback for all three commands.
 
@@ -232,9 +232,13 @@ The rulebook is the one document the translators share. The Architect creates it
 
 {Each source construct with no direct counterpart and the chosen form. Name the rule, an example, and the most conservative form to use when in doubt.}
 
+**Defects of the source.** {When the original behaves wrongly (broken output, a crash), the port repeats the behavior and marks the place `BUG(port):` with a way to reproduce it. The judge asserts the defective behavior; a fix is a separate change in phase 7.}
+
+**One value, two failures.** {Where the source uses one value for two kinds of failure (for example no memory and invalid input), the port handles the kinds in two different ways, and each gap inventory row at such a site says which kind it is.}
+
 ## Escape Hatch
 
-{The marker for an unresolved case: `TODO(port):` followed by the reason. Where it may stand, and what the code does at that point.}
+{The markers for a deferred case: `TODO(port):` followed by the reason for an unresolved case, `BUG(port):` for a defect of the source that the port repeats, and `PERF(port):` for a faithful but slow form, with one line on the faster form. Where each may stand, and what the code does at that point. The marker text is fixed, so that `grep` finds every one.}
 
 ## Naming And Output Paths
 
@@ -246,7 +250,7 @@ The rulebook is the one document the translators share. The Architect creates it
 
 ## Per-File Obligations
 
-{What every translated unit file contains, including the status line that closes it, and what scaffold and support files may omit.}
+{What every translated unit file contains, including the status line that closes it, and what scaffold and support files may omit. Give the exact form of the status line, for example a comment with a confidence word and the number of `TODO(port):` markers in the file. A reviewer counts the markers with `grep` and compares; a status line that gives a different number is a finding.}
 ```
 
 ## Gap Inventory Template

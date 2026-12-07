@@ -118,6 +118,13 @@ class MigrationMapTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout, "done 2\nmissing 2\nmissing\tb.go\nmissing\tgo.mod\n")
 
+    def test_status_reports_an_empty_target_apart_and_does_not_count_it_done(self):
+        manifest = self.manifest(("a.py", "a.go"), ("b.py", "b.go"))
+        (self.root / "a.go").write_text("")
+        (self.root / "b.go").write_text("x")
+        result = self.run_cli("status", "--manifest", str(manifest), "--root", str(self.root))
+        self.assertEqual(result.stdout, "done 1\nmissing 0\nempty 1\nempty\ta.go\n")
+
     def test_status_fails_on_missing_manifest(self):
         result = self.run_cli("status", "--manifest", str(self.root / "none.tsv"), "--root", str(self.root))
         self.assertEqual(result.returncode, 1)

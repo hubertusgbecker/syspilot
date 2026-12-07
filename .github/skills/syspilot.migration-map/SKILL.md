@@ -50,7 +50,7 @@ Each of `--none`, `--scaffold` and `--support` is given at most once and takes o
 python .github/skills/syspilot.migration-map/scripts/migration_map.py status --manifest migration/manifest.tsv --root DIR
 ```
 
-It prints `done N`, `missing M` and one line `missing<TAB>TARGET` per missing target in manifest order. A row with target `none` is done; any other row is done when its target resolves under `DIR` to a regular file (a directory does not count). `status` reads existence only, so it alone does not support Gate 5. Scaffold and support rows count like unit rows. Exit status 0 for any report, also when files are missing.
+It prints `done N`, `missing M` and one line `missing<TAB>TARGET` per missing target in manifest order. When a target is an empty file, it also prints `empty E` and one line `empty<TAB>TARGET` per such target, after the missing lines; these two kinds of line stay out when no target is empty. A row with target `none` is done; any other row is done when its target resolves under `DIR` to a regular file that is not empty (a directory does not count, and an empty file is not done). `status` reads existence and size only, so it alone does not support Gate 5. Scaffold and support rows count like unit rows. Exit status 0 for any report, also when files are missing.
 
 ## Confirmation lines
 

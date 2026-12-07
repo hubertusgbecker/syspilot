@@ -219,16 +219,24 @@ def cmd_status(opts):
     rows = split_pairs(opts.manifest, MANIFEST_HEAD)
     base = Path(opts.root)
     absent = []
+    empty = []
     for _, target in rows:
         if target == NONE_TARGET:
             continue
         vet_target(target)
-        if not (base / target).is_file():
+        path = base / target
+        if not path.is_file():
             absent.append(target)
-    print(f"done {len(rows) - len(absent)}")
+        elif path.stat().st_size == 0:
+            empty.append(target)
+    print(f"done {len(rows) - len(absent) - len(empty)}")
     print(f"missing {len(absent)}")
     for target in absent:
         print(f"missing\t{target}")
+    if empty:
+        print(f"empty {len(empty)}")
+        for target in empty:
+            print(f"empty\t{target}")
 
 
 def cmd_mark(opts):

@@ -208,10 +208,14 @@ Migration Contract
      ``missing M`` and then one line ``missing`` and the target, separated by
      a tab, for each missing target, in manifest order. A row whose target is
      ``none`` counts as done; any other row counts as done when its target,
-     resolved under ``DIR``, is a regular file (a directory does not count). It
-     reads that a file exists and nothing about its content, so an empty or
-     unfinished file counts as done; the skill guidance says that ``status``
-     alone does not support Gate 5. Scaffold and support rows are counted like unit rows.
+     resolved under ``DIR``, is a regular file that is not empty (a directory
+     does not count). An empty file is neither done nor missing: when at least
+     one target is an empty file, the report continues with ``empty E`` and one
+     line ``empty`` and the target, separated by a tab, for each such target;
+     without an empty target these lines stay out. It reads existence and size
+     and nothing else about the content, so an unfinished file that is not
+     empty counts as done; the skill guidance says that ``status`` alone does
+     not support Gate 5. Scaffold and support rows are counted like unit rows.
    - It exits 0 for any report, also when files are missing.
 
    ``mark --manifest FILE [--none SOURCE ...] [--scaffold TARGET ...] [--support TARGET ...]``
