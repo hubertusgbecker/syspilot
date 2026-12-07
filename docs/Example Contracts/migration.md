@@ -68,7 +68,7 @@ Owner: Research.
 1. Take a census of the source: units, size, languages, external dependencies, build and test tooling. Cite files and counts, not impressions.
 2. Choose the mode with reasons. Structure preserving keeps the shape of the original and fits the stress test; redesign rebuilds the structure and makes phase 3 not applicable.
 3. Count how many existing tests survive. A test survives when it reaches the program through an external interface that both the original and the port can answer. Too few surviving tests means there is no exit condition, and the verdict is "build the judge first".
-4. Estimate cost and duration as bands. Give no exact number: an exact figure here is a guess presented as a fact. Add a model plan: for each later phase, the model class to use and one line of reason. The cost of a wrong answer decides the class: the rulebook and its amendments need the strongest model, because one error is copied into every translated file; reviewers need a strong or a middle one; translators and fixers can use a middle or a small one when reviewers and the build stand behind them. The User decides the plan at Gate 1, and the Project Manager records it as a Decisions row. An agent that runs on a model the plan does not name, or on a default nobody chose, is a Deviation Log entry.
+4. Estimate cost and duration as bands. Give no exact number: an exact figure here is a guess presented as a fact. Add a model plan: for each later phase, the model class to use and one line of reason. The cost of a wrong answer decides the class: the rulebook and its amendments need the strongest model, because one error is copied into every translated file; reviewers need a strong or a middle one; translators and fixers can use a middle or a small one when reviewers and the build stand behind them. The User decides the plan at Gate 1, and the Project Manager records it as a Decisions row. An agent that runs on a model the plan does not name, or on a default nobody chose, is a Deviation Log entry. When the tools of the environment cannot select a model class, one Deviation Log entry says so for the whole run and names the model that ran.
 5. List the intentional drops (behavior the port will not carry) before the judge exists. Run the original program on at least one input for each drop and record what it does; a drop that rests on a guess about the original is not listed. The User confirms them at Gate 1.
 6. State the verdict: migrate, do not migrate, or build the judge first. When the count qualifies for the small-migration profile, put that question to the User with the Gate 1 request.
 
@@ -129,7 +129,7 @@ Owner: Developer.
 Owner: Tester.
 
 1. Before the first fix loop, the Admin proves the standing rule 5 blocks again, and the proof is recorded as an Evidence Manifest row.
-2. Run the judge on both programs and sort the failures. When all tests, or nearly all, fail, suspect the judge before the port: check how outputs are compared (white space, encoding, number and null forms) and repair the judge under step 3 before any port file is touched.
+2. Run the judge on both programs and sort the failures. Cover the input channels of the program, including arguments and input that are not valid text; when the harness cannot send one, record it as a limit of the evidence. When all tests, or nearly all, fail, suspect the judge before the port: check how outputs are compared (white space, encoding, number and null forms) and repair the judge under step 3 before any port file is touched.
 3. Fix in loops. Changing the judge in this phase needs a new validation run and a Deviation Log entry. A difference that only a rulebook change can remove goes to the Architect as an amendment request.
 4. A difference whose cause is a quirk of the original program is class `hidden`: it is entered in `divergences.tsv` with its reason and decided by the User.
 5. Run the original test suite again on the original code, so that no failure is inherited unseen.
@@ -167,7 +167,7 @@ A migration with few units can carry less ceremony, but not less control. This s
 - **Who and when.** The User chooses the profile at Gate 1, on the Research report. The migration fact `Small-migration profile` holds the choice.
 - **What counts.** A manifest row with target `none` counts as a unit. Scaffold and support rows do not.
 - **End.** The profile ends at the first gate after phase 2 that is not `not applicable`, if the manifest then holds 20 units or more: Gate 3, or Gate 4 when Gate 3 is `not applicable`. When Gate 3 is `not applicable`, the end is decided at Gate 4.
-- **Relaxed.** Phase 3 may be set `not applicable` while the profile holds, with the reason recorded. Rulebook and gap inventory sections with nothing to say may be reduced to one line stating `none`.
+- **Relaxed.** Phase 3 may be set `not applicable` while the profile holds, with the reason recorded. When the one sample would be the whole program, the stress test is a full early translation; set the phase `not applicable` then, or, if it was run, keep its rulebook translation as the base of phase 4 and say so in the evidence. Rulebook and gap inventory sections with nothing to say may be reduced to one line stating `none`.
 - **Not relaxed.** No gate, no standing rule, no judge validation, no part of the proof of the rule 5 blocks, and none of the three commands `mark`, `status` and `check`, because each command costs less than the hand work it replaces.
 
 ## Tools
@@ -188,7 +188,7 @@ The skills work on plain files, so the same formats can be written and checked b
 
 **The commands.**
 
-- `order --edges FILE --out DIR [--nodes FILE] [--groups FILE]` writes the order and cycle files.
+- `order --edges FILE --out DIR [--nodes FILE] [--groups FILE]` writes `order.txt` and `cycles.txt` inside the directory `DIR`; `DIR` is a folder, never a file name.
 - `manifest --order FILE --out FILE --sub OLD=NEW [--sub ...]` writes the manifest from `order.txt`.
 - `mark --manifest FILE [--none SOURCE ...] [--scaffold TARGET ...] [--support TARGET ...]` sets a unit row's target to `none`, or appends a scaffold or support row; it applies all options or none.
 - `status --manifest FILE --root DIR` prints `done N`, `missing M` and one `missing` line for each missing target, in manifest order. A target that is an empty file is not done: `empty E` and one `empty` line for each such target follow, and stay out when there is none. A row with target `none` is done; any other row is done when its target is a regular file under the root that is not empty.
@@ -265,7 +265,7 @@ A row classified `UNKNOWN` is a question for the User. The Project Manager adds 
 
 ## Divergence List Template
 
-`divergences.tsv` lists the differences between the original and the port that the User accepts. It is tab-separated, with the header `case`, `class` and `reason`, and one row for each judge case. The `case` is the name of the judge case; the `class` is `hidden` for a quirk of the original, `stderr-text` for a difference only in the text on standard error, or a class that the project adds to the rulebook; the `reason` says why. A row relaxes only what its class names: `stderr-text` skips the comparison of standard error for that case, and everything else stays compared. The User confirms each row; validation runs of the judge ignore the file.
+`divergences.tsv` lists the differences between the original and the port that the User accepts. It is tab-separated, with the header `case`, `class` and `reason`, and one row for each judge case. The `case` is the name of the judge case; the `class` is `hidden` for a quirk of the original, `stderr-text` for a difference only in the text on standard error, or a class that the project adds to the rulebook; the `reason` says why. A row relaxes only what its class names: `stderr-text` skips the comparison of standard error for that case, and everything else stays compared. `hidden` names the whole case: the judge reports it as skipped, because the port is meant to differ from the original on it. A project that wants less relaxation adds its own class. The User confirms each row; validation runs of the judge ignore the file.
 
 ## Initialization And Handoffs
 
@@ -391,7 +391,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 
 ## Phase Evidence
 
-Every row has all five fields filled. The procedure of a proof of the standing rule 5 blocks starts with the plain text `probe: gate 3`, `probe: gate 4` or `probe: gate 6`. The result is one of `passed`, `failed`, `unsupported` and `not verified`.
+Every row has all five fields filled. A cell holds no vertical bar `|`, because it ends the cell; write `or` or quote the text in other words. Add the evidence row with the commit of the artifact before the gate request, and set the gate status only after `check --request-gate N` has passed: the check refuses a gate that is already set to `approved`. The procedure of a proof of the standing rule 5 blocks starts with the plain text `probe: gate 3`, `probe: gate 4` or `probe: gate 6`. The result is one of `passed`, `failed`, `unsupported` and `not verified`.
 
 | Phase | Command or procedure | Commit | Result | Limits |
 |---|---|---|---|---|

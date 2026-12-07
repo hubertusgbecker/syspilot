@@ -170,7 +170,7 @@ def check(lines, request_gate=None):
         found = evidence.get(n, [])
         filled = [row for row in found if len(row[1]) >= 5 and all(row[1][:5])]
         if not filled:
-            report(number, "EVIDENCE", f"Phase {n} is complete without a Phase Evidence row with all five fields")
+            report(number, "EVIDENCE", f"Phase {n} is complete without a Phase Evidence row with all five fields; add `| {n} | command | commit | {'/'.join(RESULTS)} | limits |`, and no `|` inside a cell")
             continue
         last_number, _, result = found[-1]
         if result == "failed":

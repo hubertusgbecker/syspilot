@@ -20,6 +20,8 @@ It does not extract edges from source code. That depends on the language, so eac
 python .github/skills/syspilot.migration-map/scripts/migration_map.py order --edges edges.tsv --out migration/depmap [--nodes nodes.txt] [--groups groups.tsv]
 ```
 
+`--out` is a directory. The command creates it and writes `order.txt` and `cycles.txt` inside; a file name such as `order.txt` makes a folder of that name.
+
 - `edges.tsv` has the header `from` and `to`; a row means that `from` depends on `to`. Duplicate rows count once; an edge from a path to itself is ignored.
 - `--nodes` lists one path per line, so files without edges are in the order. With it, an edge that names an unlisted path is an error.
 - `order.txt` lists the batches, each on its own line with its paths separated by tabs; whatever a batch needs comes earlier. A batch is a strongly connected component, so a cycle is one batch. Independent batches are ordered by their first path.
@@ -32,7 +34,7 @@ python .github/skills/syspilot.migration-map/scripts/migration_map.py order --ed
 python .github/skills/syspilot.migration-map/scripts/migration_map.py manifest --order migration/depmap/order.txt --out migration/manifest.tsv --sub 'src/=lib/' --sub '.py=.ts'
 ```
 
-It writes `source` and `target` rows in the order of `order.txt`. Every `--sub OLD=NEW` option replaces text literally, one option after the next in the order typed; the options together express the naming rules of the rulebook. It refuses to write when a target equals its source.
+It writes `source` and `target` rows in the order of `order.txt`. Every `--sub OLD=NEW` option replaces text literally, one option after the next in the order typed; the options together express the naming rules of the rulebook. Python sources need two rules in this order: the folder rule, then the suffix rule `.py=.rs`; one rule alone leaves the old suffix on the target. It refuses to write when a target equals its source.
 
 ## Mark
 
