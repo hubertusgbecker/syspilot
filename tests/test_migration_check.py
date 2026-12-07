@@ -193,6 +193,17 @@ class MigrationCheckTests(unittest.TestCase):
         missing = text.replace("| Gate 3: start | yes | User | text | pending |\n", "")
         self.assertEqual(self.request(missing, 3).returncode, 2)
 
+    def test_gate_zero_request_does_not_need_released_contract(self):
+        gates = {n: "pending" for n in range(8)}
+        phases = {n: "pending" for n in range(8)}
+        text = instance(gates=gates, phases=phases).replace(
+            "| Contract release | yes | User | text | approved |", "| Contract release | yes | User | text | pending |"
+        )
+        result = self.request(text, 0)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        approved = text.replace("| Gate 0: start | yes | User | text | pending |", "| Gate 0: start | yes | User | text | approved |")
+        self.assertIn("Contract release is not", self.run_check(approved).stdout)
+
     def test_deviation_log(self):
         rows = ["| D1 | 2026-01-01 | x | User |", "| D1 | 2026-01-02 | y | User |", "| D2 | 2026-01-02 |  | User |"]
         result = self.run_check(instance(deviations=rows))

@@ -40,6 +40,8 @@ It writes `source` and `target` rows in the order of `order.txt`. Every `--sub O
 python .github/skills/syspilot.migration-map/scripts/migration_map.py mark --manifest migration/manifest.tsv [--none SOURCE ...] [--scaffold TARGET ...] [--support TARGET ...]
 ```
 
+Each of `--none`, `--scaffold` and `--support` is given at most once and takes one or more values (`--scaffold A B`); repeating the flag is an error.
+
 `--none` sets the target of each listed unit row to `none` (a row that already has `none` stays). `--scaffold` and `--support` append one row each after the last row, with `scaffold` or `support` in the `source` column and the path in `target`. A duplicate is any manifest row or earlier row of the same call with the same target, whatever its `source`. `scaffold` and `support` are reserved source values; a `--none` source must be the source of exactly one row that is not scaffold or support. A target is a relative path with `/`; an empty path, an absolute path or a path with a `..` segment is an error, for `mark` and for `status`. It needs at least one option and applies all of them or none. The reason for each `none` row still goes into the Deviation Log by hand.
 
 ## Status

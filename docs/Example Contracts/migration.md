@@ -69,7 +69,7 @@ Owner: Research.
 2. Choose the mode with reasons. Structure preserving keeps the shape of the original and fits the stress test; redesign rebuilds the structure and makes phase 3 not applicable.
 3. Count how many existing tests survive. A test survives when it reaches the program through an external interface that both the original and the port can answer. Too few surviving tests means there is no exit condition, and the verdict is "build the judge first".
 4. Estimate cost and duration as bands. Give no exact number: an exact figure here is a guess presented as a fact.
-5. List the intentional drops (behavior the port will not carry) before the judge exists. The User confirms them at Gate 1.
+5. List the intentional drops (behavior the port will not carry) before the judge exists. Run the original program on at least one input for each drop and record what it does; a drop that rests on a guess about the original is not listed. The User confirms them at Gate 1.
 6. State the verdict: migrate, do not migrate, or build the judge first. When the count qualifies for the small-migration profile, put that question to the User with the Gate 1 request.
 
 ### Phase 1: Judge
@@ -79,7 +79,7 @@ Owner: Tester.
 1. Build the judge while the original code still runs and before anything is translated.
 2. Sort the existing tests. A portable test makes an external call that both programs answer. An internal-bound test depends on internals; leave it behind and note the behavior it covered.
 3. List behavior that the external interface cannot observe, each with its reason.
-4. Write the harness: it runs both programs through the same external interface, and the two command lines are settings recorded in the evidence. Write the scenario list and start `divergences.tsv`.
+4. Write the harness: it runs both programs through the same external interface, and the two command lines are settings recorded in the evidence. Write the scenario list and start `divergences.tsv`. The scenarios cover at least: normal input, empty input, every option and every documented value of it, every error exit of the original, and the input classes of each intentional drop; a behavior that the scenarios leave out is listed under the behavior that the interface cannot observe, with its reason.
 5. Validate the harness on the original code and on deliberately defective variants of it. A defective variant must make the judge fail; the original must pass. Validation runs ignore the divergence list.
 6. If a judge test fails to complete on the original code, the judge is faulty; that is not a behavior difference.
 
@@ -88,9 +88,9 @@ Owner: Tester.
 Owner: Architect.
 
 1. Write the edge extraction for this language and its output as `edges.tsv` and, when files without edges matter, `nodes.txt` (formats in `Tools`). Compute the order, the cycles and, where useful, the group cycles with the skill, or by hand when the skill is absent and record the hand computation.
-2. Have two reviewers check the extraction. Each takes k = min(20, floor(n/2)) files of n. Adversarial picks come first, at most half of k: files where an extractor most likely misses an edge. The rest are random, drawn with a recorded seed from that reviewer's half of the files and never including an adversarial file of either reviewer. If fewer files remain than a reviewer needs, the reviewer reviews all that remain and the report states this. A unit is a manifest row with a source path, normally one file. Edge review has its own cap of three rounds.
+2. Have two reviewers check the extraction. Each takes k = min(20, floor(n/2)) files of n. Adversarial picks come first, at most half of k: files where an extractor most likely misses an edge. Adversarial picks may come from any of the n files, and the two reviewers pick different files. The rest are random, drawn with a recorded seed from that reviewer's half of the files and never including an adversarial file of either reviewer. If fewer files remain than a reviewer needs, the reviewer reviews all that remain and the report states this. A unit is a manifest row with a source path, normally one file. Edge review has its own cap of three rounds.
 3. Create the work manifest with `manifest`, and write the naming rules as `--sub` rules. `mark` is a duty in this phase: it writes the rows with target `none` and the rows for scaffold and support files.
-4. Create the rulebook from the template and the gap inventory from its template. Every `UNKNOWN` row is shown to the User before Gate 3.
+4. Create the rulebook from the template and the gap inventory from its template. Every `UNKNOWN` row is shown to the User before Gate 3, or before Gate 4 when Gate 3 is `not applicable`.
 5. Show counts and the conflict list: files per batch, cycles, unmapped nodes, naming conflicts.
 6. The Admin's first proof of the standing rule 5 blocks is recorded before the Gate 3 request (Gate 4 for a redesign).
 
@@ -108,7 +108,7 @@ Owner: Architect.
 
 Owner: Developer.
 
-1. Produce the scaffold and support files first, each from the brief in its inventory row.
+1. Produce the scaffold and support files first, each from the brief in its inventory row. Their rows stand last in the manifest, because `mark` appends them; the order of work is not the order of the rows.
 2. Translate the units in manifest order, one file for each unit. Every agent reads the rulebook, and nobody edits it inside the loop; a change that anyone wants goes to the Architect with the evidence.
 3. Mark unresolved cases with `TODO(port):`. The rulebook defines a status line that closes every translated unit file; scaffold and support files carry no such line.
 4. Review each batch: two reviewers in separate contexts assume the work is wrong and touch nothing; a third rules on any disagreement and defaults to "not confirmed". Whether the third reviewer runs as referee inside the loop is the User's decision at Gate 4, recorded in the evidence column of the Gate 4 row. Review reports are kept in the phase evidence.
@@ -140,7 +140,7 @@ Owner: Tester.
 Owner: Developer.
 
 1. List every marker left by translation (`TODO(port):` and `BUG(port)`).
-2. Classify each marker with one line of reasoning: fix now, document and close, or obsolete.
+2. Classify each marker with one line of reasoning: fix now, document and close, or obsolete. A marker that is closed without a fix is rewritten in place so that `grep` for `TODO(port)` and `BUG(port)` no longer finds it: the line then starts with `NOTE(port):` and names its inventory row.
 3. Make expected-divergence entries only for markers of a defect found in the port (`BUG(port)`).
 4. Make every fix one reviewed change, a marker that only needs a comment included. When a marker exists because the rulebook said nothing on the case, the fix is an amendment request for the rulebook.
 5. After the User answers an open policy row, the Project Manager adds the answer as a Decisions row, the Architect amends the rulebook and the inventory, and the Developer closes the markers that name that row. When the phase ends, no `UNKNOWN` row stays open without a Decisions row or a Deviation Log entry.
@@ -149,7 +149,7 @@ Owner: Developer.
 
 The Evidence Manifest of an instance is its `Phase Evidence` table together with its `Migration Facts` block. Both live in the template below.
 
-Each row of the `Phase Evidence` table has five fields: the phase, the command or procedure, the commit, the result and the limits. A result is one of `passed`, `failed`, `unsupported` and `not verified`. A phase counts as complete only when its last evidence row that is not a probe row is `passed`, or when a Deviation Log row names the phase and sanctions another result. The `limits` field says what the evidence does not show.
+Each row of the `Phase Evidence` table has five fields: the phase, the command or procedure, the commit, the result and the limits. The commit is the commit of the artifact that the row is about; a row cannot name the commit that stores it. A result is one of `passed`, `failed`, `unsupported` and `not verified`. A phase counts as complete only when its last evidence row that is not a probe row is `passed`, or when a Deviation Log row names the phase and sanctions another result. The `limits` field says what the evidence does not show.
 
 The `Migration Facts` block records, besides the per-phase fields:
 
@@ -205,7 +205,7 @@ The skills live in `.github/skills/syspilot.migration-map/` and `.github/skills/
 
 **What `check` does not read.** It does not read who set a gate and does not read the User's confirmation of expected divergences; both stay with Quality and the commit history. It reads only that a probe row exists and that its fields are filled, not what it proves. It replaces no gate.
 
-The procedure of every evidence row that proves the blocks of standing rule 5 starts with `probe: gate 3`, `probe: gate 4` or `probe: gate 6`, written as plain text, so that `check` can bind the row to its gate. Markdown marks around the text hide it from the check. The first proof belongs to Gate 3, or to Gate 4 when Gate 3 is `not applicable`; the second belongs to Gate 6.
+The procedure of every evidence row that proves the blocks of standing rule 5 starts with `probe: gate 3`, `probe: gate 4` or `probe: gate 6`, written as plain text, so that `check` can bind the row to its gate. Markdown marks around the text hide it from the check. The `Phase` cell of the row is `2` for the proof of Gate 3 or Gate 4 and `5` for the proof of Gate 6; `check` reads that cell. The first proof belongs to Gate 3, or to Gate 4 when Gate 3 is `not applicable`; the second belongs to Gate 6.
 
 ## Relation To Change
 
@@ -256,6 +256,10 @@ The gap inventory lists every construct of the source that the rulebook does not
 | {path} | {symbol} | {the construct} | mapped / adapted / no equivalent / `UNKNOWN` | {the form to write} | {test, reference or decision} | open / decided / closed |
 
 A row classified `UNKNOWN` is a question for the User. The Project Manager adds the answer as a Decisions row; after that the Architect amends the row.
+
+## Divergence List Template
+
+`divergences.tsv` lists the differences between the original and the port that the User accepts. It is tab-separated, with the header `case`, `class` and `reason`, and one row for each judge case. The `case` is the name of the judge case; the `class` is `hidden` for a quirk of the original, `stderr-text` for a difference only in the text on standard error, or a class that the project adds to the rulebook; the `reason` says why. A row relaxes only what its class names: `stderr-text` skips the comparison of standard error for that case, and everything else stays compared. The User confirms each row; validation runs of the judge ignore the file.
 
 ## Initialization And Handoffs
 
@@ -383,7 +387,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 
 Every row has all five fields filled. The procedure of a proof of the standing rule 5 blocks starts with the plain text `probe: gate 3`, `probe: gate 4` or `probe: gate 6`. The result is one of `passed`, `failed`, `unsupported` and `not verified`.
 
-| Phase | Command or procedure | Commit | Status | Limits |
+| Phase | Command or procedure | Commit | Result | Limits |
 |---|---|---|---|---|
 | {phase number} | {command or procedure} | {commit} | {result} | {what this evidence does not show} |
 

@@ -121,7 +121,8 @@ def check(lines, request_gate=None):
     for n, (number, status) in sorted(effective.items()):
         if status != "approved":
             continue
-        if n == 0 and release != "approved":
+        # The User sets `Contract release` and Gate 0 in the same step, so a Gate 0 request cannot require it first.
+        if n == 0 and release != "approved" and request_gate != 0:
             report(number, "GATE-ORDER", "Gate 0 is approved but Contract release is not")
         if n - 1 in phases and phases[n - 1][1] not in ("complete", "not applicable"):
             report(number, "GATE-ORDER", f"Gate {n} is approved but Phase {n - 1} is {phases[n - 1][1]!r}")
