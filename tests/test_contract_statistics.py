@@ -109,6 +109,14 @@ class RunTests(StatsCase):
         self.assertIn("10.0", text)
         self.assertNotIn("Other", text)
 
+    def test_stored_cwd_through_a_link_matches_the_repository(self):
+        link = Path(self.tmp.name) / "link"
+        link.symlink_to(self.repo, target_is_directory=True)
+        make_store(self.store, link, n_calls=2)
+        commit(self.repo, "x.txt", "x", "2026-01-02T09:00:00Z")
+        cs.run(self.args(repo=str(self.repo.resolve()), start="2026-01-02T09:59:00Z"))
+        self.assertIn("| **Total** | 2 |", self.record().read_text(encoding="utf-8"))
+
     def test_record_has_header_tables_phases_summaries_and_limits(self):
         make_store(self.store, self.repo)
         commit(self.repo, "docs/changes/demo.md", GATE_APPROVED, "2026-01-02T09:00:00Z")

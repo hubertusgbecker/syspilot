@@ -10,7 +10,11 @@ Contract Statistics
    The skill ``syspilot.contract-statistics`` shall take a Contract name and
    write the Contract's usage record, for any Contract kind. It shall read the
    local Copilot session store read-only and attribute each model call to the
-   Actor whose session made it, within a window of the Contract.
+   Actor whose session made it, within a window of the Contract. A session
+   belongs to the repository when its working directory and the repository path
+   name the same directory after symbolic links are resolved, whatever the case
+   or separator style of the stored path; a link in the path of a checkout, such
+   as a temporary folder, shall not hide its sessions.
 
    The window shall start at the first commit, in the history of the Contract's
    file across all branches and following renames, whose version of the file
@@ -56,6 +60,16 @@ Contract Statistics
    given start, an empty window, and a name that is not a plain file name each
    end with a non-zero exit and a message
    naming the cause; no record is written.
+
+.. vc:: A linked path still finds the sessions
+   :id: SYSP_VC_CONTRACT_STATISTICS_SKILL_4
+   :status: approved
+   :verifies: SYSP_REQ_CONTRACT_STATISTICS_SKILL
+
+   With the repository reached through a symbolic link and the session store
+   holding the unresolved path, the skill finds the sessions of the repository
+   and writes the record; a session whose working directory is another
+   directory is still excluded.
 
 .. req:: Contract Statistics Record
    :id: SYSP_REQ_CONTRACT_STATISTICS_RECORD
