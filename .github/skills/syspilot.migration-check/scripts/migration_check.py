@@ -63,6 +63,10 @@ def normal_status(text):
     return re.sub(r"\s*\(.*\)$", "", text) if text.startswith("not applicable") else text
 
 
+def choice_hint(status):
+    return " (a list of choices: keep the one value that holds now)" if " / " in status else ""
+
+
 def phase_of(cells):
     found = re.match(r"(?:Phase\s+)?(\d+)\b", cell(cells, 0))
     return int(found.group(1)) if found else None
@@ -94,13 +98,13 @@ def check(lines, request_gate=None):
                 report(number, "STATUS", f"{name.split(':')[0]} has a second row")
             gates[int(gate.group(1))] = (number, status)
             if status not in GATE_STATUSES:
-                report(number, "STATUS", f"{name.split(':')[0]}: invalid status {status!r}")
+                report(number, "STATUS", f"{name.split(':')[0]}: invalid status {status!r}{choice_hint(status)}")
         elif phase:
             if int(phase.group(1)) in phases:
                 report(number, "STATUS", f"{name.split(':')[0]} has a second row")
             phases[int(phase.group(1))] = (number, status)
             if status not in PHASE_STATUSES:
-                report(number, "STATUS", f"{name.split(':')[0]}: invalid status {status!r}")
+                report(number, "STATUS", f"{name.split(':')[0]}: invalid status {status!r}{choice_hint(status)}")
         elif name == "Contract release":
             release = status
     for n in range(8):

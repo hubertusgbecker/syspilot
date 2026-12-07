@@ -204,6 +204,10 @@ class MigrationCheckTests(unittest.TestCase):
         approved = text.replace("| Gate 0: start | yes | User | text | pending |", "| Gate 0: start | yes | User | text | approved |")
         self.assertIn("Contract release is not", self.run_check(approved).stdout)
 
+    def test_unreduced_choice_list_gets_a_hint(self):
+        text = instance().replace("| Gate 1: start | yes | User | text | approved |", "| Gate 1: start | yes | User | text | pending / approved |")
+        self.assertIn("a list of choices", self.run_check(text).stdout)
+
     def test_deviation_log(self):
         rows = ["| D1 | 2026-01-01 | x | User |", "| D1 | 2026-01-02 | y | User |", "| D2 | 2026-01-02 |  | User |"]
         result = self.run_check(instance(deviations=rows))

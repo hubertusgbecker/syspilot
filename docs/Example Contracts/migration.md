@@ -203,6 +203,8 @@ The skills live in `.github/skills/syspilot.migration-map/` and `.github/skills/
 - Before every gate request the Project Manager runs `check --contract PATH --request-gate N`, puts its result in the request, and a failing check stops the request.
 - When a skill is absent, the hand computation is the recorded fallback for all three commands.
 
+**Blocking an expensive class.** A block by effect is enforced by the operating system or the environment on the process itself, for example a sandbox profile that denies running the toolchain files, a container image without the toolchain, or a read-only mount. A wrapper blocks only the processes that are started through it. The Admin therefore says in the `limits` field of each proof row how the commands of the agents are routed through the block, and a proof that shows only that a block is possible, not that it is in force for every command, says so there. This paragraph is guidance; the proof itself stays text only and names no tool.
+
 **What `check` does not read.** It does not read who set a gate and does not read the User's confirmation of expected divergences; both stay with Quality and the commit history. It reads only that a probe row exists and that its fields are filled, not what it proves. It replaces no gate.
 
 The procedure of every evidence row that proves the blocks of standing rule 5 starts with `probe: gate 3`, `probe: gate 4` or `probe: gate 6`, written as plain text, so that `check` can bind the row to its gate. Markdown marks around the text hide it from the check. The `Phase` cell of the row is `2` for the proof of Gate 3 or Gate 4 and `5` for the proof of Gate 6; `check` reads that cell. The first proof belongs to Gate 3, or to Gate 4 when Gate 3 is `not applicable`; the second belongs to Gate 6.
@@ -268,7 +270,7 @@ The Project Manager initializes a migration as one consistent version-controlled
 1. Choose a lowercase, hyphenated migration name.
 2. Create the feature branch from `{integration branch}` using that name.
 3. Copy the canonical template, from `# Migration Contract: {NAME}` through the end of this file, to `docs/changes/migration-{name}.md`.
-4. Select the agreed Operation Mode, remove the template note and the two other mode rules, replace the placeholders, tailor the artifact set, and complete the header and `Intent And Outcome`.
+4. Select the agreed Operation Mode, remove the template note and the two other mode rules, replace the placeholders, reduce every status cell that lists choices (such as `pending / approved / not applicable`) to the one value that holds now, which is the first one for a new instance, tailor the artifact set, and complete the header and `Intent And Outcome`.
 5. Record the evidence that the intent and outcome text is settled, and set its status to `approved`.
 6. Present the Contract to the User for review by opening the document in the User's editor, and in the same step ask the User to set `Contract release` and `Gate 0` to `approved`. No other actor sets these gates.
 7. Commit the branch and the initialized Contract.
