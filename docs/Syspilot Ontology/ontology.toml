@@ -73,6 +73,14 @@ prefix = "REQ_"
 color = "#BFD8D2"
 style = "node"
 
+# Detailed design. HOW in detail: the design that realizes one requirement.
+[[needs.types]]
+directive = "design"
+title = "Detailed Design"
+prefix = "DES_"
+color = "#B5D3E7"
+style = "node"
+
 # Validation — did we build the right thing. User-facing, human-judged.
 # One per Given/When/Then, linked to the User Story it validates.
 [[needs.types]]
@@ -139,7 +147,7 @@ outgoing = "specializes"
 incoming = "is validated by"
 outgoing = "validates"
 
-# VC -> REQ. Verifies that the requirement is correctly implemented.
+# VC -> REQ or DES. Verifies that the requirement or design is correctly implemented.
 [needs.links.verifies]
 incoming = "is verified by"
 outgoing = "verifies"
@@ -150,6 +158,11 @@ outgoing = "verifies"
 incoming = "included_in"
 outgoing = "includes"
 
+# DES -> REQ. A detailed design elaborates how one requirement is realized.
+[needs.links.details]
+incoming = "is detailed by"
+outgoing = "details"
+
 # Mandatory link obligations: a Need matching a filter below is reported as a warning
 # that names the Need and the warning key, so the strict build fails. The checks
 # establish that the minimum links exist, not that they are semantically right.
@@ -158,6 +171,8 @@ story_lacks_incoming_validates = "type == 'story' and not validates_back"
 story_lacks_incoming_implements = "type == 'story' and not implements_back"
 req_lacks_incoming_verifies = "type == 'req' and not verifies_back"
 req_lacks_outgoing_implements = "type == 'req' and not implements"
+design_lacks_incoming_verifies = "type == 'design' and not verifies_back"
+design_lacks_outgoing_details = "type == 'design' and not details"
 doc_lacks_includes = "type == 'doc' and not includes"
 
 # Endpoint types of the obligation links. A filter above sees only one Need, so presence
@@ -220,7 +235,19 @@ select = { required = ["verifies"], properties = { verifies = { minItems = 1 } }
 validate = { local = { properties = { type = { const = "vc" } } } }
 
 [[needs.schema_definitions.schemas]]
-id = "verifies_to_req"
-message = "verifies must reach a req"
+id = "verifies_to_req_or_design"
+message = "verifies must reach a req or a design"
 select = { properties = { type = { const = "vc" } } }
-validate = { network = { verifies = { items = { local = { properties = { type = { const = "req" } } } } } } }
+validate = { network = { verifies = { items = { local = { properties = { type = { enum = ["req", "design"] } } } } } } }
+
+[[needs.schema_definitions.schemas]]
+id = "details_from_design"
+message = "details may only leave a design"
+select = { required = ["details"], properties = { details = { minItems = 1 } } }
+validate = { local = { properties = { type = { const = "design" } } } }
+
+[[needs.schema_definitions.schemas]]
+id = "details_to_req"
+message = "details must reach a req"
+select = { properties = { type = { const = "design" } } }
+validate = { network = { details = { items = { local = { properties = { type = { const = "req" } } } } } } }

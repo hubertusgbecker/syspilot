@@ -18,8 +18,9 @@ change.
 | `area` | Product Area | `AREA_` | Which part of the product do these stories describe? Mandatory grouping below the Root (small or flat projects use a single `AREA_CORE` node). |
 | `story` | User Story | `US_` | Why? The user need a requirement serves. |
 | `req` | Requirement | `REQ_` | What? An observable obligation of the product. |
+| `design` | Detailed Design | `DES_` | How, in detail? The detailed design that realizes one requirement. |
 | `ac` | Acceptance Criterion | `AC_` | Did we build the right thing? User-facing, judged by a human, linked to the story it validates. |
-| `vc` | Verification Criterion | `VC_` | Did we build it right? Testable, linked to the requirement it verifies. |
+| `vc` | Verification Criterion | `VC_` | Did we build it right? Testable, linked to the requirement or design it verifies. |
 | `doc` | User Documentation | `DOC_` | Where is it explained? A user-facing documentation surface; `realized_by` points to a document without Needs markup. |
 
 ## Link Diagram
@@ -42,8 +43,9 @@ incoming side, so every link can be followed in both directions.
 | `implements` | `req` | `story` | `is implemented by` | The requirement realizes the story's reason. |
 | `specializes` | `req` | `req` | `is specialized by` | A concrete requirement applies a more general one; it points from concrete to general, never sideways. |
 | `validates` | `ac` | `story` | `is validated by` | The criterion shows that the story's intent is satisfied. |
-| `verifies` | `vc` | `req` | `is verified by` | The criterion shows that the requirement is correctly implemented. |
+| `verifies` | `vc` | `req` or `design` | `is verified by` | The criterion shows that the requirement or design is correctly implemented. |
 | `includes` | `doc` | `req` | `included_in` | The surface explains the requirement in user-oriented form; the incoming side shows which documents to review when the requirement changes. |
+| `details` | `design` | `req` | `is detailed by` | The design elaborates how one requirement is realized. |
 
 ## Required Links
 
@@ -54,10 +56,11 @@ The strict documentation build fails when a minimum link is missing:
 | `area` | None | Exactly one `tracked_by` to a `root` |
 | `story` | At least one `validates` from an `ac` and at least one `implements` from a `req` | Exactly one `tracked_by` to an `area` |
 | `req` | At least one `verifies` from a `vc` | At least one `implements` to a `story` |
+| `design` | At least one `verifies` from a `vc` | At least one `details` to a `req` |
 | `doc` | None | At least one `includes` |
 
 `specializes` and `relates_to` are optional. The endpoint types of
-`tracked_by`, `validates`, `implements` and `verifies` are checked by `[[needs.schema_definitions.schemas]]`
+`tracked_by`, `validates`, `implements`, `verifies` and `details` are checked by `[[needs.schema_definitions.schemas]]`
 rules, so a link from or to a wrong type (including direct `story -> root`) also fails the strict build. The checks establish minimum
 presence and permitted endpoint types, not whether the relationship is semantically correct.
 
