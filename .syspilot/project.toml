@@ -14,4 +14,4 @@ installed_contracts = [
   "process-change.md",
   "model-considerations.md",
 ]
-baseline_status = "preparing"
+baseline_status = "verified"

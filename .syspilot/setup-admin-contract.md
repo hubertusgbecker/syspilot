@@ -1,9 +1,9 @@
 # Tool Development Admin Setup
 
-**Status:** blocked<br>
+**Status:** active<br>
 **Definitions:** inline below<br>
 **Current responsibility:** Admin<br>
-**Current blocker:** `jarvis_core_createActor` (and alias `jarvis_createActor`) is not offered in Admin's session; `Actors, Crew & Resources` and all later Goals wait<br>
+**Current blocker:** none<br>
 **Target project root:** {path}<br>
 **Flight profile:** `tool-dev`<br>
 
@@ -247,16 +247,43 @@ its physical path. Without that, two contract-statistics tests fail on macOS
 
 ### Actors, Crew & Resources
 
-2026-12-31, `worktrees` phase, exit 0: `Lab` and `Crew1` detached at
-`8a3a1c2` under `../syspilot.worktrees/`; Crew1 has 16 skill files and its own
-`.venv`. No Actors created and no resources declared.
+2026-12-31. `worktrees` phase: `Lab` and `Crew1` detached under
+`../syspilot.worktrees/`; Crew1 has 16 skill files and its own `.venv`
+(Python 3.13.14, Sphinx 9.2.0, Sphinx-Needs 9.4.0).
 
-**Blocked:** `jarvis_createActor` / `jarvis_core_createActor` is not among
-Admin's offered tools (no tool-search tool is available either). Enable it for
-Admin's chat, or reopen the chat so Jarvis Core 0.45.2 tools are offered, then
-resume at plan step 3. Actors are not created by hand-writing files.
+Created through `jarvis_core_createActor` without an initial message (model
+unset; `jarvis.actors.openSessionOnCreate` left unchanged):
+`Project Manager` (root), `Research@Lab`, and `Architect@Crew1`,
+`Admin@Crew1`, `Developer@Crew1`, `Technical Writer@Crew1`, `Tester@Crew1`,
+`Quality@Crew1`. Each summary and `context.md` is the rendered profile seed
+(`../skills` for root, `../../skills` for crew). Root `Admin` self-checked: its
+context now begins with its seed. All role-card, guidelines and skill links
+resolve; `jarvis_listActors` shows all nine addresses. No pre-existing memory
+other than root `Admin`. `.jarvis/` and `.github/agents/` are Git-ignored; no
+`Lab` docs env.
+
+Resources declared, none acquired: `Crew1` (names its worktree path, Project
+Manager holds it for the full Contract, Crew1 members never acquire it), `main`,
+`development`, `release-slot`.
 
 ### Verification & Baseline
+
+2026-12-31, on the Setup branch (root checkout):
+
+- Source integrity: 16 installed skill files equal the pinned `805f89e` copies;
+  `.syspilot/LICENSE` equals the pinned `LICENSE`; no `NOTICE` in the source.
+- Inventory: all six `profile.toml` Contracts, eight role cards, instruction,
+  coding guidelines, ontology and docs scaffold present; `.syspilot/stats/`
+  exists and is ignored.
+- Preservation: against the handover commit `4b5942c` only
+  `.syspilot/project.toml` and this Contract changed; `.github/skills/`, role
+  cards and Contracts are byte-unchanged.
+- Strict documentation build (`sphinx-build -E -b html docs docs/_build/html
+  -W --keep-going`): exit 0, **0 warnings**.
+- `python -m unittest discover -s tests`: 103 tests OK (`TMPDIR` set to its
+  physical path; see Project Installation).
+- `project.toml` agrees with this record (v0.15.0, `805f89e`, `tool-dev`,
+  `Syspilot`, `main`/`development`, six Contracts) and is set to `verified`.
 
 ### Integration & Crew1 Sync
 
