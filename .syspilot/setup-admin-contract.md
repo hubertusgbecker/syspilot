@@ -154,6 +154,19 @@
 
 ### Continuation acknowledgement
 
+Admin, 2026-12-31. Re-read own context, the pinned `tool-dev` Admin role card
+and seed, and the Bootstrap record at
+`4b5942cd8e0ba174a5a7ea0ea146b8891f97b8fc`.
+
+- Target project root: `/Users/HUB6ST6/Projects/GitHub/hubertusgbecker/syspilot`;
+  branch `setup/syspilot-v0.15.0`; clean tree at the handover commit.
+- One `Initiator -> Admin` Handover entry; Setup Decision Records agree with
+  this record and the pinned `profiles/tool-dev/` source.
+- This Contract is byte-identical to the pinned `setup-admin.md` before this
+  acknowledgement.
+- `git ls-remote` on the source repository resolves `v0.15.0^{}` to
+  `805f89e4533a1d0b8b5e8eb96b19c40e4116752e`, confirming the recorded SHA.
+
 ### Setup Plan
 
 ### Project Installation
