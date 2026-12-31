@@ -3,7 +3,7 @@
 **Status:** active<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Current responsibility:** Project Manager<br>
-**Current blocker:** User release of `Intent & Release`, and the User decision on `.github/skills` in Records<br>
+**Current blocker:** none (Intent & Release released by User; `.github/skills` decision recorded)<br>
 **Created:** 2026-12-31<br>
 **Assigned crew:** Crew1<br>
 **Branch:** n/a (cherry-picked directly onto `development` before this Contract; see Records)<br>
@@ -31,7 +31,7 @@
 
 | Goal | Owner | Oracle | Checked by | Status |
 |---|---|---|---|---|
-| **Intent & Release** | Project Manager | Intent, Oracle, mode, and branch are recorded; User releases the Contract and decides the `.github/skills` question below. | User | open |
+| **Intent & Release** | Project Manager | Intent, Oracle, mode, and branch are recorded; User releases the Contract and decides the `.github/skills` question below. | User | checked @ 8518bda |
 | **Architecture & Specification** | Architect | `### Impact` records the query and a disposition for every reported Need. The path-resolution change matches the statistics specification. | Quality | open |
 | **Design Review** | Developer | n/a (the change is the upstream fix; no alternative design was proposed) | Architect | n/a |
 | **Infrastructure Impact** | Admin | `### Infrastructure & Tooling` records whether the `.github/skills/syspilot.*` change conflicts with the Setup decision and how the decision is recorded. | Quality | open |
@@ -63,9 +63,7 @@ Impact query: not yet run. Architect records start IDs `contract_stats.py`, `sys
 
 ### Open Decision for User
 
-The Setup Contract (`.syspilot/setup-admin-contract.md`) records: "`.github/skills/syspilot.*` stays unchanged; repository tests run from it." The cherry-pick `3be0f19` changed `.github/skills/syspilot.contract-statistics/scripts/contract_stats.py`, which conflicts with that decision. The User decides one option before `Intent & Release` is checked:
-- Keep the fix in `.github/skills/` and record an amendment to the Setup decision.
-- Revert the `.github/skills/` part and keep the fix only in `profiles/` and the docs.
+The Setup Contract (`.syspilot/setup-admin-contract.md`) records: "`.github/skills/syspilot.*` stays unchanged; repository tests run from it." The cherry-pick `3be0f19` changed `.github/skills/syspilot.contract-statistics/scripts/contract_stats.py`, which conflicts with that decision. Decided by User on 2026-12-31 (option A): keep the fix in `.github/skills/`. The Setup decision needs an amendment to match; Admin owns that under Infrastructure Impact and it is not yet made.
 
 ### Process Deviation
 

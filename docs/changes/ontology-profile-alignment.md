@@ -3,7 +3,7 @@
 **Status:** active<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Current responsibility:** Project Manager<br>
-**Current blocker:** User release of `Intent & Release`<br>
+**Current blocker:** none (Intent & Release released by User)<br>
 **Created:** 2026-12-31<br>
 **Assigned crew:** Crew1<br>
 **Branch:** n/a (committed directly on `development` before this Contract; see Records)<br>
@@ -31,7 +31,7 @@
 
 | Goal | Owner | Oracle | Checked by | Status |
 |---|---|---|---|---|
-| **Intent & Release** | Project Manager | Intent, Oracle, mode, and branch are recorded; User releases the Contract. | User | open |
+| **Intent & Release** | Project Manager | Intent, Oracle, mode, and branch are recorded; User releases the Contract. | User | checked @ 8518bda |
 | **Architecture & Specification** | Architect | `### Impact` records the query and a disposition for every reported Need. The ontology change matches the profile design and the existing link conventions. | Quality | open |
 | **Design Review** | Developer | n/a (the ontology content is the profile definition; no alternative design was proposed) | Architect | n/a |
 | **Infrastructure Impact** | Admin | `### Infrastructure & Tooling` records the assessment of the build and tooling that read the ontology. | Quality | open |
