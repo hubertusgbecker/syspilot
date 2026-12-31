@@ -235,6 +235,16 @@ Steps 1 and 2 can run; step 3 and everything after wait for the tool.
 
 ### Project Installation
 
+2026-12-31, `install` phase, exit 0. 16 skill files in `.jarvis/actors/skills/`
+match the pinned source (local only); all other installed files retained.
+`.syspilot/stats/` created; baseline at v0.15.0, `preparing`. Root `.venv`:
+Python 3.13.14, Sphinx 9.2.0, Sphinx-Needs 9.4.0, furo 2025.12.19,
+myst-parser 5.2.1, graphviz 0.21.
+
+Early check: strict build 0 warnings; 103 tests pass with `TMPDIR` resolved to
+its physical path. Without that, two contract-statistics tests fail on macOS
+(symlinked temp path, unchanged by Setup).
+
 ### Actors, Crew & Resources
 
 ### Verification & Baseline

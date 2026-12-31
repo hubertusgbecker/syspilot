@@ -1,7 +1,7 @@
 schema_version = 1
 source_repo = "https://github.com/enthali/syspilot"
-source_tag = "v0.14.0"
-source_commit = "ca1955cddc8a64e65041ffb375b0929e373f3b2f"
+source_tag = "v0.15.0"
+source_commit = "805f89e4533a1d0b8b5e8eb96b19c40e4116752e"
 flight_profile = "tool-dev"
 project_name = "Syspilot"
 release_branch = "main"
@@ -14,4 +14,4 @@ installed_contracts = [
   "process-change.md",
   "model-considerations.md",
 ]
-baseline_status = "verified"
+baseline_status = "preparing"
