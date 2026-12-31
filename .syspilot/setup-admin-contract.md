@@ -1,8 +1,8 @@
 # Tool Development Admin Setup
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** inline below<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** none, the Contract is closed<br>
 **Current blocker:** none<br>
 **Target project root:** {path}<br>
 **Flight profile:** `tool-dev`<br>
@@ -135,6 +135,7 @@
 | 2026-12-31 | Admin | User | Check `Setup Plan` at `acf321d` |
 | 2026-12-31 | User | Admin | Approved `Setup Plan` at `acf321d` in Admin's chat |
 | 2026-12-31 | Admin | Project Manager | Setup integrated into `development`, Crew1 synced; `Handoff Readiness` done @ e41c24c, check requested |
+| 2026-12-31 | Project Manager | User | `Handoff Readiness` checked @ e41c24c; Contract closed. Ontology-fit review and `development` push remain open (see Records) |
 
 ## Intent
 
@@ -151,7 +152,7 @@
 | **Actors, Crew & Resources** | Admin | The declared Actors, Crew1 and resources are established; seeds, existing memory and ignore boundaries are verified. | — | done @ 1aa1ea6 |
 | **Verification & Baseline** | Admin | Integrity, inventory, preservation and the zero-warning documentation build pass; the verified baseline agrees with this record. | — | done @ 1aa1ea6 |
 | **Integration & Crew1 Sync** | Admin | The approved outputs are integrated, committed license assets verified, and Crew1 synced with a zero-warning build. | — | done @ e41c24c |
-| **Handoff Readiness** | Admin | Verified Setup is integrated, Crew1 is synchronized, and the handoff summary is recorded. | Project Manager | done @ e41c24c |
+| **Handoff Readiness** | Admin | Verified Setup is integrated, Crew1 is synchronized, and the handoff summary is recorded. | Project Manager | checked @ e41c24c |
 
 ## Records
 
@@ -169,6 +170,27 @@ and seed, and the Bootstrap record at
   acknowledgement.
 - `git ls-remote` on the source repository resolves `v0.15.0^{}` to
   `805f89e4533a1d0b8b5e8eb96b19c40e4116752e`, confirming the recorded SHA.
+
+### Handoff Readiness acknowledgement
+
+Project Manager, 2026-12-31. Re-read own context and the Contract at
+`8efe75fe`. Verified at HEAD `8efe75f` on `development`:
+
+- `development` at `e41c24c` integrated; `main` at `c4277be` untouched;
+  `setup/syspilot-v0.15.0` retained; `.syspilot/project.toml` has
+  `baseline_status = "verified"`, `source_commit` `805f89e4…`.
+- Crew1 worktree detached at `8efe75f`; strict Sphinx build there exits 0.
+- Ignore boundaries: `.jarvis/` (skills), `.syspilot/stats`, `.github/agents/`
+  are ignored (`git check-ignore`).
+- Actors `Admin`, `Crew1`, `Lab`, `Project Manager` present; 11 profile skills
+  in `.jarvis/actors/skills/`.
+- Ontology: `docs/Syspilot Ontology/ontology.toml` identical on `main` and
+  `development`.
+
+Open after closure (not Setup Goals): ontology-fit review requested by Admin
+(owner: Project Manager, to be scheduled); `development` push (User decision;
+`origin/development` is absent); optional `model-considerations.md` refresh
+after the first Change.
 
 ### Setup Plan
 
