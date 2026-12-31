@@ -30,7 +30,7 @@
 - **L3:** the top rules sit directly in each Actor's `context.md` in a "Lessons" section, not only behind links.
 
 Target release: next minor after v0.15.0 (v0.15.x), per the User's answer.<br>
-**Oracle:** (1) The probe in the Lab worktree (`tmp/memory-probe/`) is re-run after the Change and matches or exceeds the baseline in the concept (start reads 20/20, rule application 10/10 without compaction, 10/10 after compaction). (2) The seed change, the setup spec `VC_TD_SETUP_ACTORS_ACTOR_SUMMARIES` in `docs/syspilot/tool-dev/setup.rst`, and `tests/test_flight_profiles.py` agree; the test suite passes. (3) The strict documentation build exits 0 with 0 warnings. (4) A second-model re-run (Acceptance check, see below) does not contradict the result.
+**Oracle:** (1) The probe in `docs/changes/memory-read-channel-levers.evidence/memory-probe/` is re-run after the Change and matches or exceeds the baseline in the concept (start reads 20/20, rule application 10/10 without compaction, 10/10 after compaction). (2) The seed change, the setup spec `VC_TD_SETUP_ACTORS_ACTOR_SUMMARIES` in `docs/syspilot/tool-dev/setup.rst`, and `tests/test_flight_profiles.py` agree; the test suite passes. (3) The strict documentation build exits 0 with 0 warnings. (4) A second-model re-run (Acceptance check, see below) does not contradict the result.
 
 **Out of scope:** L4 (`/compact` focus text, no evidence), L5 (no rules in hooks), L6 (re-run of the probe as a recurring job, optional later), any OKF migration, any memory repository. Storage and versioning stay at the Syspilot standard (local, Git-ignored `.jarvis/actors/`); the User decided this.
 
@@ -60,12 +60,14 @@ Target release: next minor after v0.15.0 (v0.15.x), per the User's answer.<br>
 
 ### Evidence Source
 
-The concept, probe, and background analysis are untracked in the Lab worktree and not yet committed:
-- `/Users/HUB6ST6/Projects/GitHub/hubertusgbecker/syspilot.worktrees/Lab/tmp/memory-reliability-concept.md`
-- `/Users/HUB6ST6/Projects/GitHub/hubertusgbecker/syspilot.worktrees/Lab/tmp/memory-probe/`
-- `/Users/HUB6ST6/Projects/GitHub/hubertusgbecker/syspilot.worktrees/Lab/tmp/syspilot-memory-concept-report.md`
+The concept, probe, and background analysis are committed as `6b71770` (Research) under the versioned path `docs/changes/memory-read-channel-levers.evidence/`:
+- `docs/changes/memory-read-channel-levers.evidence/memory-reliability-concept.md`
+- `docs/changes/memory-read-channel-levers.evidence/syspilot-memory-concept-report.md`
+- `docs/changes/memory-read-channel-levers.evidence/memory-probe/` (README with reproduce steps, probe scripts, raw results, fixtures)
 
-Open: Research commits these to a versioned path before the Impact query, so the baseline stays reproducible. Owner: Research (requested by the Project Manager after `Intent & Release`).
+The folder sits under `docs/changes/`, so the Sphinx build excludes it. The probe fixtures use the absolute path `/tmp/memprobe` (see the README). When the Contract is archived under `docs/changes/vX.Y.Z/`, the `.evidence` folder moves with it.
+
+Impact is unblocked (Research, 2026-12-31).
 
 ### Impact
 
@@ -92,7 +94,7 @@ Impact query: not yet run. Architect records start IDs `VC_TD_SETUP_ACTORS_ACTOR
 
 - Architect: carrier of L1 and L2 for versioned seeds (profile seed text versus Jarvis agent file). Blocks Implementation.
 - Architect: whether L3 is delivered as a template change or only as a per-Actor migration.
-- Research: commit the evidence source (see Evidence Source). Blocks Impact.
+- Research: commit the evidence source. Done in `6b71770` (see Evidence Source). Impact unblocked.
 
 ### Verification
 
