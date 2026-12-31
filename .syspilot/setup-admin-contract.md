@@ -132,6 +132,7 @@
 
 | Date-Time | From Actor | To Actor | Note |
 |---|---|---|---|
+| 2026-12-31 | Admin | User | Check `Setup Plan` at `acf321d` |
 
 ## Intent
 
