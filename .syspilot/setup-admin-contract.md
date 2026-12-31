@@ -169,17 +169,67 @@ and seed, and the Bootstrap record at
 
 ### Setup Plan
 
-Preflight findings, 2026-12-31 (read-only; plan and dry run not yet complete):
+Project `Syspilot` (the Core source repository itself, forked); release branch
+`main`, integration branch `development`; all six `profile.toml` Contracts.
 
-- `.gitignore` rule `.jarvis/` ignores the required skill destination
-  `.jarvis/actors/skills/`; installation needs an approved policy change.
-- Role cards, Contracts, registries and six skill files differ from the pinned
-  profile; several are absent. They need an approved integration.
-- Eight `syspilot.*` skills exist in `.github/skills/`, where the profile
-  installs none; their disposition is open (User).
-- `development` is 234 commits behind `main` and 0 ahead; no local branch.
-- System `python3` in the Admin shell is 3.9.6; `uv` 0.13.7 offers 3.13+. No
-  `.venv` exists. Source has no `NOTICE` (n/a).
+**User decisions (2026-12-31, in Admin's chat)**
+
+- Skills install into `.jarvis/actors/skills/` and stay Git-ignored (local
+  only); `.gitignore` is unchanged. Crew1 gets its own copy. A fresh clone has
+  no profile skills.
+- Differing files: upgrade to v0.15.0 keeping project edits.
+- `.github/skills/syspilot.*` stays unchanged; repository tests run from it.
+  This replaces an earlier "remove" answer. Repointing them is a later Change.
+- Actor-creation tool: User enables `jarvis_createActor`.
+
+**Dispositions**
+
+- Role cards, Contracts, registries, instruction, coding guidelines, ontology,
+  docs scaffold, `LICENSE`: retain the project copies. Those that differ from
+  profile templates are unchanged since tag `v0.15.0`, so they are that
+  release's own versions for this repository; no merge is applied.
+- Create: 16 skill files (root and Crew1), `.syspilot/stats/`. `NOTICE`: n/a.
+- `.syspilot/project.toml`: `source_tag`, `source_commit` to v0.15.0;
+  `baseline_status` `preparing`, then `verified` after verification.
+- `.gitignore` already ignores `.github/agents/`.
+
+**Toolchain**
+
+- `uv` 0.13.7 (Homebrew), Python 3.13 (uv-managed), Graphviz `/opt/homebrew/bin/dot`.
+- New `.venv/` in the root and Crew1 from `docs/requirements.txt` (unpinned
+  lower bounds, fetched from the configured package index); Sphinx-Needs 7+.
+  Record resolved versions before verification. No docs env in Lab.
+
+**Execution** — `.syspilot/setup_install.py` (ignored, local), SHA-256
+`761a899660dcf462de12f7236ac464298c44cdbf072a53444cc2d254d5ef5c43`, run as
+`uv run --no-project --python 3.13 python .syspilot/setup_install.py <phase>`.
+`all --dry-run` on `b42cbc4`: exit 0, no collisions or blockers.
+
+1. `install`: files, baseline, root `.venv`.
+2. `worktrees`: detached `../syspilot.worktrees/Lab` and `/Crew1`, Crew1
+   skills and `.venv`.
+3. Jarvis calls: create Project Manager, `Research@Lab`, and Architect, Admin,
+   Developer, Technical Writer, Tester, Quality in Crew1, no initial message;
+   summaries are the rendered seeds. Admin's temporary context takes its seed.
+   `jarvis.actors.openSessionOnCreate` is left unchanged. Declare resources
+   `Crew1` (naming the worktree path, held by Project Manager for the full
+   Contract, never acquired by Crew1 members), `main`, `development`,
+   `release-slot`; acquire none.
+4. Verify: source integrity, inventory, Actor registration, preservation,
+   `python -m unittest discover -s tests`, and
+   `sphinx-build -b html docs docs/_build/html -W --keep-going` with zero
+   warnings.
+5. Commit, then `integrate`: create local `development` from
+   `origin/development` and fast-forward it to the Setup tip (brings the
+   `main` history, 237 commits at dry run); sync Crew1 detached and build
+   there. `main` is untouched.
+6. Handoff to Project Manager.
+
+**Authorization requested:** execution, the installations above, commits, the
+local fast-forward of `development`, Crew1 sync and handoff. No push.
+
+**Open blocker:** `jarvis_createActor` is still absent from Admin's session.
+Steps 1 and 2 can run; step 3 and everything after wait for the tool.
 
 ### Project Installation
 
