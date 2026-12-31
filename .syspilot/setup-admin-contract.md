@@ -230,8 +230,16 @@ Project `Syspilot` (the Core source repository itself, forked); release branch
 **Authorization requested:** execution, the installations above, commits, the
 local fast-forward of `development`, Crew1 sync and handoff. No push.
 
-**Open blocker:** `jarvis_createActor` is still absent from Admin's session.
-Steps 1 and 2 can run; step 3 and everything after wait for the tool.
+**Open blocker:** none. Actors were created after `jarvis_createActor` was enabled.
+
+**Plan revision (2026-12-31, User-approved in Admin's chat):** after the plan
+check, `origin/development` disappeared from the remote (`git ls-remote origin`
+lists no `development`; a stale local `up/development` ref at `aadf3a0` belongs
+to no configured remote and is unused). Step 5 now creates local `development`
+from `main` and fast-forwards it to the Setup tip (`main` is an ancestor; no
+history is rewritten); the script's `integrate` phase blocks if
+`origin/development` reappears. `main` stays untouched; nothing is pushed.
+Pushing `development` is left to the Project Manager and the User.
 
 ### Project Installation
 
