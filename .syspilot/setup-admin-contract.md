@@ -295,4 +295,35 @@ Manager holds it for the full Contract, Crew1 members never acquire it), `main`,
 
 ### Integration & Crew1 Sync
 
+2026-12-31:
+
+- Local `development` created from `main` (`c4277be`) and fast-forwarded to
+  `567a054`, the Setup branch tip; `main` untouched (`c4277be`), nothing pushed.
+  `setup/syspilot-v0.15.0` is retained for recovery at the same commit.
+- Committed `.syspilot/LICENSE` equals the pinned Core `LICENSE`; no `NOTICE`.
+- `project.toml` is committed with `baseline_status = "verified"`.
+- Crew1 detached at `567a054`, clean tree; its strict build (`sphinx-build -E
+  -b html docs docs/_build/html -W --keep-going`, Python 3.13.14, Sphinx 9.2.0,
+  Sphinx-Needs 9.4.0) exits 0 with **0 warnings**.
+
 ### Handoff Readiness
+
+Handoff summary for Project Manager:
+
+- Profile `tool-dev`, Core `v0.15.0` @ `805f89e`; project `Syspilot`; release
+  branch `main`, integration branch `development` (local only, see below).
+- Installed Contracts: contract-documents, change, update, release,
+  process-change, model-considerations. Ontology: project's own, preserved, at
+  `docs/Syspilot Ontology/ontology.toml`, bound by `needs_from_toml`.
+- Actors: nine addresses registered; resources `Crew1`, `main`,
+  `development`, `release-slot` declared and free.
+- Open for Project Manager and the User: `development` has no remote branch
+  (`origin/development` vanished after plan approval) and is unpushed; decide
+  whether to push it. Profile skills are local-only in ignored
+  `.jarvis/actors/skills/` and are not in a fresh clone; `.github/skills/` keeps
+  the older `syspilot.*` skills that the tests use, so repointing them is a
+  later Change.
+- Please review the ontology fit.
+- Optional: refresh `model-considerations.md` after the first Change with own
+  statistics, or when model drift or offering changes occur.
+- macOS: contract-statistics tests need `TMPDIR` set to its physical path.
