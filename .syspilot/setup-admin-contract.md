@@ -3,7 +3,7 @@
 **Status:** active<br>
 **Definitions:** inline below<br>
 **Current responsibility:** Admin<br>
-**Current blocker:** none<br>
+**Current blocker:** `jarvis_core_createActor` (and alias `jarvis_createActor`) is not offered in Admin's session; blocks `Actors, Crew & Resources`, not planning<br>
 **Target project root:** {path}<br>
 **Flight profile:** `tool-dev`<br>
 
@@ -142,7 +142,7 @@
 
 | Goal | Owner | Oracle | Checked by | Status |
 |---|---|---|---|---|
-| **Continuation** | Admin | Admin's context and role are refreshed; the Bootstrap handover, Setup Decision Records and this record agree; acknowledgement is committed before other target writes. | — | open |
+| **Continuation** | Admin | Admin's context and role are refreshed; the Bootstrap handover, Setup Decision Records and this record agree; acknowledgement is committed before other target writes. | — | done @ 3e2a86c |
 | **Setup Plan** | Admin | Preflight, execution-path dry run, dispositions and authorization scope are recorded in a reviewable consolidated plan. | User | open |
 | **Project Installation** | Admin | The approved profile inventory is installed and matches the plan and pinned sources. | — | open |
 | **Actors, Crew & Resources** | Admin | The declared Actors, Crew1 and resources are established; seeds, existing memory and ignore boundaries are verified. | — | open |
@@ -168,6 +168,18 @@ and seed, and the Bootstrap record at
   `805f89e4533a1d0b8b5e8eb96b19c40e4116752e`, confirming the recorded SHA.
 
 ### Setup Plan
+
+Preflight findings, 2026-12-31 (read-only; plan and dry run not yet complete):
+
+- `.gitignore` rule `.jarvis/` ignores the required skill destination
+  `.jarvis/actors/skills/`; installation needs an approved policy change.
+- Role cards, Contracts, registries and six skill files differ from the pinned
+  profile; several are absent. They need an approved integration.
+- Eight `syspilot.*` skills exist in `.github/skills/`, where the profile
+  installs none; their disposition is open (User).
+- `development` is 234 commits behind `main` and 0 ahead; no local branch.
+- System `python3` in the Admin shell is 3.9.6; `uv` 0.13.7 offers 3.13+. No
+  `.venv` exists. Source has no `NOTICE` (n/a).
 
 ### Project Installation
 
