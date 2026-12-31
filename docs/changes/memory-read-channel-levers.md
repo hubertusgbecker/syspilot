@@ -60,12 +60,12 @@ Target release: next minor after v0.15.0 (v0.15.x), per the User's answer.<br>
 
 ### Evidence Source
 
-The concept, probe, and background analysis are committed as `6b71770` (Research) under the versioned path `docs/changes/memory-read-channel-levers.evidence/`:
+Research committed the concept, probe, and background analysis as `6b71770`; the report was subsequently moved alongside this Contract:
 - `docs/changes/memory-read-channel-levers.evidence/memory-reliability-concept.md`
-- `docs/changes/memory-read-channel-levers.evidence/syspilot-memory-concept-report.md`
+- `docs/changes/syspilot-memory-concept-report.md`
 - `docs/changes/memory-read-channel-levers.evidence/memory-probe/` (README with reproduce steps, probe scripts, raw results, fixtures)
 
-The folder sits under `docs/changes/`, so the Sphinx build excludes it. The probe fixtures use the absolute path `/tmp/memprobe` (see the README). When the Contract is archived under `docs/changes/vX.Y.Z/`, the `.evidence` folder moves with it.
+The evidence sits under `docs/changes/`, so the Sphinx build excludes it. The probe fixtures use the absolute path `/tmp/memprobe` (see the README). When the Contract is archived under `docs/changes/vX.Y.Z/`, the report and `.evidence` folder move with it.
 
 Impact is unblocked (Research, 2026-12-31).
 
