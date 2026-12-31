@@ -84,6 +84,10 @@ Impact query: not yet run. Architect records start IDs `VC_TD_SETUP_ACTORS_ACTOR
 | Decision | Rationale | Commit |
 |---|---|---|
 
+### User Decisions
+
+- Upstream PR: a pull request from the fork `hubertusgbecker/syspilot` to `enthali/syspilot`, targeting the next release (v0.15.x), is created only after Closure. It is not opened as a draft earlier. Decided by User on 2026-12-31.
+
 ### Open Decisions
 
 - Architect: carrier of L1 and L2 for versioned seeds (profile seed text versus Jarvis agent file). Blocks Implementation.
