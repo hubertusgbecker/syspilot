@@ -1,9 +1,9 @@
 # Tool Development Admin Setup
 
-**Status:** active<br>
+**Status:** blocked<br>
 **Definitions:** inline below<br>
 **Current responsibility:** Admin<br>
-**Current blocker:** `jarvis_core_createActor` (and alias `jarvis_createActor`) is not offered in Admin's session; blocks `Actors, Crew & Resources`, not planning<br>
+**Current blocker:** `jarvis_core_createActor` (and alias `jarvis_createActor`) is not offered in Admin's session; `Actors, Crew & Resources` and all later Goals wait<br>
 **Target project root:** {path}<br>
 **Flight profile:** `tool-dev`<br>
 
@@ -146,7 +146,7 @@
 |---|---|---|---|---|
 | **Continuation** | Admin | Admin's context and role are refreshed; the Bootstrap handover, Setup Decision Records and this record agree; acknowledgement is committed before other target writes. | — | done @ 3e2a86c |
 | **Setup Plan** | Admin | Preflight, execution-path dry run, dispositions and authorization scope are recorded in a reviewable consolidated plan. | User | checked @ acf321d |
-| **Project Installation** | Admin | The approved profile inventory is installed and matches the plan and pinned sources. | — | open |
+| **Project Installation** | Admin | The approved profile inventory is installed and matches the plan and pinned sources. | — | done @ 8a3a1c2 |
 | **Actors, Crew & Resources** | Admin | The declared Actors, Crew1 and resources are established; seeds, existing memory and ignore boundaries are verified. | — | open |
 | **Verification & Baseline** | Admin | Integrity, inventory, preservation and the zero-warning documentation build pass; the verified baseline agrees with this record. | — | open |
 | **Integration & Crew1 Sync** | Admin | The approved outputs are integrated, committed license assets verified, and Crew1 synced with a zero-warning build. | — | open |
@@ -246,6 +246,15 @@ its physical path. Without that, two contract-statistics tests fail on macOS
 (symlinked temp path, unchanged by Setup).
 
 ### Actors, Crew & Resources
+
+2026-12-31, `worktrees` phase, exit 0: `Lab` and `Crew1` detached at
+`8a3a1c2` under `../syspilot.worktrees/`; Crew1 has 16 skill files and its own
+`.venv`. No Actors created and no resources declared.
+
+**Blocked:** `jarvis_createActor` / `jarvis_core_createActor` is not among
+Admin's offered tools (no tool-search tool is available either). Enable it for
+Admin's chat, or reopen the chat so Jarvis Core 0.45.2 tools are offered, then
+resume at plan step 3. Actors are not created by hand-writing files.
 
 ### Verification & Baseline
 
