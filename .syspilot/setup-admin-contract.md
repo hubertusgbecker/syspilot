@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Definitions:** inline below<br>
-**Current responsibility:** Admin<br>
+**Current responsibility:** User<br>
 **Current blocker:** `jarvis_core_createActor` (and alias `jarvis_createActor`) is not offered in Admin's session; blocks `Actors, Crew & Resources`, not planning<br>
 **Target project root:** {path}<br>
 **Flight profile:** `tool-dev`<br>
@@ -143,7 +143,7 @@
 | Goal | Owner | Oracle | Checked by | Status |
 |---|---|---|---|---|
 | **Continuation** | Admin | Admin's context and role are refreshed; the Bootstrap handover, Setup Decision Records and this record agree; acknowledgement is committed before other target writes. | — | done @ 3e2a86c |
-| **Setup Plan** | Admin | Preflight, execution-path dry run, dispositions and authorization scope are recorded in a reviewable consolidated plan. | User | open |
+| **Setup Plan** | Admin | Preflight, execution-path dry run, dispositions and authorization scope are recorded in a reviewable consolidated plan. | User | done @ acf321d |
 | **Project Installation** | Admin | The approved profile inventory is installed and matches the plan and pinned sources. | — | open |
 | **Actors, Crew & Resources** | Admin | The declared Actors, Crew1 and resources are established; seeds, existing memory and ignore boundaries are verified. | — | open |
 | **Verification & Baseline** | Admin | Integrity, inventory, preservation and the zero-warning documentation build pass; the verified baseline agrees with this record. | — | open |
