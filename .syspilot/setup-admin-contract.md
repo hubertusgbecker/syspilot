@@ -2,7 +2,7 @@
 
 **Status:** active<br>
 **Definitions:** inline below<br>
-**Current responsibility:** Admin<br>
+**Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
 **Target project root:** {path}<br>
 **Flight profile:** `tool-dev`<br>
@@ -134,6 +134,7 @@
 |---|---|---|---|
 | 2026-12-31 | Admin | User | Check `Setup Plan` at `acf321d` |
 | 2026-12-31 | User | Admin | Approved `Setup Plan` at `acf321d` in Admin's chat |
+| 2026-12-31 | Admin | Project Manager | Setup integrated into `development`, Crew1 synced; `Handoff Readiness` done @ e41c24c, check requested |
 
 ## Intent
 
@@ -149,8 +150,8 @@
 | **Project Installation** | Admin | The approved profile inventory is installed and matches the plan and pinned sources. | — | done @ 8a3a1c2 |
 | **Actors, Crew & Resources** | Admin | The declared Actors, Crew1 and resources are established; seeds, existing memory and ignore boundaries are verified. | — | done @ 1aa1ea6 |
 | **Verification & Baseline** | Admin | Integrity, inventory, preservation and the zero-warning documentation build pass; the verified baseline agrees with this record. | — | done @ 1aa1ea6 |
-| **Integration & Crew1 Sync** | Admin | The approved outputs are integrated, committed license assets verified, and Crew1 synced with a zero-warning build. | — | open |
-| **Handoff Readiness** | Admin | Verified Setup is integrated, Crew1 is synchronized, and the handoff summary is recorded. | Project Manager | open |
+| **Integration & Crew1 Sync** | Admin | The approved outputs are integrated, committed license assets verified, and Crew1 synced with a zero-warning build. | — | done @ e41c24c |
+| **Handoff Readiness** | Admin | Verified Setup is integrated, Crew1 is synchronized, and the handoff summary is recorded. | Project Manager | done @ e41c24c |
 
 ## Records
 
