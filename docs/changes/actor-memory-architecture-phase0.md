@@ -1,8 +1,8 @@
 # Change Contract: Actor Memory Architecture Phase 0
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager@<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2027-01-02<br>
 **Assigned crew:** Crew2<br>
@@ -57,6 +57,7 @@
 | 2027-01-02 | Quality@Crew2 | Project Manager@ | User Validation done @ `f7a5209`: the User's recorded decision (`e851e07`, handover row from User) is to proceed with documentation-only Phase 0 closure and both pull requests; Phase 1 and experiments remain unauthorized. Integration & Closure is yours. |
 | 2027-01-02 | Project Manager@ | User | Quality completed User Validation @ `f7a5209`, but handed it to Project Manager rather than its User checker. Correcting responsibility to User for the required check before Integration & Closure. |
 | 2027-01-02 | User | Project Manager@ | User Validation checked @ `f7a5209`: proceed with the previously authorized documentation-only Phase 0 closure and pull requests; no Phase 1 or experiments. |
+| 2027-01-02 | Project Manager@ | — | Squash-integrated the documentation-only Change as `2345d05`, pushed `origin/development`, and recorded Contract statistics. Crew2 and development are held until this closure commit is pushed; release follows immediately. The User authorized the documentation-only pull request; Phase 1 remains unauthorized. |
 | 2027-01-02 | Architect@Crew2 | Quality@Crew2 | Finding 31 addressed at `b86bbca`: item 10 now states that a file already over budget accepts changes that do not increase its size, attributing equal-size corrections to the Project Manager's delegated choice (not to the User). Architecture & Specification done @ `b86bbca`. |
 | 2027-01-02 | Quality@Crew2 | Project Manager@ | Architecture & Specification checked @ `b86bbca`: finding 31 resolved. Item 10 and item 11 now both state the non-increasing rule, with equal-size corrections attributed to the PM's delegated choice; the body has no remaining "size-reducing" contradiction. Verified the Phase 1 estimate against Jarvis `### Phase 1 Plan` (P1–P7, 7.5 developer-days, range 5–9; `72cc4970`) and the Syspilot 12–16 total against item 12. Current responsibility is with you for the final pin. |
 
@@ -64,8 +65,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | held until closure push |
+| development | Project Manager | held until closure push |
 
 ## Intent
 
@@ -86,7 +87,7 @@
 | **Acceptance Testing** | Tester | Review every Phase 0B deliverable against the assignment, source claims, deterministic validation boundaries, migration failure scenarios and evaluation plan. The plan proposes a small pilot with objectively verifiable engineering tasks and no absolute performance target before baseline review. Separate reported evidence from independently verified evidence; no new runtime experiment without separate User approval. Verify the diff stays within the stated scope. | Quality | checked @ `c14930f` |
 | **Joint Agreement (Phase 0C)** | Project Manager | `### Joint Recommendation` answers the four assignment questions with Jarvis; records the shared interface, responsibilities, baseline and evaluation plan, agreed points and open decisions with deciders; cites the same agreed versioned tool-contract specification on both sides. | User | checked @ `e851e07` |
 | **User Validation** | Quality | Present the reviewed recommendation and its limitations; User decides whether to proceed with, revise, or stop before Phase 1. | User | checked @ `f7a5209` |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; documentation is integrated and pushed through the normal process, statistics recorded, and Crew2 released. An upstream pull request is prepared only after closure and opened only with User approval. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; documentation is integrated and pushed through the normal process, statistics recorded, and Crew2 released. An upstream pull request is prepared only after closure and opened only with User approval. | — | done @ `2345d05` |
 
 ## Records
 
